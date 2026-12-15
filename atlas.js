@@ -88,7 +88,7 @@ let solved=new Set(read('solved',[])),index=0;
 const score=add('output',by('games'),'','badges17');puzzle.before(score);
 function badge(){const n=solved.size;score.textContent=(n===25?'🏆 Colección completa':n>=15?'🥇 Intérprete':n>=5?'🥈 Explorador':'Nivel inicial')+' · '+n+' de 25 palabras reconstruidas'}
 function round(){
- const w=words[index],pieces=parts(index);puzzle.replaceChildren();
+ const w=words[index],pieces=parts(index);puzzle.dataset.tono=w[2];puzzle.replaceChildren();
  add('small',puzzle,'Taller de composición · '+(index+1)+' / 25');
  add('h3',puzzle,'¿Cómo se forma «'+w[1]+'»?');add('p',puzzle,'Elige los componentes en el orden del manual.');
  const target=add('b',puzzle,'Tu respuesta','put17'),set=add('div',puzzle,'','parts17'),msg=add('output',puzzle);
@@ -111,7 +111,7 @@ badge();round();window.addEventListener('reset17',()=>{solved.clear();save('solv
 const sel=by('sel23'),gallery=by('gallery17'),audio23=by('audio23');
 words.forEach((w,i)=>sel.add(new Option(w[1],i)));
 function exhibit(){
- const i=+sel.value,w=words[i];
+ const i=+sel.value,w=words[i];gallery.dataset.tono=w[2];
  audio23.pause();audio23.src=recordings[i].src;audio23.setAttribute('aria-label','Escuchar '+w[0]);
  by('pic23').src=recordings[i].img;by('pic23').alt=w[1];
  gallery.replaceChildren();add('small',gallery,CH[w[2]]+' · '+(i+1)+' / 25');
@@ -145,7 +145,7 @@ let route,turn,points,missed;
 function begin20(){route=pool.map(a=>shuffle([...a])[0]);turn=points=0;missed=[];question20()}
 function question20(){
  challenge.replaceChildren();const i=route[turn],w=words[i],cat=w[2];
- const header=add('div',challenge);header.className='head20';
+ challenge.dataset.tono=cat;const header=add('div',challenge);header.className='head20';
  header.style.setProperty('--scene','url("'+recordings[i].img+'")');
  add('small',header,'Ruta de palabras  /  '+(turn+1)+' de '+route.length+'  ·  '+CH[cat]);
  const title=add('h3',header,'¿Qué propuesta corresponde a «'+w[1]+'»?');title.tabIndex=-1;

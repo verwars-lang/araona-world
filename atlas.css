@@ -221,3 +221,39 @@ body #games :is(.gameStats>div,.audioPanel,.panel17){background:linear-gradient(
 @media(prefers-reduced-motion:no-preference){
  body:not(.still) #paisaje26 .vista26{inset:-16px 0;transform:translateY(var(--drift26,0px))}
 }
+
+/* Paletas de los capítulos. Los distintivos de fuente conservan sus colores. */
+[data-tono="0"]{--base27:#091a36;--mid27:#163b64;--glow27:#1c6390;--rim27:#93e5ff}
+[data-tono="1"]{--base27:#211530;--mid27:#42305e;--glow27:#76508e;--rim27:#edd0ff}
+[data-tono="2"]{--base27:#12261f;--mid27:#254734;--glow27:#536c35;--rim27:#dbf5a3}
+[data-tono="3"]{--base27:#301b1c;--mid27:#633425;--glow27:#985134;--rim27:#ffce97}
+[data-tono="4"]{--base27:#2b1327;--mid27:#5a233b;--glow27:#84354a;--rim27:#ffd2b5}
+[data-tono="5"]{--base27:#1b1f30;--mid27:#343c53;--glow27:#515e80;--rim27:#d2deff}
+body :is(#glosario,#fichasV7,#catalogo,#visual23,#games,#manualV6,#grid,.home) [data-tono]:is(article,button,dialog,.panel17,#gallery17){
+ --band:var(--rim27)!important;
+ --edge27:85%;
+ background:radial-gradient(ellipse 85% 65% at var(--edge27) 0%,var(--glow27),transparent 87%),linear-gradient(145deg,var(--mid27),var(--base27) 90%);
+ color:#fffaf4;border:1px solid color-mix(in srgb,var(--rim27) 36%,transparent);box-shadow:0 9px 25px #0003,inset 0 1px #ffffff12
+}
+body [data-tono]:nth-child(even){--edge27:15%!important}
+body #glosario .gcard[data-tono]{border-left:1px solid #ffffff40!important;border-top:3px solid var(--rim27);overflow:hidden}
+body #glosario .gcard[data-tono]::after{content:'';pointer-events:none;position:absolute;right:-66px;top:-80px;width:200px;height:200px;border-radius:50%;opacity:.11;background:repeating-radial-gradient(ellipse closest-side,transparent 0 10px,var(--rim27) 11px,transparent 12px);transform:scaleY(.77) rotate(30deg)}
+body #glosario .gcard[data-tono] :is(li,em,.tr){color:#efeaf1}
+body #glosario .gcard[data-tono] ul{background:#090a162e;border-radius:11px;padding:6px 12px}
+body #glosario .gcard[data-tono] q{padding-left:12px;border-left:2px solid var(--rim27);font:400 17px/1.5 Palabra,Georgia,serif}
+body #catalogo .tile[data-tono] div{background:transparent}
+body #grid [data-tono] article span,body #fichasV7 .v7card[data-tono] p{color:#fff7ec}
+body #grid [data-tono] article small,body #grid [data-tono] h3,body #grid [data-tono] strong,body #box[data-tono] h2,body #glosario .gcard[data-tono] :is(small,h3),body #fichasV7 .v7card[data-tono] small,body #catalogo .tile[data-tono] small,body #visual23 #gallery17[data-tono] h3,body #games [data-tono] .roots17 b{color:var(--rim27)}
+body #fichasV7 .v7card[data-tono] h3{color:#fffaf5}
+body #fichasV7 .v7card[data-tono] p{font:400 21px/1.4 Palabra,serif;color:var(--rim27)}
+body :is(#glosario,#fichasV7,#visual23) [data-tono] button:not([aria-pressed=true]){background:#070d1a40;border:1px solid #ffffff61;color:#fffaf7}
+body #fichasV7 .v7card[data-tono] a.go24,body #glosario .gcard[data-tono] button[aria-pressed=true],body #detail a.go24{background:var(--rim27,#ffdf9e);color:#171724}
+body :is(#glosario,#fichasV7,#visual23) [data-tono] button:hover,body #fichasV7 .v7card[data-tono] a.go24:hover{background:#fff6e7;color:#191b29}
+body #manualV6 article[data-tono] summary{color:#fff9f0}
+body #manualV6 article[data-tono] summary::marker{color:var(--rim27)}
+body #manualV6 article[data-tono] summary:hover{background:#ffffff0c}
+body #grid button[data-tono]:hover,body #glosario .gcard[data-tono]:focus-within,body #fichasV7 .v7card[data-tono]:focus-within{border-color:var(--rim27)}
+[data-matiz="1"]{--mid27:color-mix(in srgb,var(--base27) 60%,var(--glow27));--edge27:15%!important}
+[data-matiz="2"]{--glow27:color-mix(in srgb,var(--mid27) 78%,var(--rim27))}
+body #glosario #gfilters button[data-tono].active,body #glosario #gfilters button[data-tono]:hover{background:var(--rim27);color:#141621;border-color:var(--rim27)}
+body #glosario #gfilters button:not([data-tono]):not(.active),body #manualV6 .v6tools button:not([aria-pressed=true]){background:#302420e6;color:#fff4da;border-color:#d7b789}

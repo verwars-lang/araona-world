@@ -57,3 +57,76 @@ const pending = setInterval(() => {
   }
 }, 80);
 setTimeout(() => clearInterval(pending), 15000);
+
+reader.addEventListener('load', () => {
+  const doc = reader.contentDocument;
+  if (!doc) return;
+  const viewer = doc.querySelector('#m3v');
+  if (viewer && doc.querySelector('#m3bar')) {
+    const rotate = doc.createElement('button');
+    rotate.type = 'button';
+    function rotation(on) {
+      viewer.toggleAttribute('auto-rotate', on);
+      rotate.textContent = on ? 'Pausar giro' : 'Activar giro';
+    }
+    rotation(viewer.hasAttribute('auto-rotate') && !matchMedia('(prefers-reduced-motion: reduce)').matches);
+    rotate.onclick = () => rotation(!viewer.hasAttribute('auto-rotate'));
+    doc.querySelector('#m3bar').append(rotate);
+    doc.querySelector('#motionToggle')?.addEventListener('click', () => {
+      if (doc.querySelector('#motionToggle').getAttribute('aria-pressed') === 'true') rotation(false);
+    });
+  }
+  const grid = doc.querySelector('#ggrid');
+  const tools = doc.querySelector('#glosario .gtools');
+  const count = doc.querySelector('#gcount');
+  if (!grid || !tools || !count) return;
+  const key = 'araona.study.v1';
+  let saved = new Set();
+  let persistent = true;
+  try { saved = new Set(JSON.parse(localStorage.getItem(key) || '[]')); }
+  catch { persistent = false; }
+  const filter = doc.createElement('button');
+  filter.type = 'button';
+  filter.className = 'study-filter';
+  tools.append(filter);
+  count.setAttribute('role', 'status');
+  let onlySaved = false;
+  filter.onclick = () => { onlySaved = !onlySaved; refresh(); };
+  function refresh() {
+    let visible = 0;
+    const cards = grid.querySelectorAll('.gcard');
+    cards.forEach(card => {
+      const term = card.querySelector('h3')?.textContent;
+      if (!term) return;
+      const active = saved.has(term);
+      card.hidden = onlySaved && !active;
+      if (!card.hidden) visible++;
+      let button = card.querySelector('.study-save');
+      if (!button) {
+        button = doc.createElement('button');
+        button.type = 'button';
+        button.className = 'study-save';
+        card.append(button);
+        button.onclick = () => {
+          if (saved.has(term)) saved.delete(term);
+          else saved.add(term);
+          try { localStorage.setItem(key, JSON.stringify([...saved])); persistent = true; }
+          catch { persistent = false; }
+          refresh();
+          if (card.hidden) filter.focus({preventScroll:true});
+        };
+      }
+      button.textContent = active ? '★ Guardada' : '☆ Guardar para repasar';
+      button.setAttribute('aria-label', 'Guardar para repasar ' + term);
+      button.setAttribute('aria-pressed', String(active));
+    });
+    filter.textContent = '★ Solo guardadas (' + saved.size + ')';
+    filter.setAttribute('aria-pressed', String(onlySaved));
+    count.textContent = (onlySaved && !visible
+      ? (saved.size ? 'No hay guardadas con estos filtros.' : 'Desactiva «Solo guardadas» para elegir tus palabras.')
+      : visible + (visible === 1 ? ' entrada visible' : ' entradas visibles'))
+      + (persistent ? '' : ' · Los cambios solo duran esta sesión.');
+  }
+  new MutationObserver(refresh).observe(grid, {childList:true});
+  refresh();
+});

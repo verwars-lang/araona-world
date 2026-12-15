@@ -1,9 +1,9 @@
-# ARAONA WORLD
+# Araona World · Professional Edition
 
-Biblioteca virtual interactiva de la lengua Araona — Manual de Neologismos.
+Manual interactivo de neologismos en lengua araona. Las formas presentadas son propuestas académicas pendientes de validación comunitaria. Los audios son sintéticos y experimentales, para uso educativo no comercial.
 
-Proyecto en desarrollo. Los neologismos son propuestas y no constituyen una validación comunitaria. La publicación de recursos audiovisuales y modelos 3D está pendiente de revisión de permisos.
+## Sitio web
 
-## Estado
+Servir index.html, professional.css, professional.js y la carpeta figuras desde el mismo sitio. El visor utiliza model-viewer 3.5.0 desde jsDelivr. Cada figura se solicita al pulsar «Cargar modelo». Las 25 figuras GLB son ilustraciones geométricas originales de esta edición. No se distribuyen los modelos externos del paquete anterior.
 
-Preparación de la Beta 9.8 para alojamiento web. El visor 3D requiere pruebas antes de la publicación.
+Para probar el sitio localmente, ejecutar `python -m http.server 8000` y abrir http://localhost:8000/. Los favoritos y el progreso se guardan en el navegador.

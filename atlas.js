@@ -137,7 +137,7 @@ function poster(){
  cover.hidden=false;label.hidden=true;action.textContent='Explorar en 3D  ↗';
  cap.textContent=CH[w[2]]+'  /  '+String(i+1).padStart(2,'0')+' de 25';
  term.textContent=w[0];label.textContent=w[0]+' · '+w[1];
- cover.style.setProperty('--scene','url("tema'+w[2]+'.webp")');
+ cover.style.setProperty('--scene','url("'+recordings[i].img+'")');
  viewer.setAttribute('alt','Modelo esquemático de '+w[1]);
 }
 function unveiled(){cover.hidden=true;label.hidden=false}
@@ -165,7 +165,7 @@ function begin20(){route=pool.map(a=>shuffle([...a])[0]);turn=points=0;missed=[]
 function question20(){
  challenge.replaceChildren();const i=route[turn],w=words[i],cat=w[2];
  const header=add('div',challenge);header.className='head20';
- header.style.setProperty('--scene','url("tema'+cat+'.webp")');
+ header.style.setProperty('--scene','url("'+recordings[i].img+'")');
  add('small',header,'Ruta de palabras  /  '+(turn+1)+' de '+route.length+'  ·  '+CH[cat]);
  const title=add('h3',header,'¿Qué propuesta corresponde a «'+w[1]+'»?');title.tabIndex=-1;
  const options=add('div',challenge,'','options20'),feedback=add('div',challenge);feedback.setAttribute('aria-live','polite');

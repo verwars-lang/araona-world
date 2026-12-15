@@ -1,0 +1,22 @@
+/* ARAONA WORLD — Professional Edition */
+:root{color-scheme:dark;--gold:#e8c77d;--ink:#071b18;--surface:#102b24;--muted:#b8c9bf}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+header{padding:12px clamp(16px,3vw,48px);gap:12px;background:#071b18f5;box-shadow:0 6px 24px #0003}
+header nav{flex:1;min-width:0;overflow-x:auto;scrollbar-width:thin;white-space:nowrap;gap:6px;align-items:center}
+header nav a{padding:9px 11px;border-radius:8px;flex-shrink:0}
+header nav a:hover,header nav a:focus-visible{background:#ffffff12;color:var(--gold)}
+header .brand{white-space:nowrap;font-size:13px}
+.wrap{padding-block:clamp(42px,6vw,84px)}
+.wrap h2{font-size:clamp(32px,5vw,64px);letter-spacing:-.045em;line-height:1.08}
+p{line-height:1.7}
+.tile,.audioPanel,.gameStats>div,.showcase,.quiz{border-radius:16px;box-shadow:0 12px 32px #0002}
+.tile img{aspect-ratio:16/10;height:auto}
+button,.cta{min-height:44px}
+button:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#gameBoard button{border-radius:14px}
+details{scroll-margin-top:130px}
+summary{cursor:pointer}
+section[id]{scroll-margin-top:125px}
+img,canvas,video,model-viewer{max-width:100%}
+@media(max-width:760px){header{gap:8px}header nav{order:4;flex-basis:100%;padding-bottom:4px}header small{display:none}header .motion-toggle{margin-left:auto}.wrap{padding-inline:5%}.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:12px}.lab3layout,.audioGrid{grid-template-columns:minmax(0,1fr)!important}.hero h1{font-size:clamp(48px,13vw,100px)}.stage{top:115px}.gameStats strong{overflow-wrap:anywhere}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}

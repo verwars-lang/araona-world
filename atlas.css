@@ -152,3 +152,6 @@ dialog::backdrop{background:#02110ef2}
 #visual23 #gallery17{margin:0;min-width:0;overflow-wrap:anywhere}
 #visual23 #gallery17 h3{font:400 clamp(27px,3vw,42px)/1.25 Palabra,Georgia,serif;color:#a3f3dc;margin:10px 0}
 @media(max-width:800px){#visual23{grid-template-columns:minmax(0,1fr)}}
+body #detail a.go24,body .v7card a.go24{display:flex;justify-content:center;align-items:center;min-height:46px;text-align:center;background:#ffdf9e;color:#092920;font:700 .93rem/1.4 Interfaz,system-ui,sans-serif;border-radius:24px;padding:8px 14px;margin-top:10px;text-decoration:none}
+body #detail a.go24:hover,body .v7card a.go24:hover{background:#a3f3dc}
+#detail h2{overflow-wrap:anywhere}

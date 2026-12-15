@@ -100,7 +100,7 @@ function round(){
  if(term!==pieces[pos].term){msg.textContent='Pista para esta posición: '+pieces[pos].meaning;return}
  if(!pos)target.textContent='';
  target.textContent+=(pos?' + ':'')+term;b.disabled=true;pos++;
- if(pos===pieces.length){set.replaceChildren();solved.add(index);save('solved',[...solved]);badge();msg.textContent='¡Correcto! '+w[0]+' · '+w[4];roots(puzzle,index)}
+ if(pos===pieces.length){set.replaceChildren();solved.add(index);save('solved',[...solved]);badge();msg.textContent='¡Correcto! '+w[0]+' · '+w[4];roots(puzzle,index);btn(puzzle,'Ver ejemplo en la galería',()=>window.openGallery23(index))}
  else msg.textContent='Bien. Busca el siguiente componente.'
  })
  }
@@ -120,7 +120,21 @@ function exhibit(){
 }
 sel.onchange=exhibit;exhibit();
 for(const [id,d] of [['prev23',-1],['next23',1]])by(id).onclick=()=>{sel.selectedIndex=(sel.selectedIndex+d+words.length)%words.length;exhibit()};
-window.openGallery23=i=>{sel.value=i;exhibit();by('modelos3d').scrollIntoView({block:'start'})};
+function follow24(){
+ const n=Number(new URLSearchParams(location.search).get('palabra'));
+ if(location.hash==='#modelos3d'&&Number.isInteger(n)&&n>=1&&n<=words.length){sel.value=n-1;exhibit()}
+}
+function address24(push){
+ if(location.protocol==='file:')return;
+ const url=new URL(location.href);url.searchParams.delete('tema');url.searchParams.set('palabra',sel.selectedIndex+1);url.hash='modelos3d';
+ history[push?'pushState':'replaceState'](null,'',url)
+}
+window.openGallery23=i=>{sel.value=i;exhibit();address24(true);by('modelos3d').scrollIntoView({block:'start'})};
+sel.addEventListener('change',()=>address24(false));
+for(const id of ['prev23','next23'])by(id).addEventListener('click',()=>address24(false));
+window.addEventListener('popstate',follow24);follow24();
+document.addEventListener('play',e=>{if(e.target.tagName==='AUDIO')document.querySelectorAll('audio').forEach(a=>{if(a!==e.target&&!a.paused)a.pause()})},true);
+
 function context20(p,i){
  const w=words[i];if(!w[5]||!w[6])return;
  const q=add('div',p);q.className='use20';add('small',q,'Ejemplo del manual');add('p',q,w[5]);add('span',q,w[6])

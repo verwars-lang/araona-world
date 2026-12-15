@@ -1,0 +1,41 @@
+@font-face{font-family:Portada;src:url(tipos/portada.woff2) format("woff2");font-weight:400 800;font-style:normal;font-display:swap}
+@font-face{font-family:Titular;src:url(tipos/titular.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:Titular;src:url(tipos/titulari.woff2) format("woff2");font-weight:700;font-style:italic;font-display:swap}
+@font-face{font-family:Palabra;src:url(tipos/palabra.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Lectura;src:url(tipos/lectura.woff2) format("woff2");font-weight:400 800;font-style:normal;font-display:swap}
+@font-face{font-family:Interfaz;src:url(tipos/interfaz.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:Cifras;src:url(tipos/cifras.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+/* Edición 19 · Tipografía local */
+:root{--selva19:#06211c;--oro19:#ffdf9e;--menta19:#a3f3dc;--papel19:#fff9ec;--cobre19:#ffbc91;--texto19:Lectura,"Segoe UI",sans-serif;--titulo19:Titular,Georgia,serif;--voz19:Palabra,Georgia,serif}
+html body,body dialog,body input,body select,#manualV6 pre,body .wrap p,body .home p,body #slide17 p,body #sample18 small{font-family:var(--texto19);font-kerning:normal}
+body{--gold:var(--oro19);--cream:var(--papel19);--ink:var(--selva19)}
+body :is(button,nav a,.cta,summary),body.home #jump17 a,body #cinema9 button,body #slide17 button,body #filters button{font-family:Interfaz,system-ui,sans-serif;font-weight:700;line-height:1.4}
+body :is(input,select){font-size:max(16px,1rem)}
+body :is(header .brand,.c9brand),body.home header b,body #inicio h1,body.home section h1{font-family:Portada,Georgia,serif;font-weight:600}
+body.home section h1{font-size:clamp(2rem,5.6vw,5.8rem);line-height:1.08;letter-spacing:-.025em;text-shadow:0 2px 20px #001912aa;color:var(--papel19)}
+body.home section h1 i{font:italic 700 1.19em/1 var(--titulo19);color:var(--oro19);letter-spacing:-.025em}
+body.home section p,body.home dialog p,body section.wrap>p,body .audioPanel p,body #m3info,body .c9intro p{font:400 clamp(1.09rem,1.28vw,1.25rem)/1.55 var(--texto19);max-width:67ch}
+body.home h2,body dialog h2,body section.wrap>h2,body #betaDemo h2,body #slide17 #talk17 h3,body #chapters h2,body #cinema9 #c9title,body #c9es,body #title,body .panel17 h3,body #inicio h2{font-family:var(--titulo19);font-weight:700;letter-spacing:-.019em;line-height:1.08;text-wrap:balance}
+body section.wrap>h2,body.home main h2,body #slide17 #talk17 h3,body #cinema9 #c9title{color:var(--oro19);text-shadow:0 2px 18px #ffcf7612}
+body #cinema9 #c9title{font-size:clamp(1.72rem,16cqi,5.1rem)}
+body #audioLab #araWord,body #cinema9 #c9ara,body.home #grid h3,body.home dialog h2,body #audioList button em,body #glosario .gcard h3,body .v7card h3,body #featureName,body .roots17 b,body #chapters span,body #flying{font-family:var(--voz19);font-weight:400;letter-spacing:-.014em;line-height:1.28;overflow-wrap:anywhere}
+body #audioLab #araWord,body #cinema9 #c9ara,body.home #grid h3,body.home dialog h2,body #glosario .gcard h3,body .roots17 b{color:var(--menta19)}
+body.home #grid article small,body #games .eyebrow{color:var(--cobre19);font:700 .76rem/1.5 Interfaz,sans-serif;letter-spacing:.09em}
+body.home #grid article span{font:500 1.1rem/1.55 var(--texto19);color:#e1ede6}
+body #audioList button b{font-family:var(--texto19);font-size:1.125rem}
+body #audioList button i,body .gameStats strong,body #defHead output,body #percent,body #count,body #v6count,body #book17 output{font-family:Cifras,system-ui,sans-serif;font-weight:700;font-variant-numeric:tabular-nums}
+body #manualV6 pre{font-family:var(--texto19);line-height:1.68}
+@media(max-width:720px){
+ body.home section h1{font-size:clamp(1.6rem,8.95vw,3.5rem)}
+ body #cinema9 #c9title{font-size:clamp(1.8rem,13cqi,3.5rem)}
+ body section.wrap>h2,body.home main h2{font-size:clamp(2rem,9vw,3rem);overflow-wrap:anywhere}
+ body #defHead output{letter-spacing:0}
+ body.home nav{flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:no-preference){
+ body.home section h1,body:not(.still) #cinema9 #c9title{animation:entrada19 .72s cubic-bezier(.22,.72,.23,1) both}
+ body:not(.still) #audioList button.selected em{animation:entrada19 .32s ease-out both;display:inline-block}
+}
+@keyframes entrada19{from{opacity:.25;transform:translateY(.23em)}to{opacity:1;transform:none}}
+body section.wrap>h2{font-size:clamp(2.1rem,4.65vw,4.3rem);overflow-wrap:anywhere}
+body section.wrap>h2 em,body #audioLab h2 span{font-style:italic;color:var(--accent,var(--menta19))}

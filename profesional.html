@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Araona · Edición académica</title><style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#071b18;color:#f5f0e4;font:16px system-ui,sans-serif}button,input{font:inherit}button,a{cursor:pointer}a{color:inherit;text-decoration:none}button{border:1px solid #8a9c84;background:#173a31;color:#fff;padding:12px 18px;border-radius:40px}button:hover,button.active{background:#e8c77d;color:#102b24}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #f6d58c}header{position:sticky;top:0;z-index:10;background:#071b18ed;backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:space-between;padding:15px 5%;border-bottom:1px solid #ffffff20;gap:12px;flex-wrap:wrap}nav{display:flex;gap:18px;font-size:13px}.brand{letter-spacing:.22em;font-weight:800;color:#e8c77d}#bar{position:fixed;top:0;left:0;height:3px;background:#e8c77d;z-index:20;width:0}.hero{min-height:86vh;position:relative;overflow:hidden;display:grid;align-items:center;padding:8vw 7vw;isolation:isolate}.hero-bg{position:absolute;inset:-12%;background-position:center;background-size:cover;z-index:-2;will-change:transform}.hero:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#071b18f5,#071b1860 70%),linear-gradient(0deg,#071b18,transparent 45%);z-index:-1}.eyebrow{color:#e8c77d;letter-spacing:.22em;font-size:12px;text-transform:uppercase}h1{font-size:clamp(58px,13vw,180px);line-height:.82;letter-spacing:-.085em;margin:24px 0}h2{font-size:clamp(36px,6vw,80px);line-height:1;letter-spacing:-.055em;margin:12px 0 24px}p{line-height:1.65;max-width:650px;color:#c4d0c5}.cta{display:inline-block;background:#e8c77d;color:#102b24;padding:15px 24px;border-radius:40px;font-weight:bold}.wrap{max-width:1300px;margin:auto;padding:85px 6%}.showcase{position:relative;min-height:480px;display:grid;grid-template-columns:1fr 1fr;align-items:center;overflow:hidden;background:radial-gradient(ellipse at 75% 50%,#427565,#102b24 65%);border:1px solid #ffffff20;border-radius:24px;padding:5%;isolation:isolate}.giant{position:absolute;font-size:clamp(70px,19vw,250px);font-weight:900;letter-spacing:-.08em;opacity:.08;z-index:-1;white-space:nowrap}.float{width:100%;max-height:390px;object-fit:contain;filter:drop-shadow(0 30px 25px #0008);animation:float 4s ease-in-out infinite}.float.photo{border-radius:20px;animation:none}@keyframes float{50%{transform:translateY(-22px) rotate(3deg)}}.controls,.filters{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}.tile{background:#102b24;border:1px solid #ffffff20;border-radius:18px;overflow:hidden;text-align:left;padding:0;transition:transform .3s}.tile:hover{transform:translateY(-7px);background:#173a31;color:white}.tile img{width:100%;height:180px;object-fit:cover}.tile div{padding:18px}.tile small{color:#e8c77d}.tile h3{margin:8px 0}input{background:#102b24;border:1px solid #789285;color:white;padding:14px;border-radius:12px;width:min(100%,420px)}.quiz{background:#e9e4d6;color:#102b24;border-radius:24px;padding:5%;display:grid;grid-template-columns:1fr 1fr;gap:25px}.quiz p{color:#35554a}.quiz img{width:100%;max-height:340px;object-fit:cover;border-radius:15px}.quiz button{display:block;width:100%;margin:8px 0;text-align:left}.quiz button.correct{background:#286e47}.quiz button.wrong{background:#9b3e31}.quiz button:disabled{cursor:default}.quiz #next{width:auto}.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}.reveal.visible{opacity:1;transform:none}footer{border-top:1px solid #ffffff20;padding:35px 6%;color:#a9b9ac}dialog{background:#102b24;color:white;border:1px solid #789285;border-radius:20px;width:min(90vw,560px);padding:24px}dialog::backdrop{background:#000b}dialog img{width:100%;max-height:300px;object-fit:contain} @media(max-width:650px){.showcase,.quiz{grid-template-columns:1fr}.hero{min-height:75vh}.wrap{padding:50px 5%}.float{max-height:260px}nav{gap:10px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}.hero-bg{transform:none!important}}
+
+.hero{min-height:95vh}.hero h1{animation:arrival 1.2s cubic-bezier(.2,.8,.2,1) both}.hero h2,.hero p,.hero .cta{animation:arrival 1.3s .18s both}@keyframes arrival{from{opacity:0;transform:translateY(55px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}.motion{height:330vh;position:relative;scroll-margin-top:70px}.stage{position:sticky;top:70px;height:calc(100vh - 70px);min-height:400px;overflow:hidden;isolation:isolate;background:#102b24;display:grid;align-items:center;padding:7vw}.stage-bg{position:absolute;inset:-15%;background-size:cover;background-position:center;z-index:-3;filter:brightness(.35);will-change:transform}.stage:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#061916e8,transparent 85%);z-index:-2}.stage-word{position:absolute;top:14%;left:5%;font-size:clamp(65px,17vw,240px);font-weight:900;letter-spacing:-.09em;opacity:.14;white-space:nowrap;z-index:-1}.stage-object{position:absolute;right:5%;top:15%;width:52%;height:70%;object-fit:contain;filter:drop-shadow(0 35px 25px #0009);pointer-events:none;will-change:transform}.stage-copy{position:relative;z-index:2;max-width:45%}.stage-copy h2{font-size:clamp(36px,7vw,100px)}.stage-meter{position:absolute;bottom:6%;left:7%;right:7%;height:2px;background:#ffffff40}.stage-meter i{display:block;height:100%;background:#e8c77d;width:0}.stage-nav{position:absolute;bottom:9%;left:7%;display:flex;gap:8px;z-index:3}.stage-nav button{padding:8px 13px}.stage-index{position:absolute;right:7%;bottom:9%;font-size:14px;letter-spacing:.2em}.showcase{transition:background .5s}.tile img{transition:transform .6s}.tile:hover img{transform:scale(1.08)}.tile{isolation:isolate}.tile div{position:relative;background:#102b24}.motion-toggle{padding:7px 12px;font-size:12px}.still *, .still *:before,.still *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.still .reveal{opacity:1;transform:none}.still .motion{height:auto}.still .stage{position:relative;top:0}.still .stage-object,.still .stage-bg,.still .stage-word{transform:none!important}.still .hero-bg{transform:none!important}@media(max-width:650px){.stage{top:100px;height:calc(100svh - 100px);align-items:end;padding-bottom:22%}.stage-copy{max-width:90%}.stage-object{top:4%;right:5%;width:90%;height:48%}.stage-word{top:12%}.stage-copy h2{margin:6px 0}.stage-copy p{font-size:14px}.stage-nav{bottom:5%}.stage-meter{bottom:2%}.stage-index{bottom:6%}}@media(prefers-reduced-motion:reduce){.motion{height:auto}.stage{position:relative;top:0}.stage-object,.stage-bg,.stage-word{transform:none!important}}
+</style><style>.audioGrid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.audioPanel{background:#142d27;border:1px solid #456453;border-radius:22px;padding:24px;margin:18px 0;color:#f6f0df}.audioPanel h2{font-size:clamp(24px,4vw,48px);color:#e6c77d}.audioPanel audio,.audioPanel video{width:100%;margin:16px 0}.audioPanel input{max-width:100%;padding:12px}.audioPanel button{margin:5px;padding:10px 16px}.audioPanel #audioList{max-height:330px;overflow:auto;margin-top:12px}.audioPanel #audioList button{display:block;width:95%;text-align:left}.audioPanel button.selected{background:#e6c77d;color:#102d25}@media(max-width:700px){.audioGrid{grid-template-columns:1fr}}</style><style>#games{scroll-margin-top:100px}.gameStats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.gameStats>div{background:#18382e;border:1px solid #527361;padding:18px;border-radius:16px}.gameStats strong{display:block;color:#e8c77d;font-size:clamp(18px,3vw,36px)}#gameBoard{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin:18px 0}#gameBoard button{min-height:85px;overflow-wrap:anywhere;transition:transform .2s;background:#25483c}#gameBoard button:hover:not(:disabled){transform:translateY(-3px)}#gameBoard img{width:100%;height:100px;object-fit:cover;border-radius:8px}#gameBoard .matched{background:#376b48;border-color:#b4df9a}#gameBoard .open{background:#735b35}#gameBoard .prompt{grid-column:1/-1;font-size:clamp(24px,5vw,52px);color:#e8c77d}#gameBoard audio{grid-column:1/-1;width:100%}#difficulty{padding:10px;background:#102d25;color:white;border:1px solid #789486;border-radius:8px}#gameModes button.active{background:#e8c77d;color:#102d25}@media(max-width:600px){.gameStats{gap:5px}.gameStats>div{padding:9px}#gameBoard{grid-template-columns:repeat(2,minmax(0,1fr))}}</style><style>#lab3d{scroll-margin-top:100px}.lab3layout{display:grid;grid-template-columns:1.6fr 1fr;gap:24px}.lab3stage{position:relative;min-height:420px;background:radial-gradient(ellipse at 50% 38%,#427565,#0a201d 70%);border:1px solid #ffffff30;border-radius:24px;overflow:hidden}.lab3stage canvas{width:100%;height:420px;display:block;touch-action:none;cursor:grab}.lab3stage canvas:active{cursor:grabbing}.lab3tag{position:absolute;top:18px;left:20px;pointer-events:none}.lab3panel{padding:24px;border:1px solid #ffffff25;border-radius:24px;background:#102b24}.lab3panel label{display:block;margin:14px 0}.lab3panel input[type=range]{width:100%;padding:0;accent-color:#e8c77d}.lab3panel select{width:100%;padding:12px;background:#173a31;color:white;border:1px solid #789285;border-radius:12px}.lab3panel button{margin:4px}.lab3panel audio{width:100%}@media(max-width:750px){.lab3layout{grid-template-columns:1fr}.lab3stage canvas{height:340px}.lab3stage{min-height:340px}}</style><style>#manualV6{padding:70px 0;scroll-margin-top:90px} #manualV6 .v6tools{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0} #manualV6 input,#manualV6 select{padding:12px;border:1px solid #789;border-radius:10px;background:#14242a;color:#fff;max-width:100%} #manualV6 article{border:1px solid #52666b;border-radius:14px;margin:12px 0;padding:16px} #manualV6 summary{cursor:pointer;font-weight:600} #manualV6 .v6body{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px;margin-top:20px} #manualV6 img{width:100%;height:auto;border-radius:8px} #manualV6 pre{white-space:pre-wrap;font:inherit;line-height:1.65;margin:0} #manualV6 .v6note{border-left:3px solid #d6b77a;padding:12px 18px} #manualV6 audio{width:100%}</style><style>#v7grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:24px 0}.v7card{border:1px solid #829b91;border-radius:16px;padding:18px;min-width:0}.v7card h3{margin:8px 0}.v7card button,.v7card label{display:block;margin:8px 0}.v7card video{width:100%;max-height:220px}.v7card input{max-width:100%}#v7query{padding:12px;width:min(100%,480px)}.v7card[hidden]{display:none}</style><style>#lab3d{display:none!important}nav a[href="#lab3d"]{display:none}#motion{height:auto!important;min-height:0!important;padding:0!important}.stage{position:relative!important;top:auto!important;height:min(760px,88vh)!important;min-height:480px;overflow:hidden;background:#101c20;isolation:isolate}.stage-bg{background-image:none!important;transition:background 1s;opacity:1!important;filter:none!important}.stage-object{width:55%!important;height:85%!important;object-fit:contain!important;position:absolute!important;left:43%!important;top:6%!important;right:auto!important;opacity:1!important;mix-blend-mode:screen;mask-image:radial-gradient(ellipse at center,black 52%,transparent 78%);animation:v8float 6s ease-in-out infinite;transition:filter .5s;z-index:2}.stage-word{font-size:clamp(65px,17vw,260px)!important;opacity:.09!important;z-index:1}.stage-copy{z-index:3!important;max-width:42%!important}.stage-copy h2{font-size:clamp(38px,7vw,100px)!important;line-height:.95!important;letter-spacing:-.06em}.stage-nav,.stage-index,.stage-meter{z-index:5!important}.stage-nav button{border-radius:50%;min-width:44px;min-height:44px}.v8arrows{position:absolute;right:5%;bottom:8%;z-index:6;display:flex;gap:12px}.v8arrows button{border:1px solid #ffffff66;border-radius:50%;width:48px;height:48px;background:#1118;color:white;font-size:24px;cursor:pointer}.v8dust{position:absolute;inset:0;pointer-events:none;z-index:1}.v8dust i{position:absolute;width:5px;height:5px;border-radius:50%;background:#c9eadb;box-shadow:0 0 18px #c9eadb;animation:v8float 5s ease-in-out infinite}.still .stage-object,.still .v8dust i{animation:none!important}@keyframes v8float{0%,100%{translate:0 0}50%{translate:0 -15px}}@media(max-width:650px){.stage-object{left:15%!important;top:0!important;width:80%!important;height:62%!important}.stage-copy{max-width:90%!important;top:55%!important;bottom:auto!important;left:6%!important}.stage-copy h2{font-size:42px!important}.v8arrows{bottom:4%}}@media(prefers-reduced-motion:reduce){.stage-object,.v8dust i{animation:none!important}}</style><style>#inicio,#motion,#lab3d{display:none!important}#cinema9{position:relative;isolation:isolate;min-height: min(850px,90vh);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;background:#09251d;color:#fff;padding:clamp(18px,4vw,64px);transition:background 1s}#c9art,#c9veil{position:absolute;inset:0;z-index:-1;pointer-events:none}#c9art{background-size:cover;background-position:center;transition:transform .8s,opacity .45s;transform:scale(1.04)}#c9veil{background:linear-gradient(90deg,#071b19ed 0%,#071b1988 24%,transparent 48%,#071b1966 73%,#071b19dd 100%),linear-gradient(0deg,#071b19 0%,transparent 32%)}.c9brand{font-weight:900;letter-spacing:.2em;font-size:22px}.c9brand small{font-size:10px;color:#c3dfd1}.c9layout{display:grid;grid-template-columns:1fr 1.35fr 1fr;align-items:center;gap:24px;margin:50px 0}.c9intro h1{font-size:clamp(36px,5vw,80px);line-height:.98;margin:20px 0;letter-spacing:-.06em}.c9intro p{max-width:28ch;color:#e1eae6}.c9button,#cinema9 button{display:inline-block;border:1px solid #ffffff55;border-radius:30px;padding:12px 18px;background:#142c28c9;color:white;cursor:pointer;text-decoration:none}.c9panel{padding:24px;border:1px solid #ffffff40;border-radius:24px;background:#071b19b8;backdrop-filter:blur(18px);min-width:0}.c9panel h2{font-size:28px;margin:15px 0 0}.c9panel #c9ara{font-size:25px;color:#b5f5d0;margin:8px 0 20px}.c9panel select,.c9panel audio{width:100%;margin:10px 0}.c9panel select{background:#16342d;color:white;padding:12px;border:1px solid #ffffff55;border-radius:10px}.c9note{font-size:12px;color:#d1e1db}.c9bottom{display:flex;align-items:center;gap:12px;justify-content:center}#c9tabs{display:flex;gap:8px;overflow:auto}#c9tabs button{white-space:nowrap;font-size:13px}#c9tabs button[aria-pressed=true]{background:#d5f5e2;color:#09251d}#c9number{font-size:12px;letter-spacing:.15em;color:#d5f5e2}@media(max-width:850px){.c9layout{grid-template-columns:1fr 1fr;gap:14px}.c9space{display:none}#cinema9{min-height:720px}.c9panel{padding:14px}}@media(max-width:560px){.c9layout{grid-template-columns:1fr;margin:180px 0 20px}#c9art{background-size:auto 55%;background-repeat:no-repeat;background-position:top center}#c9veil{background:linear-gradient(0deg,#071b19 45%,transparent 100%)}.c9intro h1{font-size:40px}.c9bottom{gap:4px}}@media(prefers-reduced-motion:reduce){#c9art,#cinema9{transition:none!important}}</style><style>#cinema9{min-height:calc(100svh - 68px);padding:24px 4vw 28px;background:#061714}#c9art{inset:0 0 115px;background-size:auto 100%;background-repeat:no-repeat;background-position:center center;transform:scale(1.04)}#c9veil{background:linear-gradient(90deg,#061714 0%,#061714c9 16%,#06171400 38%,#06171400 65%,#061714b0 83%,#061714 100%),linear-gradient(0deg,#061714 3%,transparent 32%)}.c9layout{grid-template-columns:minmax(190px,1fr) minmax(260px,1.9fr) minmax(230px,1fr);gap:18px;margin:30px 0}.c9intro h1{font-size:clamp(40px,5.3vw,86px);overflow-wrap:anywhere}.c9panel{background:#061714c9;border-color:#80cba64d;box-shadow:0 15px 55px #0006}.c9brand{font-size:15px}.c9bottom{width:100%;gap:8px}#c9tabs{flex:1;justify-content:center;gap:12px;padding:5px}#c9tabs button{flex:1;min-width:125px;max-width:240px;display:flex;flex-direction:column;padding:0;overflow:hidden;border-radius:14px;background:#0a201d;color:#e8f6ee;text-align:left}#c9tabs button img{width:100%;height:86px;object-fit:cover;display:block}#c9tabs button span{padding:10px 12px;font-size:12px;font-weight:700;white-space:normal}#c9tabs button[aria-pressed=true]{border:2px solid #76e4b1;background:#123d2f;color:#fff;box-shadow:0 0 20px #76e4b133}.c9beta{font-size:11px;letter-spacing:.12em;color:#b2d5c5;margin-left:12px}@media(max-width:850px){.c9layout{grid-template-columns:1fr 1fr;margin-top:230px}.c9space{display:none}#c9art{inset:0 0 auto;height:380px;background-size:cover}#c9veil{background:linear-gradient(0deg,#061714 48%,transparent 100%)}#c9tabs{justify-content:flex-start}}@media(max-width:560px){.c9layout{grid-template-columns:1fr;margin-top:220px}#c9art{height:300px}.c9intro h1{font-size:40px}#c9tabs button{min-width:110px}}</style><style>
+#explora,#catalogo{max-width:1500px;width:100%;padding:42px 5% 32px;margin:auto;scroll-margin-top:85px}#explora>h2,#catalogo>h2{font-size:clamp(36px,5.5vw,84px);line-height:1.04;letter-spacing:-.055em;margin:12px 0 22px;color:#f4fff9}#explora h2 em,#catalogo h2 em{font-style:normal;color:#9af2b5}#explora .showcase{position:relative;isolation:isolate;display:flex;align-items:center;min-height:clamp(350px,35vw,530px);padding:5% 6%;overflow:hidden;border:1px solid #82e9ad88;border-radius:30px;background:radial-gradient(ellipse at 75% 45%,#195b51,#062b29 55%,#061d1b);box-shadow:0 12px 55px #0006,inset 0 0 35px #63dba311}#explora .showcase>div:not(.giant){position:relative;z-index:3;width:43%;max-width:480px}#explora .giant{display:none}#explora #featureImg{position:absolute;inset:0 0 0 auto;width:64%;height:100%;max-height:none;object-fit:cover;object-position:center;z-index:1;animation:none;filter:none;mask-image:linear-gradient(90deg,transparent 0%,#000 25%);border-radius:0;transform:none}#explora .showcase:after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,#062522 0%,#062522ed 27%,#06252288 43%,transparent 67%)}#explora #featureName{font-size:clamp(42px,6.3vw,96px);letter-spacing:-.055em;line-height:1;margin:18px 0;color:white}#explora #featureCat{color:#c0f65a;font-weight:800;letter-spacing:.2em}#explora p{color:#effaf4;font-size:clamp(15px,1.45vw,21px);line-height:1.55}#explora .controls button{border-color:#9deeb8;background:#143c35;box-shadow:0 0 18px #76e4b122;min-width:48px;min-height:48px}#catalogo .filters button{border-radius:15px;padding:15px 20px;min-height:50px;border-color:#6acaa780}#catalogo .filters button.active{background:#174d38;color:#d9ff8b;border-color:#d9ff8b;box-shadow:0 0 18px #a8ef6a55}#catalogo .tile{border-color:#76e4b155;border-radius:20px;overflow:hidden;background:#0d302b}#catalogo .tile img{height:180px;object-fit:cover}#catalogo .tile:hover{box-shadow:0 0 24px #76e4b144}#catalogo #search{border-color:#9bd9c5;background:#102f2b;color:white;min-height:48px} @media(max-width:650px){#explora .showcase{min-height:620px;align-items:flex-end;padding:24px}#explora #featureImg{width:100%;height:58%;inset:0 0 auto;mask-image:linear-gradient(180deg,#000 70%,transparent)}#explora .showcase:after{background:linear-gradient(0deg,#062522 0%,#062522 32%,transparent 65%)}#explora .showcase>div:not(.giant){width:100%;max-width:none}#explora #featureName{font-size:48px}}
+</style><style>#betaFloat{position:absolute;left:47%;top:35%;width:20%;z-index:2;pointer-events:none;filter:drop-shadow(0 14px 22px #0009);animation:bfloat 5s ease-in-out infinite}#betaDust{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}#betaDust i{position:absolute;width:4px;height:4px;background:#b7ffbd;border-radius:50%;box-shadow:0 0 12px #8dffad;animation:bdust 7s infinite ease-in-out}#betaDemo{margin:24px auto;padding:24px;border:1px solid #427765;border-radius:24px;background:#102b25;max-width:1100px}#betaDemo button{padding:12px 18px;border:1px solid #6ca58c;border-radius:24px;background:#183b32;color:white;cursor:pointer}#betaScreen{height:260px;display:grid;place-items:center;overflow:hidden;perspective:800px;background:radial-gradient(ellipse,#285a49,#071b18);border-radius:18px;margin:15px 0}#betaScreen img{max-width:65%;max-height:210px;object-fit:contain;filter:drop-shadow(0 20px 16px #0008)}#betaScreen.play img{animation:bclip 6s ease-in-out both}@keyframes bclip{0%{opacity:0;transform:scale(.65) rotate(-8deg)}30%,70%{opacity:1;transform:scale(1.1)}100%{opacity:1;transform:scale(.9)}}@keyframes bfloat{50%{translate:0 -16px;rotate:3deg}}@keyframes bdust{0%,100%{opacity:0;translate:0 15px}50%{opacity:.8;translate:18px -35px}}@media(prefers-reduced-motion:reduce){#betaFloat,#betaDust i,#betaScreen.play img{animation:none!important}}@media(max-width:700px){#betaFloat{width:24%;left:38%;top:23%}}</style><style id="beta94fix">
+/* Keep lexical spellings intact; allow natural breaks only at spaces. */
+h1,h2,h3,h4,.tile h3,#gameBoard .prompt,#c9ara,#c9es,#c9tabs button span{overflow-wrap:normal!important;word-break:normal!important;hyphens:none!important;text-wrap:balance}
+.c9layout{grid-template-columns:minmax(0,1.12fr) minmax(0,1.55fr) minmax(230px,1fr)}.c9intro{min-width:0;container-type:inline-size}.c9intro h1{font-size:clamp(24px,17cqi,76px);letter-spacing:-.045em;line-height:1.05;max-width:100%;overflow-wrap:normal!important;word-break:normal!important}.c9panel h2,#c9ara{font-size:clamp(18px,2vw,28px);line-height:1.2}.c9panel{overflow:visible}.c9panel select{max-width:100%}#betaFloat{display:none!important}#betaDust{z-index:0}.c9layout,.c9brand,.c9bottom{position:relative;z-index:3}#c9tabs button span{line-height:1.3}.tile h3{font-size:clamp(16px,1.7vw,23px)}#explora #featureName{font-size:clamp(30px,5vw,78px);line-height:1.08}#gameBoard button{overflow-wrap:normal;word-break:normal;hyphens:none;font-size:clamp(12px,1.2vw,16px)}
+@media(max-width:850px){.c9layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.c9intro h1{font-size:clamp(25px,15cqi,62px)}}@media(max-width:560px){.c9layout{grid-template-columns:minmax(0,1fr)}.c9intro h1{font-size:clamp(28px,12cqi,50px)}.c9panel h2,#c9ara{font-size:22px}#explora #featureName{font-size:clamp(30px,8vw,48px)}}
+</style><style>#labCanvas{background:radial-gradient(ellipse at 50% 65%,#285b55 0%,#102c30 38%,#07171d 75%);border-radius:20px;box-shadow:inset 0 0 40px #0007} </style><style>#lab3d{display:block!important}nav a[href="#lab3d"]{display:inline!important}.lab3stage{background:radial-gradient(ellipse at 50% 35%,#427565,#0a201d 70%)}#labCanvas{background:radial-gradient(ellipse at 50% 65%,#285b55 0%,#102c30 38%,#07171d 75%)}.lab3stage:before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(115deg,transparent 0 48px,#8bcf9a0c 49px 52px,transparent 53px 100px);z-index:1}.labDots{position:absolute;inset:0;pointer-events:none;z-index:2}.labDots button{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;padding:0;width:32px;height:32px;background:#e8c77d;color:#102b24;border:2px solid white;box-shadow:0 0 12px #e8c77d88}.lab3stage:fullscreen,.labExpanded{background:#071b18}.lab3stage:fullscreen canvas,.labExpanded canvas{height:100vh}.labExpanded{position:fixed;inset:0;z-index:100}.lab3stage:fullscreen .labDots{display:none}.lab3stage:fullscreen:after{content:'Esc para salir · Arrastra para girar';position:absolute;bottom:15px;left:20px}.labExpanded{position:relative}.labExpanded canvas{height:75vh}#labPart{min-height:65px}#manualV6 article{content-visibility:auto;contain-intrinsic-size:auto 65px}</style><style>#glosario{scroll-margin-top:90px}#glosario .gtools{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}#glosario .gleg{display:flex;flex-wrap:wrap;gap:8px;font-size:13px;margin:8px 0 20px}.gt{display:inline-block;border-radius:6px;padding:2px 7px;font-size:11px;font-weight:700;border:1px solid}.gt.P{background:#1d4a39;border-color:#6fc79a;color:#c9f2dc}.gt.N{background:#4a3a14;border-color:#e8c77d;color:#ffe9b5}.gt.Q{background:#223d5a;border-color:#8ab6e6;color:#d3e8ff}.gt.A{background:#4a2a4a;border-color:#d79ad7;color:#f6d6f6}.gt.X{background:#333;border-color:#999;color:#ddd}#ggrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}.gcard{background:#102b24;border:1px solid #ffffff25;border-radius:18px;padding:20px;min-width:0}.gcard h3{margin:4px 0 2px;font-size:28px;color:#e8c77d;overflow-wrap:anywhere}.gcard .es{margin:0 0 12px;color:#f5f0e4;font-weight:600}.gcard ul{list-style:none;padding:0;margin:0 0 12px}.gcard li{margin:6px 0;color:#c4d0c5}.gcard q{display:block;margin:10px 0 0;color:#f5f0e4;quotes:none}.gcard .tr{color:#a9b9ac;font-size:14px;margin:2px 0 12px}.gcard em{color:#c4d0c5}.gdoc{background:#e9e4d6;color:#102b24;border-radius:20px;padding:24px;margin-top:28px}.gdoc h3{margin-top:0}.gdoc p,.gdoc li{color:#35554a}</style><style>#modelos3d{scroll-margin-top:90px}#m3box{border:1px solid #ffffff30;border-radius:24px;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#427565,#0a201d 70%)}#m3v{width:100%;height:min(480px,70vh);display:block;--poster-color:transparent}#m3bar{padding:16px 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#102b24}#m3bar select{padding:12px;background:#173a31;color:#fff;border:1px solid #789285;border-radius:12px;max-width:100%}#m3info{margin:0;flex:1 1 260px;color:#c4d0c5}#m3prog{height:4px;background:#e8c77d;width:0;transition:width .2s}</style><link id="professional" rel="stylesheet" href="professional.css"/><script defer src="professional.js"></script><link rel="stylesheet" href="identidad.css"><script src="lectura.js" defer></script><link rel="stylesheet" href="atlas.css"><script defer src="atlas.js"></script></head><body><div id="bar"></div><header><a class="brand" href="./" aria-label="Araona, inicio">ARAONA</a><nav><a href="#cinema9">Experiencia</a><a href="#explora">Explora</a><a href="#catalogo">Catálogo</a><a href="#practica">Practica</a><a href="#audioLab">Escucha</a><a href="#games">Juegos</a><a href="#lab3d">3D</a><a href="#glosario">Glosario</a><a href="#modelos3d">Modelos 3D</a><a href="#manualV6">Manual completo</a><a href="#fichasV7">25 fichas</a><a href="#academia">Defensa</a></nav><button aria-pressed="false" class="motion-toggle" id="motionToggle">Reducir movimiento</button></header><main><section id="cinema9" aria-label="Explorador cinematográfico"><div id="c9art"></div><div id="c9veil"></div><div class="c9brand">ARAONA <small> / MANUAL DIGITAL</small><a href="recorrido.html">Recorrido ↗</a><span class="c9beta">EDICIÓN ACADÉMICA</span></div><div class="c9layout"><div class="c9intro"><div id="c9number"></div><h1 id="c9title"></h1><p>Una lengua, nuevos horizontes. Explora las propuestas léxicas del manual.</p><a href="#fichasV7" class="c9button">Explorar atlas ↗</a></div><div class="c9space"></div><aside class="c9panel"><small>FICHA LÉXICA / PROPUESTA</small><h2 id="c9es"></h2><p id="c9ara"></p><label for="c9terms">Seleccionar término</label><select id="c9terms"></select><audio id="c9audio" controls preload="none"></audio><p class="c9note">Pronunciación sintética experimental. Pendiente de validación comunitaria.</p><button id="c9read">Consultar página original ↗</button></aside></div><div class="c9bottom"><button id="c9prev" aria-label="Capítulo anterior">‹</button><div id="c9tabs"></div><button id="c9next" aria-label="Capítulo siguiente">›</button></div></section><div id="jump17"><a href="#audioLab">Escuchar</a><a href="#games">Jugar</a><a href="#modelos3d">Museo 3D</a><a href="#manualV6">Leer el libro</a><a href="#academia">Presentación</a></div><section id="betaDemo"><span class="eyebrow">LABORATORIO BETA / PREVISUALIZACIÓN</span><h2>Conceptos en movimiento</h2><p>Demostración animada de objetos y audio experimental. No es un microvideo definitivo ni un modelo 3D real.</p><label for="betaTerm">Propuesta léxica</label> <select id="betaTerm"></select><div id="betaScreen"><img id="betaClip" alt="Ilustración de la categoría"></div><button id="betaPlay">▶ Reproducir demostración</button> <button id="betaStop">Detener</button><p id="betaCaption" aria-live="polite"></p><audio id="betaAudio" controls preload="none"></audio></section><section class="hero" id="inicio"><div class="hero-bg" id="heroBg"></div><div><span class="eyebrow">Lengua · cultura · innovación</span><h1>ARAONA<span style="color:#e8c77d">.</span></h1><h2 style="font-size:clamp(24px,4vw,48px)">Una lengua, nuevos horizontes.</h2><p>Explora conceptos del mundo contemporáneo en un prototipo didáctico del Manual de Neologismos en la Lengua Araona.</p><a class="cta" href="#cinema9">Explorar los capítulos ↑</a></div></section><section aria-label="Galería cinematográfica" class="motion" id="motion"><div class="stage"><div class="stage-bg" id="stageBg"></div><div class="stage-word" id="stageWord"></div><img alt="" class="stage-object" id="stageObj"/><div class="stage-copy"><span class="eyebrow" id="stageCat"></span><h2 id="stageName"></h2><p id="stageDesc"></p></div><div class="stage-nav" id="stageNav"></div><span class="stage-index" id="stageIndex"></span><div class="stage-meter"><i id="stageMeter"></i></div></div></section><section class="wrap" id="explora"><span class="eyebrow">01 / Descubrimiento</span><h2>El mundo en <em>movimiento.</em></h2><div class="showcase"><div class="giant" id="giant"></div><div><span class="eyebrow" id="featureCat"></span><h2 id="featureName"></h2><p>Observa el objeto y reconoce su significado.</p><p id="featureAra" style="color:#e8c77d;font-weight:700"></p><div class="controls"><button aria-label="Objeto anterior" id="prevFeature">←</button><button aria-label="Objeto siguiente" id="nextFeature">→</button><span id="featureCount"></span></div></div><img alt="" class="float" id="featureImg"/></div></section><section class="wrap" id="catalogo"><span class="eyebrow">02 / Biblioteca visual</span><h2>Explora los <em>conceptos.</em></h2><p>Selecciona una categoría o busca un concepto. Abre cualquier tarjeta para estudiarlo.</p><input aria-label="Buscar concepto" id="search" placeholder="Buscar concepto…"/><div class="filters" id="filters"></div><div class="grid" id="cards"></div></section><section class="wrap" id="practica"><span class="eyebrow">03 / Aprendizaje activo</span><h2>Pon a prueba tu memoria.</h2><div class="quiz"><img alt="Objeto que debes identificar" id="quizImg"/><div><small id="score"></small><h3>¿Qué concepto representa esta imagen?</h3><div id="options"></div><p aria-live="polite" id="feedback"></p><button id="next">Siguiente pregunta →</button><button id="reset">Reiniciar ejercicio</button></div></div></section><section class="wrap" id="lab3d"><span class="eyebrow">05 / Laboratorio tridimensional</span><h2>Explora desde otro ángulo.</h2><p>Arrastra el modelo para girarlo. Cambia la escala y la iluminación para observar su estructura. Los modelos son esquemáticos, no reproducciones fotográficas.</p><div class="lab3layout"><div class="lab3stage"><span class="eyebrow lab3tag">MODELO 3D · LOCAL</span><button id="labExit96" style="position:absolute;right:12px;top:12px;z-index:4" hidden>Salir</button><canvas aria-label="Modelo tridimensional. Usa las flechas para girar y más o menos para ampliar." id="labCanvas" tabindex="0"></canvas></div><div class="lab3panel"><label for="labModel">Objeto</label><select id="labModel"><option value="robot">Robot</option><option value="auto">Automóvil</option><option value="telefono">Teléfono móvil</option><option value="microscopio">Microscopio</option></select><h3 id="labName"></h3><p id="labDesc"></p><label>Acercamiento <input id="labZoom" max="155" min="65" type="range" value="100"/></label><label>Iluminación <input id="labLight" max="100" min="20" type="range" value="80"/></label><button aria-pressed="false" id="labSpin">Giro automático</button><button id="labReset">Restablecer</button><button id="labDemo96" aria-pressed="false">Demostrar funcionamiento</button><button id="labFull96">Pantalla completa</button><p id="labPart" aria-live="polite"></p><div id="labAudio"></div><p id="labQuestion"></p><div id="labAnswers"></div><p aria-live="polite" id="labFeedback"></p></div></div></section></main><section class="wrap" id="audioLab"><span class="eyebrow">04 / Laboratorio audiovisual</span><h2>Escucha. <span>Repite.</span> Aprende.</h2><p>25 propuestas con la voz sintética Axel de ElevenLabs. Las pronunciaciones son experimentales y están pendientes de validación. Uso educativo no comercial.</p><div class="audioGrid"><div class="audioPanel"><label for="audioSearch">Buscar palabra</label><input id="audioSearch" placeholder="Español o araona"/><div id="audioList"></div></div><div class="audioPanel"><small>REPRODUCTOR</small><h3 id="audioTitle"></h3><h2 id="araWord"></h2><audio controls="" id="araPlayer" preload="none"></audio><p>Escucha y repite a tu ritmo.</p><button id="slowAudio">Velocidad: normal</button><button id="repeatAudio">Repetición: no</button></div></div><div class="audioPanel"><span class="eyebrow">05 / Comprensión auditiva</span><h3>Escucha e identifica la palabra</h3><p id="listenScore">Aciertos: 0 / 0</p><audio controls="" id="listenPlayer" preload="none"></audio><div id="listenOptions"></div><p aria-live="polite" id="listenFeedback"></p><button id="listenNext">Nueva pregunta</button></div></section><section class="wrap" id="games"><span class="eyebrow">07 / Game Edition</span><h2>Aprende jugando.</h2><p>Practica las propuestas experimentales del manual. Los audios son sintéticos y no validados.</p><div class="gameStats"><div><small>PUNTOS</small><strong id="gp">0</strong></div><div><small>ACIERTOS</small><strong id="ga">0</strong></div><div><small>LOGROS</small><strong id="gb">Explorador</strong></div></div><div class="audioPanel"><label for="difficulty">Dificultad </label><select id="difficulty"><option value="3">Inicial</option><option value="5">Intermedia</option><option value="8">Avanzada</option></select><div id="gameModes"><button data-mode="images">Imagen y palabra</button><button data-mode="memory">Memoria visual</button><button data-mode="match">Asociación</button><button data-mode="listen">Reto auditivo</button><button data-mode="flash">Tarjetas</button></div><h3 id="gameTitle"></h3><p id="gameHint"></p><div id="gameBoard"></div><p aria-live="polite" id="gameFeedback"></p><button id="gameNext">Nueva ronda</button><button id="gameReset">Borrar progreso</button><small id="saveNote"></small></div></section><section class="wrap" id="glosario"><span class="eyebrow">08 / Glosario de estudio</span><h2>Cada palabra, con su fuente.</h2><p>Desglose de componentes, sentido y frase de ejemplo de cada propuesta del manual. La etiqueta de cada raíz indica si está documentada en Pitman (1981), si es una propuesta del manual o si viene del quechua o el aimara. Ortografía práctica: la <b>j</b> representa el sonido /h/ o /x/.</p><div class="gleg"><span class="gt P">Pitman 1981</span><span class="gt N">Propuesta del manual</span><span class="gt Q">Quechua</span><span class="gt A">Aimara</span><span class="gt X">Fuente no indicada</span></div><div class="gtools"><input aria-label="Buscar en el glosario" id="gq" placeholder="Buscar en español o araona" type="search"/></div><div class="filters" id="gfilters"></div><p id="gcount" role="status"></p><div id="ggrid"></div><div class="gdoc"><h3>Guía para facilitadores</h3><p><b>Sesión sugerida de 35 minutos:</b></p><ol><li>5 min: observar las imágenes.</li><li>5 min: reconocer los términos.</li><li>10 min: analizar los componentes.</li><li>5 min: repasar por escrito.</li><li>10 min: resolver actividades y comentar respuestas.</li></ol><p><b>Evaluación integradora:</b> elige un término de cada campo temático; escribe su significado, identifica sus componentes y explica una situación de uso (15 puntos, uno por elemento correcto). Registra las dudas sin penalizar las variantes de los hablantes.</p><p>Los neologismos y las frases son propuestas de estudio: deben validarse con hablantes y con la comunidad araona. Fuente: Franz Daniel Morales Siñani, Manual de Neologismos en la Lengua Araona, UMSA, 2026.</p></div><script>const G=[
+["Maji-joloi","Internet",0,"maji=hilo:P;joloi=grande (inspirado en aimara jach'a):N","Una red tan grande como el cielo.","Maji-joloi jidyo aja i.","El internet funciona aquí."],
+["A-pome","Robot",0,"a=hacer; construir:P;pome=persona:N","El que hace como una persona.","A-pome jidojo cuahuea.","El robot cosecha yuca."],
+["Huati-iyo","Electricidad",0,"huati=relámpago:N;iyo=poder (cf. aiyo):P","El poder natural contenido en la chispa.","Huati-iyo jidojo etae ajai.","La electricidad ilumina la casa."],
+["Baepa-etoa","Satélite",0,"baepa=cielo:P;etoa=ojo:P","Ojo del cielo: observa desde lo alto.","Baepa-etoa jidojo maji-joloi.","El satélite conecta el internet."],
+["Mimi-tsidi","Teléfono móvil",0,"mimi=hablar:P;tsidi=pequeño:P","Hablar chiquito: la voz que viaja a distancia.","Mimi-tsidi jidyo eani.","El teléfono móvil está aquí."],
+["Mimi-maji","Red social",0,"mimi=hablar:P;maji=hilo:P","El tejido invisible de las voces en comunidad.","Mimi-maji jidojo miminipo.","La red social conecta a las personas."],
+["Etoajuch'uy","Microscopio",1,"etoa=ojo:P;juch'uy=pequeño:Q","El ojo que revela lo invisible.","Etoajuch'uy jidojo neda-ena.","El microscopio ve los microbios."],
+["Jilicatsa","Investigación",1,"jilica=papel:P;tsa=buscar:P","Buscar en los datos para descubrir.","Jilicatsa jidojo maji-joloi.","La investigación usa el internet."],
+["Baetotsa","Descubrimiento",1,"baeto=ver activamente (de ba, ver):N;tsa=buscar:P","Mirar para encontrar algo nuevo.","Baetotsa jidojo pacha-joloi.","El descubrimiento cambió el mundo."],
+["Huatiyiojuch'uy","Energía renovable",2,"huati=relámpago:N;iyo=poder:P;juch'uy=pequeño:Q","El pequeño poder del relámpago, sumado en muchas fuentes.","Huatiyiojuch'uy jidojo cuada da.","La energía renovable nos ayuda en casa."],
+["Pachayawi","Cambio climático",2,"pacha=mundo:Q;yawi=cambio:N","El mundo que cambia su forma de respirar.","Pachayawi jidojo ena tsahua.","El cambio climático afecta al agua."],
+["Pachapome","Biodiversidad",2,"pacha=mundo:Q;pome=ser vivo:N","Todos los seres que viven en el mundo.","Pachapome jidojo cuada ela.","La biodiversidad nos da vida."],
+["Jilicajuch'uy","Reciclaje",2,"jilica=papel:P;juch'uy=pequeño:Q","Dar valor a lo que parece inútil.","Jilicajuch'uy jidojo majajene.","El reciclaje ayuda al medio ambiente."],
+["Ena-micata","Contaminación",2,"ena=agua:P;micata=estar enfermo:P","El agua enferma que advierte al ecosistema.","Ena-micata jidojo pachayawi.","La contaminación afecta al cambio climático."],
+["Pacha-etae","Ecosistema",2,"pacha=mundo:Q;etae=casa:P","La casa del mundo para todos los seres.","Pacha-etae eta ajai.","El ecosistema está en peligro."],
+["Cuada-cuiña","Conservación",2,"cuada=nosotros (incluyente):P;cuiña=cuidar; criar:P","El cuidado colectivo de la naturaleza.","Cuada-cuiña jidojo pachapome.","La conservación protege la biodiversidad."],
+["Puri-maji","Automóvil",3,"puri=caminar:Q;maji=hilo, trama:P","Una red que se mueve.","Puri-maji jidojo cuada ela.","El automóvil nos lleva a casa."],
+["Chaka-juchuy","Bicicleta",3,"chaka=pie (adaptado de ch'aka):A;juchuy=pequeño:Q","El pequeño pedal que ayuda a caminar.","Chaka-juchuy jidojo puri da.","La bicicleta ayuda a caminar."],
+["Purimajijach'a","Autobús",3,"puri=caminar:Q;maji=hilo, trama:P;jach'a=grande:A","La gran red que camina junta.","Purimajijach'a jidojo cuada jach'a.","El autobús transporta a muchas personas."],
+["Puripeama","Tren",3,"puri=caminar:Q;peama=metal:P","Caminar sobre el metal.","Puripeama jidojo majajene.","El tren cruza la ciudad."],
+["Kamachiña","Democracia",4,"kamachi=gobernar:Q;-ña=esencia (sufijo propuesto):N","La esencia del buen gobierno colectivo.","Kamachiña jidojo cuada apojene.","La democracia guía nuestra comunidad."],
+["Bamemiri","Justicia",4,"bame=pensar:P;miri=puro, honesto:N","El pensamiento puro que equilibra.","Bamemiri jidojo jincisa jai.","La justicia protege a la gente."],
+["Pomemiri","Derechos humanos",4,"pome=persona:N;miri=puro, honesto:N","La persona que merece dignidad por esencia.","Pomemiri jidojo cuada pacha.","Los derechos humanos son importantes en la comunidad."],
+["Pomejewa","Igualdad",4,"pome=persona:N;jewa=igual:N","Cada ser humano es reflejo de otro.","Pomejewa jidojo cuada apojene.","La igualdad une a la comunidad."],
+["Pomekamachi","Ciudadanía",4,"pome=persona:N;kamachi=gobierno:Q","La persona que participa en el gobierno común.","Pomekamachi jidojo jircasa jai.","La ciudadanía otorga derechos y deberes."],
+["Yati-pakiña","Escuela",5,"yati=saber:X;pakiña=casa:X","Casa del saber.","",""],
+["Yati-wariña","Profesor/a",5,"yati=saber:X;wariña=dar:X","Quien entrega el saber.","",""],
+["Yati-mikiña","Estudiante",5,"yati=saber:X;mikiña=tomar:X","Quien toma el saber.","",""],
+["Yati-tuma","Libro",5,"yati=saber:X;tuma=memoria:X","Memoria del saber.","",""],
+["Ñakiña","Enfermedad",5,"ñaki=dolor:X","Dolor del cuerpo.","",""],
+["Ñaki-pakiña","Hospital",5,"ñaki=dolor:X;pakiña=casa:X","Casa del dolor: donde se atiende al cuerpo.","",""],
+["Ñaki-puririña","Médico/a",5,"ñaki=dolor:X;puririña=curar, aliviar:X","Quien sana el dolor.","",""],
+["Jawi-jawiña","Traducir",5,"jawi=palabra (repetida):X","Pasar palabra a palabra.","",""],
+["Illariña","Arte",5,"illari=brillo, luz:X","Forma de la luz.","",""]];
+const CH=["Tecnología","Ciencia y salud","Medio ambiente","Transporte","Sociedad y política","Ampliación: educación, salud y otras áreas"];
+const TG={P:"Pitman 1981",N:"Propuesta del manual",Q:"Quechua",A:"Aimara",X:"Fuente no indicada"};
+const ge=id=>document.getElementById(id),gn=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+let gc=-1,gau=null;const gb=ge("gfilters");
+function gr(){const q=gn(ge("gq").value);const L=ge("ggrid");L.replaceChildren();let n=0;G.forEach((g,k)=>{if((gc>=0&&g[2]!==gc)||!gn(g[0]+" "+g[1]).includes(q))return;n++;const a=document.createElement("article");a.className="gcard";a.style.setProperty("--band",["#d5b06b","#87c9ba","#9fbd71","#da9666","#dbbcab","#9badc9"][g[2]]);const h=document.createElement("small");h.textContent=CH[g[2]].toUpperCase();const t=document.createElement("h3");t.textContent=g[0];const e=document.createElement("p");e.className="es";e.textContent=g[1];const u=document.createElement("ul");g[3].split(";").forEach(p=>{const[r,m]=p.split(":")[0].split("="),tg=p.split(":")[1];const li=document.createElement("li");li.append(r+" = "+m+" ");const s=document.createElement("span");s.className="gt "+tg;s.textContent=TG[tg];li.append(s);u.append(li)});const sy=document.createElement("p");const em=document.createElement("em");em.textContent="Sentido: "+g[4];sy.append(em);a.append(h,t,e,u,sy);if(g[5]){const x=document.createElement("q");x.textContent=g[5];const y=document.createElement("p");y.className="tr";y.textContent="→ "+g[6]+" (frase ilustrativa, por validar)";a.append(x,y)}if(k<25){const b=document.createElement("button");b.textContent="▶ Escuchar (voz sintética)";b.onclick=()=>{if(gau)gau.pause();gau=new Audio(recordings[k].src);gau.play()};a.append(b);const v=document.createElement("button");v.textContent="Ver en 3D";v.onclick=()=>window.open3d(k);a.append(v)}L.append(a)});ge("gcount").textContent=n+" de "+G.length+" entradas"}
+["Todas",...CH].forEach((c,i)=>{const b=document.createElement("button");b.textContent=i?c.split(":")[0]:c;b.classList.toggle("active",i-1===gc);b.onclick=()=>{gc=i-1;[...gb.children].forEach(x=>x.classList.toggle("active",x===b));gr()};gb.append(b)});ge("gq").oninput=gr;gr();</script></section><section class="wrap" id="modelos3d"><span class="eyebrow">09 / Modelos 3D</span><h2>Gira cada concepto.</h2><p>Un modelo tridimensional por cada una de las 25 propuestas. Arrastra para girar y usa la rueda o los dedos para acercar. Cada modelo se descarga solo cuando pulsas «Cargar». Son figuras esquemáticas originales para practicar el vocabulario.</p><div id="m3box"><div id="m3prog"></div><model-viewer id="m3v" alt="Modelo 3D del concepto seleccionado" camera-controls="" auto-rotate="" shadow-intensity="1" interaction-prompt="none"></model-viewer><div id="m3bar"><label for="m3sel">Concepto</label><select id="m3sel"></select><button id="m3load" type="button">Cargar modelo</button><button id="m3hear" type="button">▶ Escuchar</button><p id="m3info" role="status" aria-live="polite"></p></div></div><script type="module">(()=>{const M=[["00.glb", 16.3], ["01.glb", 18.2], ["02.glb", 12.1], ["03.glb", 14.7], ["04.glb", 12.8], ["05.glb", 20.9], ["06.glb", 12.6], ["07.glb", 23.4], ["08.glb", 12.1], ["09.glb", 14.5], ["10.glb", 16.0], ["11.glb", 21.9], ["12.glb", 16.9], ["13.glb", 16.8], ["14.glb", 19.5], ["15.glb", 30.9], ["16.glb", 24.0], ["17.glb", 41.1], ["18.glb", 25.1], ["19.glb", 26.1], ["20.glb", 12.1], ["21.glb", 15.3], ["22.glb", 16.0], ["23.glb", 10.2], ["24.glb", 17.4]];const e=i=>document.getElementById(i),v=e("m3v"),sl=e("m3sel"),inf=e("m3info");let au=null;recordings.forEach((r,i)=>{const o=document.createElement("option");o.value=i;o.textContent=G[i][1]+" · "+G[i][0];sl.append(o)});function show(){const i=+sl.value;v.removeAttribute("src");e("m3prog").style.width="0";inf.textContent=G[i][0]+" ("+G[i][1]+"): "+G[i][4]+" Tamaño del modelo: "+M[i][1]+" KiB."}sl.onchange=show;e("m3load").onclick=()=>{if(!customElements.get("model-viewer")){inf.textContent="El visor 3D necesita conexión a internet para cargarse la primera vez.";return}inf.textContent="Cargando…";v.src="figuras/"+M[+sl.value][0]};v.addEventListener("progress",x=>{e("m3prog").style.width=Math.round(x.detail.totalProgress*100)+"%"});v.addEventListener("load",()=>{inf.textContent=G[+sl.value][0]+" · "+G[+sl.value][1]+": "+G[+sl.value][4]});v.addEventListener("error",()=>{inf.textContent="No se pudo cargar el modelo. Comprueba tu conexión y vuelve a pulsar «Cargar modelo»."});e("m3hear").onclick=()=>{if(au)au.pause();au=new Audio(recordings[+sl.value].src);au.play()};window.open3d=k=>{sl.value=k;show();e("modelos3d").scrollIntoView({behavior:"smooth"})};show()})()</script></section><section class="wrap" id="fichasV7"><h2>25 propuestas léxicas · atlas de aprendizaje</h2><p>Consulta la ficha original, escucha la pronunciación sintética experimental y asocia un microvideo local. Las formas son propuestas del manual, no términos comunitariamente validados. Los audios no sustituyen la pronunciación de hablantes.</p><input aria-label="Buscar propuestas" id="v7query" placeholder="Buscar en español o araona"/><div id="v7grid"></div><p id="v7status" role="status"></p></section><section class="wrap" id="manualV6"><h2>Manual digital completo</h2><p>Franz Daniel Morales Siñani · 2026 · 65 páginas originales</p><p class="v6note">Edición de estudio: los neologismos, ejemplos y pronunciaciones sintéticas son propuestas experimentales, no evidencia de aceptación comunitaria. Las formas con glotalizadas y otros rasgos de lenguas de contacto requieren revisión; su presencia no demuestra que sean fonemas del araona. Se conserva el texto fuente para permitir su revisión.</p><div class="v6tools"><input aria-label="Buscar en el manual" id="v6search" placeholder="Buscar en las 65 páginas" type="search"/><select aria-label="Capítulo" id="v6chapter"><option value="">Todos los capítulos</option><option value="Preliminares">Preliminares</option><option value="Marco teórico">Marco teórico</option><option value="Tecnología">Tecnología</option><option value="Ciencia y salud">Ciencia y salud</option><option value="Medio ambiente">Medio ambiente</option><option value="Transporte">Transporte</option><option value="Sociedad y política">Sociedad y política</option><option value="Apéndices y cierre">Apéndices y cierre</option></select><button id="v6reset">Ver todo</button></div><p aria-live="polite" id="v6count"></p><div id="v6pages"><article data-chapter="Preliminares" id="manual-page-1"><details><summary>01 · Preliminares — Carrera de Lingüística e Idiomas</summary><div class="v6body"><img alt="Página 1 del manual" height="1426" loading="lazy" src="recursos12/30eb385055c49f3eeccb.webp" width="1102"/><div><pre>U N I V E R S I D A D  M A Y O R  D E  S A N  A N D R E S
+Facultad de Humanidades y Ciencias de la Educación
+Carrera de Lingüística e Idiomas
+Manual de Neologismos
+en la lengua
+ARAONA
+M E D I A N T E  C R E A C I Ó N  L E X I C A L
+Autor
+Franz Daniel Morales Siñani
+· 2026 ·
+</pre></div></div></details></article><article data-chapter="Preliminares" id="manual-page-2"><details><summary>02 · Preliminares — P R E L I M I N A R E S</summary><div class="v6body"><img alt="Página 2 del manual" height="1426" loading="lazy" src="recursos12/9127a80fc06cb8d278ac.webp" width="1102"/><div><pre>Manual de Neologismos en la Lengua Araona
+2
+P R E L I M I N A R E S
+Notas sobre esta edición
+N O T A  S O B R E  L A  O R T O G R A F Í A  D E  E S T E  M A N U A L
+Este manual adopta una ortografía práctica que incluye la letra j para representar el sonido /h/ o /x/ (como en 
+maji, jilica, jidyo), siguiendo la convención ya extendida en las lenguas de contacto (quechua, aimara) presentes 
+en la región. Esta elección es distinta de la propuesta estrictamente fonémica de Emkow (2012), que representa 
+ese sonido con h. Se declara aquí para que la decisión ortográfica sea explícita y no se confunda con un descuido.
+N O T A  S O B R E  E S T A  E D I C I Ó N
+Esta versión contrasta además cada raíz atribuida al araona con el diccionario de Pitman (1981) y corrige las que 
+no coincidían (maji, maja, tsoi, locui, hueno, hue, jene, tsau, yai, eto, apo, iyo, baepa, jiwasa). Las oraciones de 
+ejemplo son ilustrativas: palabras como jidojo, ela, da, majajene o apojene no figuran en Pitman (1981) y deben 
+validarse con hablantes. Esta versión revisa la fonología de base del manual conforme a la descripción de Emkow 
+(2012): cuatro vocales fonémicas, dieciocho consonantes y una estructura silábica abierta, (C)V, sin codas. Todos 
+los términos de este manual ya se ajustaban a ese patrón; esta edición corrige además las referencias 
+bibliográficas y las descripciones que aún citaban un patrón CV(C) cerrado, tomado de una lectura incompleta de 
+Pitman (1980, 1981).
+</pre></div></div></details></article><article data-chapter="Preliminares" id="manual-page-3"><details><summary>03 · Preliminares — Í N D I C E  G E N E R A L</summary><div class="v6body"><img alt="Página 3 del manual" height="1426" loading="lazy" src="recursos12/fee729e6f18a67bf4758.webp" width="1102"/><div><pre>Manual de Neologismos en la Lengua Araona
+3
+Í N D I C E  G E N E R A L
+Tabla de contenidos
+Prefacio — Introducción.............................................................................................4
+Capítulo I — Marco teórico.........................................................................................6
+Capítulo II — Neologismos de Tecnología................................................................9
+Capítulo III — Neologismos de Ciencia y Salud....................................................23
+Capítulo IV — Neologismos de Medio Ambiente..................................................31
+Capítulo V — Neologismos de Transporte.............................................................42
+Capítulo VI — Neologismos de Sociedad y Política..............................................49
+Apéndices y recursos................................................................................................58
+</pre></div></div></details></article><article data-chapter="Preliminares" id="manual-page-4"><details><summary>04 · Preliminares — Prefacio — Introducción</summary><div class="v6body"><img alt="Página 4 del manual" height="1426" loading="lazy" src="recursos12/79ed4b3d4595385d6e2e.webp" width="1102"/><div><pre>Manual de Neologismos en la Lengua Araona
+4
+Prefacio — Introducción
+Este manual se elabora en apoyo a la enseñanza, reflexión y revitalización del idioma araona, por medio de la 
+creación de neologismos contemporáneos.
+La lengua araona, expresiva y profundamente interrelacionada con la cosmovisión amazónica, hoy enfrenta el 
+reto de nombrar realidades contemporáneas como tecnología, salud, educación, medio ambiente y vida 
+comunitaria en transformación. Este manual propone un conjunto de palabras nuevas, cuyas raíces se 
+sustentan en principios culturales, tradiciones, metáforas propias, así como influencias respetuosas de lenguas 
+indígenas de contacto.
+Se han tomado en cuenta tanto la forma como el significado de cada palabra, de modo que reflejen la lógica 
+interna y la manera de entender el mundo de los araona. Como en idiomas construidos, como las lenguas 
+élficas de Tolkien, se han utilizado técnicas de creación léxica que han sido adaptadas cuidadosamente para no 
+interferir con la identidad cultural del pueblo araona.
+En este caso, se busca compartir y facilitar la discusión y co-creación sobre los términos propuestos, 
+enriqueciéndolos con los propios comunitarios, educadores y las comunidades.
+</pre></div></div></details></article><article data-chapter="Preliminares" id="manual-page-5"><details><summary>05 · Preliminares — Orientaciones didácticas para el uso del</summary><div class="v6body"><img alt="Página 5 del manual" height="1426" loading="lazy" src="recursos12/77b6055faa779654a439.webp" width="1102"/><div><pre>Manual de Neologismos en la Lengua Araona
+5
+Orientaciones didácticas para el uso del 
+manual
+Propósito
+Reconocer, comprender y practicar las propuestas léxicas mediante imágenes, composición 
+de palabras y actividades de aplicación. El material está dirigido a niños, jóvenes, adultos y 
+facilitadores.
+Observar y comprender
+Utilice las ilustraciones y las fichas de cada capítulo. Relacione el objeto o concepto con el 
+término y explique sus componentes en castellano. Invite a los participantes a comentar si la 
+propuesta resulta comprensible.
+Reconocer y practicar
+Observe la imagen, escuche el término dos veces, repítalo y relacione su significado con la ficha. Después, 
+identifique los componentes léxicos y realice las actividades escritas.
+Aprender con recursos digitales
+Abra Glosario_Araona_audio.html en un navegador para escuchar los 25 términos sin internet. En Word, use 
+los enlaces MP3 de cada ficha; mantenga la carpeta audios junto al manual.
+Trabajo sin conexión
+Los audios son aproximaciones experimentales generadas con voz sintética Axel (ElevenLabs), a partir de las 
+propuestas del manual. No constituyen pronunciaciones nativas verificadas ni sustituyen la validación 
+lingüística y comunitaria. Uso educativo no comercial.
+</pre></div></div></details></article><article data-chapter="Marco teórico" id="manual-page-6"><details><summary>06 · Marco teórico — C A P Í T U L O  I</summary><div class="v6body"><img alt="Página 6 del manual" height="1426" loading="lazy" src="recursos12/89eb68341b38adba9b1b.webp" width="1102"/><div><pre>Manual de Neologismos en la Lengua Araona
+6
+C A P Í T U L O  I
+Marco teórico
+Comparación entre la creación de palabras en 
+el élfico y en el araona
+J. R. R. Tolkien, autor de El Señor de los Anillos, no solo inventó historias: también creó lenguas completas, 
+como el quenya y el sindarin, habladas por los elfos. Estas lenguas no eran al azar. Estaban construidas con una 
+estructura lógica, coherente y hermosa, inspiradas en idiomas reales como el finés, el galés y el latín.
+Lo que Tolkien creó
+Raíces  básicas,  que  servían  como  punto  de  partida  para  muchas  palabras.  Reglas  fonológicas  (de 
+pronunciación) para que sonaran bien. Afijos y formas compuestas que permitían decir cosas nuevas sin 
+romper la armonía de la lengua.
+Por ejemplo, con la raíz KAL- ("luz"), podía crear: cala "luz", calima "brillante", calan "día". Cada palabra 
+estaba conectada con la anterior, formando una red de significados. Eso hacía que su lengua fuera natural, 
+como si hubiera evolucionado con el tiempo.
+Tolkien también usaba sufijos para convertir una raíz en una acción o sustantivo (linda "cantar" → lindë 
+"canto"), prefijos para dar dirección o modificar el sentido (ana- "hacia" + kal "luz" → anar "sol"), y 
+composición de palabras: calacirya "paso de luz", namárië "adiós" (literalmente "hacia el bienestar").
+¿Qué tiene que ver esto con el araona?
+Aunque Tolkien inventó sus lenguas, el proceso que usó sirve de inspiración para revitalizar lenguas reales. Así 
+como él cuidó cada palabra de sus elfos, nosotros también podemos crear palabras nuevas para el araona con el 
+mismo respeto, orden y belleza.
+La diferencia es que el araona no es ficción. Es una lengua viva, con raíces verdaderas, hablantes reales y una 
+historia que viene de los abuelos. Pero, al igual que el quenya, necesita crecer con sentido y cuidado, para poder 
+nombrar todo lo nuevo sin perder su alma.
+</pre></div></div></details></article><article data-chapter="Marco teórico" id="manual-page-7"><details><summary>07 · Marco teórico — ¿Cómo creaba palabras Tolkien? Prefijos y</summary><div class="v6body"><img alt="Página 7 del manual" height="1426" loading="lazy" src="recursos12/c71ce900b7c59374ad3c.webp" width="1102"/><div><pre>Manual de Neologismos en la Lengua Araona
+7
+¿Cómo creaba palabras Tolkien? Prefijos y 
+sufijos
+Tolkien, al crear sus lenguas élficas como el quenya y el sindarin, utilizaba afijos. Un afijo es una parte pequeña 
+que se añade a una palabra para cambiar o precisar su significado. Existen dos tipos principales.
+Sufijos (se agregan al final)
+Los sufijos se usan para transformar el significado de una raíz o palabra base. Tolkien usaba sufijos como -ndë, 
+que servía para convertir una acción en un sustantivo. Por ejemplo: raíz linda ("cantar") → con sufijo lindë 
+("canto", la acción de cantar transformada en un sustantivo). Es como en español cuando decimos amar → 
+amor, cantar → canto.
+Prefijos (se agregan al principio)
+Los prefijos modifican el significado de una palabra base agregando una idea al inicio. Tolkien usaba el prefijo 
+ana-, que significa "hacia". Por ejemplo: ana- ("hacia") + kal ("luz") → anar ("sol"), literalmente "lo que está 
+hacia la luz". Así, con solo una raíz y un prefijo, se puede crear una palabra rica en significado.
+¿ P O R  Q U É  E S  I M P O R T A N T E  E S T O ?
+Con estos pequeños elementos, prefijos y sufijos, Tolkien podía construir muchas palabras nuevas sin perder la 
+lógica del idioma. Eso le permitía crear un lenguaje completo, natural y ordenado, donde todas las palabras 
+parecían estar conectadas entre sí.
+</pre></div></div></details></article><article data-chapter="Marco teórico" id="manual-page-8"><details><summary>08 · Marco teórico — Composición de palabras</summary><div class="v6body"><img alt="Página 8 del manual" height="1426" loading="lazy" src="recursos12/17578f0a97465bdd538a.webp" width="1102"/><div><pre>Manual de Neologismos en la Lengua Araona
+8
+Composición de palabras
+Además de usar prefijos y sufijos, Tolkien también combinaba palabras enteras para formar palabras 
+compuestas. Esto se llama composición léxica. Es como cuando en español decimos "parabrisas" = "para" + 
+"brisas", o "sacapuntas" = "saca" + "puntas".
+Estas palabras no solo tienen sentido gramatical, sino también una carga emocional y simbólica. Tolkien no 
+copiaba palabras de otras lenguas, sino que creaba palabras nuevas uniendo raíces propias. Esto le permitía 
+construir un idioma que sonaba auténtico, coherente y culturalmente profundo. Este mismo principio es el que 
+se usa en este manual para crear nuevas palabras en araona, respetando sus raíces, sus sonidos y su forma de 
+pensar.
+Mapa conceptual: cómo se forma un neologismo en este manual
+E L E M E N T O
+T O L K I E N
+A R A O N A  ( E S T E  M A N U A L )
+C O M P O S I C I Ó N  
+L É X I C A
+Palantír = palan ("lejos") + tír ("ver")
+Maji-joloi = maji ("hilo") + joloi ("grande")
+F U N C I Ó N  
+M E T A F Ó R I C A
+La piedra que ve lejos → visión mágica
+Red grande → red que conecta todo
+E S T É T I C A  
+F O N É T I C A
+Eufonía controlada: evita sonidos ásperos
+Estructura (C)V, única atestiguada en 
+araona
+</pre></div></div></details></article><article data-chapter="Tecnología" id="manual-page-9"><details><summary>09 · Tecnología — C A P Í T U L O  I I</summary><div class="v6body"><img alt="Página 9 del manual" height="1426" loading="lazy" src="recursos12/62bb81c8d1d206583470.webp" width="1102"/><div><pre>Manual de Neologismos en la Lengua Araona
+9
+C A P Í T U L O  I I
+Neologismos de Tecnología
+Seis propuestas léxicas para nombrar el internet, la electricidad, los satélites y los aparatos que 
+hoy forman parte de la vida cotidiana.
+</pre></div></div></details></article><article data-chapter="Tecnología" id="manual-page-10"><details><summary>10 · Tecnología — Maji-joloi</summary><div class="v6body"><img alt="Página 10 del manual" height="1426" loading="lazy" src="recursos12/6b166b910b7dd3caad89.webp" width="1102"/><div><audio controls="" id="v6audio10" preload="none" src="recursos12/7ce3907062914e39165f.mp3"></audio><p>Pronunciación sintética experimental · pendiente de validación.</p><pre>Manual de Neologismos en la Lengua Araona
+10
+Maji-joloi
+I N T E R N E T
+Escuchar audio 01 (MP3)
+D E S G L O S E    maji ("hilo", Pitman 1981) + joloi ("grande, extenso" — término creado)
+1. Origen y estructura del neologismo
+El componente joloi es un término creado inspirado en el aimara jach'a, que significa "grande", "amplio", o 
+"mayor". Se eligió adaptarlo fonológicamente como joloi, siguiendo los patrones del araona: se evita la 
+consonante glotalizada ch' que no está documentada en la fonología del araona, y se mantiene una estructura 
+(C)V, la única atestiguada en la lengua. El sufijo -oi ayuda a suavizar la sonoridad, evocando una forma más 
+fluida, armónica y pronunciable para hablantes araona.
+2. Fonología y morfología
+Maji está documentado en Pitman (1981) como "hilo" (y también como "barro, greda"); no se registra con el 
+sentido de "red", por lo que aquí se usa por metáfora: una red es una trama de hilos. Joloi actúa aquí como un 
+modificador adjetival, siguiendo la lógica de compuestos endocéntricos en araona: el núcleo (maji) recibe una 
+cualidad que lo amplía (joloi). Esta composición sigue las reglas fonológicas documentadas en Pitman (1980), 
+evitando diptongos complejos o combinaciones ajenas al sistema fonético del araona.
+3. Metáfora y visión cultural
+El internet no es solo "una red", sino una red que conecta a todo el mundo, por lo que la noción de grandeza y 
+extensión  es  clave.  En  araona,  como  en  muchas  lenguas  indígenas,  los  conceptos  abstractos  suelen 
+representarse con metáforas del entorno natural (ríos, redes, cielos, etc.), por eso se escogió una estructura 
+semántica que pudiera ser intuitiva: una red tan grande como el cielo.
+E J E M P L O  D E  U S O
+“Maji-joloi jidyo aja i.”
+→ “El internet funciona aquí.”
+</pre></div></div></details></article><article data-chapter="Tecnología" id="manual-page-11"><details><summary>11 · Tecnología — C O M P A R A C I Ó N  C O N  T O L K I E N</summary><div class="v6body"><img alt="Página 11 del manual" height="1426" loading="lazy" src="recursos12/27ab98ad85bb348fc128.webp" width="1102"/><div><audio controls="" id="v6audio11" preload="none" src="recursos12/2a2643e3c2d550012ef3.mp3"></audio><p>Pronunciación sintética experimental · pendiente de validación.</p><pre>Manual de Neologismos en la Lengua Araona
+11
+C O M P A R A C I Ó N  C O N  T O L K I E N
+A-pome
+R O B O T
+Escuchar audio 02 (MP3)
+D E S G L O S E    a ("hacer; construir", Pitman 1981) + pome ("persona/humano" — raíz propuesta en este 
+manual)
+1. Origen y estructura del neologismo
+A: verbo documentado en Pitman (1981) con el sentido de "hacer; construir" (también se registran po, me e 
+imea para "hacer"). La forma apo- no figura en el diccionario con ese sentido, por lo que en esta edición se usa 
+la raíz a, que evoca acción deliberada y función práctica. Pome: término propuesto como neologismo que 
+significa "persona" o "humano". En Pitman (1981) "persona" se registra como tsedapo y ecuicha; pome no 
+figura en el diccionario y se mantiene aquí como propuesta de este manual. Se escoge la forma pome por su 
+estructura fonológica clara (CV-CV) y por su cercanía semántica al concepto de ser humano.
+A-pome = "el que hace como una persona" → máquina que imita acciones humanas.
+E L E M E N T O
+T O L K I E N
+A R A O N A  ( E S T E  M A N U A L )
+C O M P O S I C I Ó N  
+L É X I C A
+Palantír = palan ("lejos") + tír ("ver")
+Maji-joloi = maji ("hilo") + joloi ("grande")
+F U N C I Ó N  
+M E T A F Ó R I C A
+La piedra que ve lejos → visión mágica
+Red grande → red que conecta todo
+E S T É T I C A  
+F O N É T I C A
+Eufonía controlada: evita sonidos ásperos
+Joloi mantiene el ritmo suave del araona
+</pre></div></div></details></article><article data-chapter="Tecnología" id="manual-page-12"><details><summary>12 · Tecnología — 2. Justificación del término</summary><div class="v6body"><img alt="Página 12 del manual" height="1426" loading="lazy" src="recursos12/30221d0d32a73f008ea6.webp" width="1102"/><div><pre>Manual de Neologismos en la Lengua Araona
+12
+2. Justificación del término
+Se evitó el uso de nakiri ("conectar"), ya que su presencia en neologismos anteriores había producido 
+redundancias semánticas innecesarias y confusión estructural. Se priorizó un enfoque funcional: el robot no se 
+define por lo que parece, sino por lo que hace (como haría un humano). Se aplicó el mismo principio que usó 
+Tolkien: dar significado por etimología y función, no por apariencia moderna.
+3. Coherencia fonológica
+A y pome siguen el patrón silábico único documentado en araona, (C)V. La combinación no genera diptongos 
+ni consonantes extrañas al sistema fonológico del araona descrito por Pitman (1980) y Emkow (2012). La 
+palabra es fácilmente pronunciable por hablantes araona, fluida y con acento en la penúltima sílaba: 
+[a.'po.me].
+4. Contexto cultural
+En lugar de importar la palabra "robot", se reconstruye desde los valores culturales del araona, donde los roles 
+y acciones son más importantes que las etiquetas abstractas. A-pome puede entenderse como un "ayudante 
+que trabaja como humano", reflejando el concepto tecnológico desde una perspectiva comunitaria y no desde 
+la occidental.
+E J E M P L O  D E  U S O
+“A-pome jidojo cuahuea.”
+→ “El robot cosecha yuca.”
+La frase respeta el orden SOV del araona y muestra al robot desempeñando una acción concreta en un entorno 
+cotidiano.
+C O M P A R A C I Ó N  C O N  T O L K I E N
+E L E M E N T O
+T O L K I E N
+A R A O N A  ( E S T E  M A N U A L )
+O R I G E N  D E L  
+T É R M I N O
+"Orc" basado en Orcneas (criaturas 
+artificiales de la mitología germánica)
+A-pome ("el que hace como humano")
+M É T O D O  D E  
+C R E A C I Ó N
+Uso de raíces antiguas combinadas con 
+metáforas funcionales
+Composición de raíces funcionales y 
+humanas
+F O N O L O G Í A
+Orc = palabra breve, sonora, potente
+A-pome = estructura CV-CV + claridad 
+semántica
+V I S I Ó N  D E L  S E R
+Orc como ser deformado de los elfos 
+(parodia de lo humano)
+Pome como figura humana, neutral o 
+colaboradora
+</pre></div></div></details></article><article data-chapter="Tecnología" id="manual-page-13"><details><summary>13 · Tecnología — Huati-iyo</summary><div class="v6body"><img alt="Página 13 del manual" height="1426" loading="lazy" src="recursos12/f4419a6cc80cdd3b4ccb.webp" width="1102"/><div><audio controls="" id="v6audio13" preload="none" src="recursos12/160257ac02a5efe98f04.mp3"></audio><p>Pronunciación sintética experimental · pendiente de validación.</p><pre>Manual de Neologismos en la Lengua Araona
+13
+Huati-iyo
+E L E C T R I C I D A D
+Escuchar audio 03 (MP3)
+D E S G L O S E    huati ("relámpago" — propuesto; no registrado en Pitman) + iyo ("poder", cf. aiyo 
+"poderoso" en Pitman)
+1. Origen y estructura del neologismo
+Huati: palabra propuesta con el sentido de "relámpago"; no figura en el diccionario de Pitman (1981), donde 
+"trueno" se registra como salala y "fuego" como cuati, por lo que debe verificarse con hablantes o con Emkow 
+(2012). Representa un fenómeno natural de gran energía y luz. Por su potencia simbólica y su conexión visual 
+con el concepto de electricidad, se convierte en una base semántica excelente. Iyo: raíz de aiyo ("poderoso, 
+capaz de actuar") e iyoda ("poderoso") en Pitman (1981); aquí se usa con el sentido de "poder". No se deriva del 
+aimara ch'ama: la coincidencia con ese término es solo conceptual.
+Huati-iyo = "poder del relámpago" — describe con precisión la naturaleza poderosa y energética de la 
+electricidad.
+2. Justificación del término
+Se evita el uso de préstamos del español como "electricidad" o formas derivadas de electro-, que no tienen 
+sentido para un hablante araona ni coherencia fonológica en su lengua. Se emplea una metáfora natural y 
+cultural: el relámpago es una manifestación visible de energía, y por tanto se utiliza para representar la fuente 
+simbólica de la electricidad.
+3. Coherencia fonológica
+Huati-iyo cumple con el único patrón silábico documentado para el araona, (C)V. El acento cae de forma 
+natural sobre la penúltima sílaba: ['hwa.ti.i.jo], favoreciendo la fluidez.
+4. Contexto cultural
+El relámpago en las culturas amazónicas es un símbolo poderoso. Asociarlo con electricidad es una metáfora 
+fácil de entender, especialmente si se considera que en las zonas donde se habla araona la electricidad puede 
+estar ausente o asociarse con generadores que "traen el relámpago".
+</pre></div></div></details></article><article data-chapter="Tecnología" id="manual-page-14"><details><summary>14 · Tecnología — E J E M P L O  D E  U S O</summary><div class="v6body"><img alt="Página 14 del manual" height="1426" loading="lazy" src="recursos12/59d7b814d7661e934984.webp" width="1102"/><div><audio controls="" id="v6audio14" preload="none" src="recursos12/7eda4cfeaa5f5035933e.mp3"></audio><p>Pronunciación sintética experimental · pendiente de validación.</p><pre>Manual de Neologismos en la Lengua Araona
+14
+E J E M P L O  D E  U S O
+“Huati-iyo jidojo etae ajai.”
+→ “La electricidad ilumina la casa.”
+C O M P A R A C I Ó N  C O N  T O L K I E N
+E L E M E N T O
+T O L K I E N
+A R A O N A  ( E S T E  M A N U A L )
+M É T O D O  D E  
+C R E A C I Ó N
+Laita ("bendición") deriva de lai ("vida")
+Huati-iyo ("electricidad") deriva de huati 
+("relámpago") + iyo ("poder")
+E S T R A T E G I A  
+L É X I C A
+Uso de metáforas naturales para conceptos 
+abstractos
+Igual: la electricidad como "relámpago con 
+poder"
+F O N O L O G Í A
+Fluida, musical, sin combinaciones ajenas
+Conserva (C)V del araona, fácil de 
+pronunciar
+Baepa-etoa
+S A T É L I T E
+Escuchar audio 04 (MP3)
+D E S G L O S E    baepa ("cielo", Pitman 1981) + etoa ("ojo", Pitman 1981)
+1. Origen y estructura del neologismo
+Baepa: raíz documentada en el diccionario de Pitman (1981) con el significado "cielo" (baepa bene: "lado del 
+cielo hacia arriba"). Etoa: palabra documentada en Pitman (1981) con el significado "el ojo" (etoa jaja: "globo 
+del ojo"), y una de las raíces visuales más claras para representar la idea de visión u observación. Nota: la forma 
+tsoi, usada en ediciones anteriores, corresponde en Pitman al verbo "morder", no a "ojo".
+Baepa-etoa significa literalmente "ojo del cielo" — una metáfora directa para representar la idea de un satélite, 
+que observa desde el espacio y se mantiene en órbita sobre nosotros.
+</pre></div></div></details></article><article data-chapter="Tecnología" id="manual-page-15"><details><summary>15 · Tecnología — 2. Justificación del término</summary><div class="v6body"><img alt="Página 15 del manual" height="1426" loading="lazy" src="recursos12/988f2c8d75c0a48cd014.webp" width="1102"/><div><pre>Manual de Neologismos en la Lengua Araona
+15
+2. Justificación del término
+El satélite es una tecnología nueva para la comunidad araona. Por eso se optó por un recurso metafórico 
+tradicional, como haría Tolkien, para representar su función en vez de traducir su forma técnica. Se evita el uso 
+de préstamos directos del español (satélite) o combinaciones técnicas que no tienen raíces en la cosmovisión 
+del pueblo araona.
+3. Coherencia fonológica
+Silabificación: BA-E-PA-E-TO-A — [ba.e.pa.e.'to.a]. Cumple con la estructura silábica (C)V del araona y no 
+introduce diptongos extraños ni consonantes incompatibles.
+4. Contexto cultural y educativo
+Es fácil para un hablante araona imaginar un "ojo en el cielo" como una entidad que observa, guía o vigila 
+desde las alturas. Esta metáfora facilita también la enseñanza del concepto de satélite a niños o a adultos no 
+familiarizados con la tecnología.
+E J E M P L O  D E  U S O
+“Baepa-etoa jidojo maji-joloi.”
+→ “El satélite conecta el internet.”
+C O M P A R A C I Ó N  C O N  T O L K I E N
+</pre></div></div></details></article><article data-chapter="Tecnología" id="manual-page-16"><details><summary>16 · Tecnología — Mimi-tsidi</summary><div class="v6body"><img alt="Página 16 del manual" height="1426" loading="lazy" src="recursos12/12b5264eb3dcaf10adf2.webp" width="1102"/><div><audio controls="" id="v6audio16" preload="none" src="recursos12/3899c1164b37b88923c0.mp3"></audio><p>Pronunciación sintética experimental · pendiente de validación.</p><pre>Manual de Neologismos en la Lengua Araona
+16
+Mimi-tsidi
+T E L É F O N O  M Ó V I L
+Escuchar audio 05 (MP3)
+D E S G L O S E    mimi ("hablar") + tsidi ("pequeño", Pitman 1981)
+1. Origen y estructura del neologismo
+Mimi: esta raíz está documentada en el diccionario araona con el significado de "hablar". Es una de las 
+palabras más fundamentales del campo semántico de la comunicación, ideal para representar la función 
+principal de un teléfono. Tsidi: adjetivo documentado en Pitman (1981) con el significado "pequeño" (tsidi lo: 
+"ser o estar pequeño"). Reemplaza a locui, forma usada en ediciones anteriores como adaptación del quechua 
+lluch'uy: en Pitman locui significa "balsa (árbol)" y "cosquillear", lo que habría producido una lectura 
+equivocada ("hablar-balsa"). Además, mimi tsidilipi significa "hablar quieto" en Pitman, un sentido cercano al 
+de "hablar bajito".
+Mimi-tsidi significa literalmente "hablar-pequeño", es decir, "aparato pequeño para hablar". La metáfora 
+representa perfectamente un teléfono móvil.
+2. Justificación lingüística y cultural
+En lugar de adoptar directamente un préstamo como "teléfono" o "celular", se utilizó una metáfora funcional 
+basada en raíces que un hablante araona puede relacionar de manera intuitiva. La palabra tsidi cumple el 
+papel de adjetivo modificador, dando la idea de "versión pequeña" del acto de mimi ("hablar").
+E L E M E N T O
+T O L K I E N
+A R A O N A  ( E S T E  M A N U A L )
+R A Í Z  P R I M A R I A
+elen ("estrella") de el- ("brillar")
+baepa ("cielo"), documentada en Pitman 
+(1981)
+S E G U N D A  R A Í Z
+tir ("ver, observar")
+etoa ("ojo"), documentada en Pitman 
+(1981)
+R E S U L T A D O  
+C O M P U E S T O
+Palantír ("el que ve lejos")
+Baepa-etoa ("ojo del cielo")
+</pre></div></div></details></article><article data-chapter="Tecnología" id="manual-page-17"><details><summary>17 · Tecnología — 3. Coherencia fonológica</summary><div class="v6body"><img alt="Página 17 del manual" height="1426" loading="lazy" src="recursos12/2645c6e4102593242552.webp" width="1102"/><div><audio controls="" id="v6audio17" preload="none" src="recursos12/bf13291e11ebc0b3269f.mp3"></audio><p>Pronunciación sintética experimental · pendiente de validación.</p><pre>Manual de Neologismos en la Lengua Araona
+17
+3. Coherencia fonológica
+Estructura silábica: (MI.MI.TSI.DI) → ['mi.mi.'tsi.di]. Compatible con la fonología del araona, cumpliendo el 
+único patrón documentado, (C)V, sin consonantes no atestiguadas.
+E J E M P L O  D E  U S O
+“Mimi-tsidi jidyo eani.”
+→ “El teléfono móvil está aquí.”
+E X P L I C A C I Ó N  P A R A  N I Ñ O S  Y  A D U L T O S
+Imagina que el teléfono móvil es una voz pequeña que vive en tu bolsillo. La palabra mimi significa "hablar", y 
+tsidi significa "pequeño". Juntos, hacen mimi-tsidi: "hablar chiquito".
+C O M P A R A C I Ó N  C O N  T O L K I E N
+E L E M E N T O
+T O L K I E N
+A R A O N A  ( E S T E  M A N U A L )
+R A Í Z  P R I N C I P A L
+tir ("ver") para Palantír
+mimi ("hablar")
+M O D I F I C A D O R
+palan ("lejos")
+tsidi ("pequeño")
+C O M P O S I C I Ó N
+Palantír = "el que ve lejos"
+Mimi-tsidi = "aparato pequeño para 
+hablar"
+Mimi-maji
+R E D  S O C I A L
+Escuchar audio 06 (MP3)
+D E S G L O S E    mimi ("hablar") + maji ("hilo")
+</pre></div></div></details></article><article data-chapter="Tecnología" id="manual-page-18"><details><summary>18 · Tecnología — 1. Origen y estructura del neologismo</summary><div class="v6body"><img alt="Página 18 del manual" height="1426" loading="lazy" src="recursos12/aec503c72563730a6b3e.webp" width="1102"/><div><pre>Manual de Neologismos en la Lengua Araona
+18
+1. Origen y estructura del neologismo
+Mimi: verbo documentado en Pitman (1981) como "hablar; decir" (para personas), ideal para capturar el 
+concepto de "intercambiar mensajes". Nota: en ediciones anteriores se usaba hueno, que en Pitman significa 
+"mañana; el día siguiente" y no "comunicar". Maji: "hilo" en Pitman (1981), usado de forma consistente en 
+otros neologismos tecnológicos (ver Maji-joloi): una red social es una trama de hilos de voces.
+Mimi-maji significa literalmente "comunicación en red", que corresponde perfectamente al concepto de red 
+social.
+2. Justificación lingüística y cultural
+A diferencia de un préstamo directo como "red social", el término mimi-maji conserva una identidad cultural y 
+lingüística  plenamente  araona.  La  estructura  semántica  es  transparente,  facilitando  el  aprendizaje 
+intergeneracional.
+3. Coherencia fonológica
+Silabificación: (mi.mi.ma.ji) → ['mi.mi.ma.'xi]. La estructura es coherente con la fonología del araona: (C)V, sin 
+diptongos extraños, sin consonantes prestadas y con flujo natural de pronunciación.
+4. Contexto cultural y didáctico
+Este neologismo puede enseñarse fácilmente en escuelas bilingües o en programas de revitalización, ya que se 
+conecta con funciones reales que los jóvenes ya conocen (chatear, publicar, compartir).
+E J E M P L O  D E  U S O
+“Mimi-maji jidojo miminipo.”
+→ “La red social conecta a las personas.”
+E X P L I C A C I Ó N  P A R A  N I Ñ O S  Y  A D U L T O S
+Imagina que las personas tienen un hilo invisible que va de boca en boca. Ese hilo se llama maji ("hilo"), y por él 
+viajan las palabras, los cuentos y las emociones. Mimi significa "hablar", así que cuando unes los dos, formas 
+mimi-maji: una red para compartir palabras.
+</pre></div></div></details></article><article data-chapter="Tecnología" id="manual-page-19"><details><summary>19 · Tecnología — C O M P A R A C I Ó N  C O N  T O L K I E N</summary><div class="v6body"><img alt="Página 19 del manual" height="1426" loading="lazy" src="recursos12/11c9254febb31b9dcbd6.webp" width="1102"/><div><pre>Manual de Neologismos en la Lengua Araona
+19
+C O M P A R A C I Ó N  C O N  T O L K I E N
+E L E M E N T O
+T O L K I E N
+A R A O N A  ( E S T E  M A N U A L )
+R A Í Z  P R I N C I P A L
+sinda ("gris")
+mimi ("hablar")
+M O D I F I C A D O R
+rin ("idioma")
+maji ("hilo")
+C O M P O S I C I Ó N
+Sindarin = "lengua gris"
+Mimi-maji = "comunicación en red"
+</pre></div></div></details></article><article data-chapter="Tecnología" id="manual-page-20"><details><summary>20 · Tecnología — Aprendemos y practicamos · Tecnología</summary><div class="v6body"><img alt="Página 20 del manual" height="1426" loading="lazy" src="recursos12/d15f8a866a248b5060fc.webp" width="1102"/><div><pre>Manual de Neologismos en la Lengua Araona
+20
+Aprendemos y practicamos · Tecnología
+Fichas visuales de repaso. Observa las imágenes y lee los componentes de cada propuesta.
+Maji-joloi — INTERNET
+maji ("hilo", Pitman 1981) + joloi ("grande, extenso" — término creado)
+A-pome — ROBOT
+a ("hacer; construir", Pitman 1981) + pome ("persona/humano" — raíz propuesta en 
+este manual)
+Huati-iyo — ELECTRICIDAD
+huati ("relámpago" — propuesto; no registrado en Pitman) + iyo ("poder", cf. aiyo 
+"poderoso" en Pitman)
+Baepa-etoa — SATÉLITE
+baepa ("cielo", Pitman 1981) + etoa ("ojo", Pitman 1981)
+</pre></div></div></details></article><article data-chapter="Tecnología" id="manual-page-21"><details><summary>21 · Tecnología — Fichas visuales · continuación</summary><div class="v6body"><img alt="Página 21 del manual" height="1426" loading="lazy" src="recursos12/af04a0e93c49d952f70e.webp" width="1102"/><div><pre>Manual de Neologismos en la Lengua Araona
+21
+Fichas visuales · continuación
+Mimi-tsidi — TELÉFONO MÓVIL
+mimi ("hablar") + tsidi ("pequeño", Pitman 1981)
+Mimi-maji — RED SOCIAL
+mimi ("hablar") + maji ("hilo")
+</pre></div></div></details></article><article data-chapter="Tecnología" id="manual-page-22"><details><summary>22 · Tecnología — Actividades de aprendizaje</summary><div class="v6body"><img alt="Página 22 del manual" height="1426" loading="lazy" src="recursos12/7a1a4a49ddf4e7ab00e8.webp" width="1102"/><div><pre>Manual de Neologismos en la Lengua Araona
+22
+Actividades de aprendizaje
+1. Asociación. Escribe la letra del significado correspondiente a cada propuesta.
+1. Maji-joloi  ______     A. RED SOCIAL
+2. A-pome  ______     B. TELÉFONO MÓVIL
+3. Huati-iyo  ______     C. SATÉLITE
+4. Baepa-etoa  ______     D. ELECTRICIDAD
+5. Mimi-tsidi  ______     E. ROBOT
+6. Mimi-maji  ______     F. INTERNET
+2. Composición. Elige dos términos y escribe sus componentes y significados.
+____________________________________________________________
+____________________________________________________________
+3. Aplicación. Explica en castellano una situación en la que utilizarías uno de los conceptos. 
+Comenta si la propuesta te parece clara.
+____________________________________________________________
+____________________________________________________________
+Autoevaluación: puedo reconocer la imagen, explicar el significado y distinguir los 
+componentes. Marca: logrado / en práctica.
+</pre></div></div></details></article><article data-chapter="Ciencia y salud" id="manual-page-23"><details><summary>23 · Ciencia y salud — C A P Í T U L O  I I I</summary><div class="v6body"><img alt="Página 23 del manual" height="1426" loading="lazy" src="recursos12/b40155e8710933f7a49d.webp" width="1102"/><div><pre>Manual de Neologismos en la Lengua Araona
+23
+C A P Í T U L O  I I I
+Neologismos de Ciencia y Salud
+Palabras para observar, investigar y descubrir: del microscopio a la propia idea de conocimiento.
+</pre></div></div></details></article><article data-chapter="Ciencia y salud" id="manual-page-24"><details><summary>24 · Ciencia y salud — Etoajuch'uy</summary><div class="v6body"><img alt="Página 24 del manual" height="1426" loading="lazy" src="recursos12/4c11434229b13f0edd94.webp" width="1102"/><div><audio controls="" id="v6audio24" preload="none" src="recursos12/13feb3264487d3a1b9c4.mp3"></audio><p>Pronunciación sintética experimental · pendiente de validación.</p><pre>Manual de Neologismos en la Lengua Araona
+24
+Etoajuch'uy
+M I C R O S C O P I O
+Escuchar audio 07 (MP3)
+D E S G L O S E    etoa ("ojo", Pitman 1981) + juch'uy ("pequeño", del quechua)
+1. Origen y estructura del neologismo
+Etoa: palabra documentada en Pitman (1981) con el significado de "ojo", ya usada en este manual (ver Baepa-
+etoa). Juch'uy: préstamo fonológicamente adaptado del quechua lluch'uy, que significa "pequeño". Es útil para 
+representar objetos o conceptos de escala reducida.
+Etoajuch'uy = "ojo pequeño". Describe con precisión y simplicidad el propósito del microscopio: ver cosas 
+diminutas.
+2. Justificación lingüística y cultural
+Este neologismo prioriza claridad y accesibilidad para hablantes de todas las edades. No utiliza términos 
+europeos como micro- o -scope, sino que construye un nuevo término desde raíces culturalmente más 
+cercanas. La metáfora del ojo es común en muchas lenguas originarias para describir aparatos ópticos.
+3. Coherencia fonológica
+Silabificación: (E.TO.A.JUCH'UY) → [e.to.a.xu.'t 'uj]. Respeta la estructura fonológica del araona, que exige
+ʃ
+ 
+sílabas abiertas, (C)V, y evita diptongos no naturales. El saltillo (') en juch'uy es un préstamo directo del 
+quechua y no se adapta al sistema araona, que carece de glotalizadas; se conserva aquí como marca del origen 
+quechua del morfema.
+E J E M P L O  D E  U S O
+“Etoajuch'uy jidojo neda-ena.”
+→ “El microscopio ve los microbios.”
+neda-ena: composición de neda ("enfermo; doloroso", Pitman 1981) + ena ("agua", Pitman 1981), usada 
+metafóricamente para representar microorganismos en el agua o entornos húmedos.
+</pre></div></div></details></article><article data-chapter="Ciencia y salud" id="manual-page-25"><details><summary>25 · Ciencia y salud — E X P L I C A C I Ó N  P A R A  N I Ñ O S  Y  A D U L T O S</summary><div class="v6body"><img alt="Página 25 del manual" height="1426" loading="lazy" src="recursos12/ca9f28b002c528c709b1.webp" width="1102"/><div><audio controls="" id="v6audio25" preload="none" src="recursos12/3cb32225a75381862d65.mp3"></audio><p>Pronunciación sintética experimental · pendiente de validación.</p><pre>Manual de Neologismos en la Lengua Araona
+25
+E X P L I C A C I Ó N  P A R A  N I Ñ O S  Y  A D U L T O S
+Imagina que tienes un ojo mágico tan pequeño que puede ver bichitos que viven en el agua. Ese ojo se llama 
+etoajuch'uy, que significa "ojo pequeño". Es como una lupa poderosa que revela lo invisible.
+C O M P A R A C I Ó N  C O N  T O L K I E N
+E L E M E N T O
+T O L K I E N
+A R A O N A  ( E S T E  M A N U A L )
+R A Í Z  D E S C R I P T I V A
+tír ("ver") como base de palantír
+etoa ("ojo") como base de etoajuch'uy
+M O D I F I C A D O R
+palan ("lejos") → "ver a lo lejos"
+juch'uy ("pequeño") → "verlo pequeño"
+T É C N I C A  U S A D A
+Composición metafórica
+Composición metafórica
+Jilicatsa
+I N V E S T I G A C I Ó N
+Escuchar audio 08 (MP3)
+D E S G L O S E    jilica ("papel") + tsa ("buscar", Pitman 1981)
+1. Origen y estructura del neologismo
+Jilica: palabra del diccionario araona, traducida como "papel" (jilica ladaijipo: "libro"); el sentido de "dato" es 
+una extensión metafórica de este manual. Aunque el papel no es un objeto tradicional en la cultura araona, el 
+término  fue  documentado  en  contextos  de  contacto  con misioneros  y  el  sistema  escolar.  Tsa:  verbo 
+documentado en Pitman (1981) como "buscar; cazar" (¿Aitso tsáni?: "¿Qué está buscando?"). Reemplaza a hue, 
+forma usada en ediciones anteriores por analogía con hueno, que en Pitman no significa "comunicar" sino 
+"mañana".
+Jilicatsa = "búsqueda de datos o información". El término combina una referencia concreta (jilica) con un 
+verbo documentado (tsa) que se entiende como "acción de indagar o descubrir".
+</pre></div></div></details></article><article data-chapter="Ciencia y salud" id="manual-page-26"><details><summary>26 · Ciencia y salud — 2. Justificación lingüística y cultural</summary><div class="v6body"><img alt="Página 26 del manual" height="1426" loading="lazy" src="recursos12/20ac0ccef80769b8f30d.webp" width="1102"/><div><pre>Manual de Neologismos en la Lengua Araona
+26
+2. Justificación lingüística y cultural
+Se evita un préstamo directo del español ("investigación") para preservar la coherencia fonológica del araona 
+y su sistema de derivación interna. Tsa funciona como una raíz breve, clara y adaptable a nuevos compuestos 
+(jilica-tsa, baeto-tsa, etc.).
+3. Coherencia fonológica
+Silabificación: (JI-LI-CA-TSA) → [xi.li.ka.tsa]. Compatible con la estructura silábica del araona, (C)V, y con las 
+formas documentadas por Pitman (1980, 1981).
+E J E M P L O  D E  U S O
+“Jilicatsa jidojo maji-joloi.”
+→ “La investigación usa el internet.”
+Se retiró la palabra apomaja de ediciones anteriores: maja significa "tela de corteza" en Pitman (1981), no "red".
+E X P L I C A C I Ó N  P A R A  N I Ñ O S  Y  A D U L T O S
+Imagina que quieres saber qué hay dentro de un árbol. Vas y anotas lo que ves en tu papel. Eso se llama jilicatsa, 
+que significa "buscar en los papeles o datos". Es una palabra para las personas que investigan el mundo.
+C O M P A R A C I Ó N  C O N  T O L K I E N
+E L E M E N T O
+T O L K I E N
+A R A O N A  ( E S T E  M A N U A L )
+R A Í Z  D E S C R I P T I V A
+nólë ("sabiduría") → nólamë ("estudio")
+jilica ("papel")
+V E R B O  
+D E R I V A T I V O
+sir- ("buscar") → sirion ("corriente")
+tsa ("buscar", Pitman 1981)
+T É C N I C A  U S A D A
+Composición abstracta con metáfora
+Composición semántica literal y cultural
+</pre></div></div></details></article><article data-chapter="Ciencia y salud" id="manual-page-27"><details><summary>27 · Ciencia y salud — Baetotsa</summary><div class="v6body"><img alt="Página 27 del manual" height="1426" loading="lazy" src="recursos12/47e953b50fb89093dee9.webp" width="1102"/><div><audio controls="" id="v6audio27" preload="none" src="recursos12/243780af8bd9a6bfb378.mp3"></audio><p>Pronunciación sintética experimental · pendiente de validación.</p><pre>Manual de Neologismos en la Lengua Araona
+27
+Baetotsa
+D E S C U B R I M I E N T O
+Escuchar audio 09 (MP3)
+D E S G L O S E    baeto ("ver activamente" — propuesto en este manual) + tsa ("buscar", Pitman 1981)
+1. Origen y estructura del neologismo
+Baeto: derivado de la raíz ba, documentada en Pitman (1981) como "ver". Baeto se propone en este manual 
+como una extensión morfológica que intensifica la percepción visual, es decir, "observar activamente". Tsa: 
+verbo documentado en Pitman (1981) que significa "buscar", ya usado en Jilicatsa ("investigación"), lo que 
+aporta coherencia entre las palabras relacionadas con el conocimiento.
+Baetotsa significa literalmente "mirar y buscar", o más poéticamente, "mirar para encontrar algo nuevo". Es 
+una forma metafórica de decir "descubrir".
+2. Justificación lingüística y cultural
+Se evita el uso de un calco del español ("descubrimiento") para reforzar la identidad interna del idioma. La 
+combinación baeto + tsa ofrece una imagen sensorial y cognitiva del acto de descubrir, en línea con la forma en 
+que Tolkien construía palabras que evocaban una función concreta.
+3. Coherencia fonológica
+Silabificación: (bae-to-tsa) → [ba.e.'to.tsa]. Mantiene el único patrón silábico documentado en araona, (C)V. El 
+acento cae en la penúltima sílaba, siguiendo el patrón yámbico descrito por Emkow (2012).
+E J E M P L O  D E  U S O
+“Baetotsa jidojo pacha-joloi.”
+→ “El descubrimiento cambió el mundo.”
+Pacha-joloi: "mundo grande" (pacha del quechua y joloi propuesto en este manual a partir del aimara jach'a, 
+"grande").
+</pre></div></div></details></article><article data-chapter="Ciencia y salud" id="manual-page-28"><details><summary>28 · Ciencia y salud — E X P L I C A C I Ó N  P A R A  N I Ñ O S  Y  A D U L T O S</summary><div class="v6body"><img alt="Página 28 del manual" height="1426" loading="lazy" src="recursos12/aa72ee7c11e573a3a941.webp" width="1102"/><div><pre>Manual de Neologismos en la Lengua Araona
+28
+E X P L I C A C I Ó N  P A R A  N I Ñ O S  Y  A D U L T O S
+Cuando alguien mira con atención y encuentra algo nuevo, eso es baetotsa. Como cuando levantas una piedra y 
+ves un insecto por primera vez. Baetotsa es descubrir cosas que estaban escondidas.
+C O M P A R A C I Ó N  C O N  T O L K I E N
+E L E M E N T O
+T O L K I E N
+A R A O N A  ( E S T E  M A N U A L )
+R A Í Z
+tir- ("mirar") en Palantír ("el que ve")
+baeto ("ver activamente")
+R A Í Z  V E R B A L
+sir- ("buscar") en Sirion ("corriente")
+tsa ("buscar")
+T É C N I C A  U S A D A
+Metáfora funcional en raíz compuesta
+Composición semántica literal e intuitiva
+</pre></div></div></details></article><article data-chapter="Ciencia y salud" id="manual-page-29"><details><summary>29 · Ciencia y salud — Aprendemos y practicamos · Ciencia y</summary><div class="v6body"><img alt="Página 29 del manual" height="1426" loading="lazy" src="recursos12/5d0091f8b7d98e357bb9.webp" width="1102"/><div><pre>Manual de Neologismos en la Lengua Araona
+29
+Aprendemos y practicamos · Ciencia y 
+Salud
+Fichas visuales de repaso. Observa las imágenes y lee los componentes de cada propuesta.
+Etoajuch'uy — MICROSCOPIO
+etoa ("ojo", Pitman 1981) + juch'uy ("pequeño", del quechua)
+Jilicatsa — INVESTIGACIÓN
+jilica ("papel") + tsa ("buscar", Pitman 1981)
+Baetotsa — DESCUBRIMIENTO
+baeto ("ver activamente" — propuesto en este manual) + tsa ("buscar", Pitman 1981)
+</pre></div></div></details></article><article data-chapter="Ciencia y salud" id="manual-page-30"><details><summary>30 · Ciencia y salud — Actividades de aprendizaje</summary><div class="v6body"><img alt="Página 30 del manual" height="1426" loading="lazy" src="recursos12/c60de0b44d916a6e5683.webp" width="1102"/><div><pre>Manual de Neologismos en la Lengua Araona
+30
+Actividades de aprendizaje
+1. Asociación. Escribe la letra del significado correspondiente a cada propuesta.
+1. Etoajuch'uy  ______     A. DESCUBRIMIENTO
+2. Jilicatsa  ______     B. INVESTIGACIÓN
+3. Baetotsa  ______     C. MICROSCOPIO
+2. Composición. Elige dos términos y escribe sus componentes y significados.
+____________________________________________________________
+____________________________________________________________
+3. Aplicación. Explica en castellano una situación en la que utilizarías uno de los conceptos. 
+Comenta si la propuesta te parece clara.
+____________________________________________________________
+____________________________________________________________
+Autoevaluación: puedo reconocer la imagen, explicar el significado y distinguir los 
+componentes. Marca: logrado / en práctica.
+</pre></div></div></details></article><article data-chapter="Medio ambiente" id="manual-page-31"><details><summary>31 · Medio ambiente — C A P Í T U L O  I V</summary><div class="v6body"><img alt="Página 31 del manual" height="1426" loading="lazy" src="recursos12/9427f695e1e1ebde1534.webp" width="1102"/><div><pre>Manual de Neologismos en la Lengua Araona
+31
+C A P Í T U L O  I V
+Neologismos de Medio Ambiente
+Siete neologismos que nombran los grandes desafíos ecológicos desde la cosmovisión amazónica 
+del pueblo araona.
+</pre></div></div></details></article><article data-chapter="Medio ambiente" id="manual-page-32"><details><summary>32 · Medio ambiente — Huatiyiojuch'uy</summary><div class="v6body"><img alt="Página 32 del manual" height="1426" loading="lazy" src="recursos12/370003b722c8637329bc.webp" width="1102"/><div><audio controls="" id="v6audio32" preload="none" src="recursos12/1a383afe640975163abb.mp3"></audio><p>Pronunciación sintética experimental · pendiente de validación.</p><pre>Manual de Neologismos en la Lengua Araona
+32
+Huatiyiojuch'uy
+E N E R G Í A  R E N O V A B L E
+Escuchar audio 10 (MP3)
+D E S G L O S E    huati ("relámpago", propuesto) + iyo ("poder") + juch'uy ("pequeño")
+1. Origen y estructura del neologismo
+Huati: palabra propuesta con el sentido de "relámpago" (no registrada en Pitman 1981), símbolo natural de 
+energía poderosa y espontánea. Iyo: raíz de aiyo ("poderoso"), ya utilizada en Huati-iyo ("electricidad"). 
+Juch'uy: término del quechua que significa "pequeño"; en este caso alude a la multiplicidad de fuentes 
+naturales (sol, viento, agua) que, aunque pequeñas frente a una tormenta, juntas producen energía.
+2. Justificación semántica y cultural
+En lugar de usar términos europeos como "solar" o "eólica", se construye una imagen familiar: pequeñas 
+fuerzas naturales que, combinadas, generan un efecto grande. Huatiyiojuch'uy puede entenderse como "la 
+pequeño poder del relámpago".
+3. Coherencia fonológica
+Silabificación: (hua-ti-yo-juch'-uy) → ['wa.ti.jo.t uj]. Respeta el único patrón silábico documentado en araona,
+ʃ
+ 
+(C)V.
+E J E M P L O  D E  U S O
+“Huatiyiojuch'uy jidojo cuada da.”
+→ “La energía renovable nos ayuda en casa.”
+E X P L I C A C I Ó N  P A R A  N I Ñ O S  Y  A D U L T O S
+Huatiyiojuch'uy es una palabra que nos hace imaginar rayitos pequeños que salen del sol, del viento o del agua. 
+Aunque no hacen ruido como los truenos, juntos tienen mucha fuerza. Así funciona la energía renovable.
+</pre></div></div></details></article><article data-chapter="Medio ambiente" id="manual-page-33"><details><summary>33 · Medio ambiente — C O M P A R A C I Ó N  C O N  T O L K I E N</summary><div class="v6body"><img alt="Página 33 del manual" height="1426" loading="lazy" src="recursos12/52c876ed6b85aee54884.webp" width="1102"/><div><audio controls="" id="v6audio33" preload="none" src="recursos12/3eb40bcca940461996fe.mp3"></audio><p>Pronunciación sintética experimental · pendiente de validación.</p><pre>Manual de Neologismos en la Lengua Araona
+33
+C O M P A R A C I Ó N  C O N  T O L K I E N
+E L E M E N T O
+T O L K I E N
+A R A O N A  ( E S T E  M A N U A L )
+C O M P O S I C I Ó N
+Laurelin ("canto de oro") = laurë + lin
+Huatiyiojuch'uy = "relámpago + poder + 
+pequeño"
+T É C N I C A  U S A D A
+Poética metafórica basada en elementos 
+naturales
+Composición descriptiva con imaginería 
+indígena
+Pachayawi
+C A M B I O  C L I M Á T I C O
+Escuchar audio 11 (MP3)
+D E S G L O S E    pacha ("mundo", del quechua) + yawi ("cambio" — propuesto en este manual)
+1. Origen y estructura
+Pacha: préstamo del quechua, muy extendido en las lenguas andinas de contacto en Bolivia; significa "mundo", 
+"tierra" o "espacio-tiempo". Yawi: término propuesto en este manual para nominalizaciones, inspirado en el 
+patrón derivativo documentado por Emkow (2012), sobre una raíz que evoca movimiento; representa 
+"cambio" de forma coherente y natural.
+Pachayawi significa literalmente "el cambio del mundo". No es un tecnicismo meteorológico, sino una 
+expresión vivencial de los efectos que las comunidades sienten en su entorno: lluvias distintas, calor 
+inesperado, sequías más largas.
+2. Coherencia fonológica
+Silabificación: (pa-cha-ya-wi) → ['pa.t a.ja.wi]. Cumple el único patrón silábico documentado en araona, (C)V.
+ʃ
+E J E M P L O  D E  U S O
+“Pachayawi jidojo ena tsahua.”
+→ “El cambio climático afecta al agua.”
+</pre></div></div></details></article><article data-chapter="Medio ambiente" id="manual-page-34"><details><summary>34 · Medio ambiente — E X P L I C A C I Ó N  P A R A  N I Ñ O S  Y  A D U L T O S</summary><div class="v6body"><img alt="Página 34 del manual" height="1426" loading="lazy" src="recursos12/1f0fea917bcbd893dea6.webp" width="1102"/><div><audio controls="" id="v6audio34" preload="none" src="recursos12/6c6970057aea520c9244.mp3"></audio><p>Pronunciación sintética experimental · pendiente de validación.</p><pre>Manual de Neologismos en la Lengua Araona
+34
+E X P L I C A C I Ó N  P A R A  N I Ñ O S  Y  A D U L T O S
+Pachayawi es como decir que la Tierra está cambiando su forma de respirar. Hace calor cuando no debería, o 
+llueve demasiado. Esta palabra nos ayuda a hablar de ese gran cambio que todos estamos sintiendo.
+Pachapome
+B I O D I V E R S I D A D
+Escuchar audio 12 (MP3)
+D E S G L O S E    pacha ("mundo", del quechua) + pome ("ser vivo" — propuesto en este manual)
+1. Origen y estructura
+Pacha:  préstamo  naturalizado  del  quechua;  significa  "mundo,  tierra,  cosmos".  Su  inclusión  aporta 
+profundidad cultural y se alinea con una cosmovisión andina que ve al mundo como un ser integral. Pome: 
+término propuesto en este manual sobre la raíz po ("hacer; estar", verbo registrado en Pitman 1981) (ver A-
+pome). Se propone aquí como sustantivo con el sentido de "ser vivo", sin invocar un mecanismo de sufijación 
+específico: es una creación léxica nueva, no una forma documentada.
+Pachapome = "los seres vivos del mundo", una definición directa y accesible para todas las edades. La 
+biodiversidad no solo incluye animales o plantas, sino todos los seres con los que convive el pueblo araona: 
+árboles, ríos, aves, insectos, peces, personas.
+2. Coherencia fonológica
+Silabificación: (pa-cha-po-me) → ['pa.t a.po.me].
+ʃ
+E J E M P L O  D E  U S O
+“Pachapome jidojo cuada ela.”
+→ “La biodiversidad nos da vida.”
+</pre></div></div></details></article><article data-chapter="Medio ambiente" id="manual-page-35"><details><summary>35 · Medio ambiente — E X P L I C A C I Ó N  P A R A  N I Ñ O S  Y  A D U L T O S</summary><div class="v6body"><img alt="Página 35 del manual" height="1426" loading="lazy" src="recursos12/2069ce095edd376c52f7.webp" width="1102"/><div><audio controls="" id="v6audio35" preload="none" src="recursos12/9349c7e6d60cf09ee114.mp3"></audio><p>Pronunciación sintética experimental · pendiente de validación.</p><pre>Manual de Neologismos en la Lengua Araona
+35
+E X P L I C A C I Ó N  P A R A  N I Ñ O S  Y  A D U L T O S
+Pachapome quiere decir "todo lo que vive en la Tierra". Es como cuando miras el bosque y ves muchos pájaros, 
+árboles, animales, hasta bichitos pequeños. Todos ellos, juntos, hacen la biodiversidad.
+Jilicajuch'uy
+R E C I C L A J E
+Escuchar audio 13 (MP3)
+D E S G L O S E    jilica ("papel") + juch'uy ("pequeño", del quechua)
+1. Origen y estructura
+Jilica está documentada en el proyecto como término araona para papel o dato; se usa aquí para simbolizar 
+materiales ya usados. Juch'uy se emplea como indicador de "fragmento" o "reutilización de lo pequeño".
+"Papel pequeño" representa los fragmentos y pedazos reutilizables de algo que ya se usó. En culturas orales 
+como la araona, reutilizar materiales se vincula con no desperdiciar la naturaleza.
+2. Fonología
+(JI-LI-CA-JUCH'-UY) → [xi.li.ka.t uj].
+ʃ
+E J E M P L O  D E  U S O
+“Jilicajuch'uy jidojo majajene.”
+→ “El reciclaje ayuda al medio ambiente.”
+</pre></div></div></details></article><article data-chapter="Medio ambiente" id="manual-page-36"><details><summary>36 · Medio ambiente — E X P L I C A C I Ó N  P A R A  N I Ñ O S  Y  A D U L T O S</summary><div class="v6body"><img alt="Página 36 del manual" height="1426" loading="lazy" src="recursos12/2e6bb23e47e2126cc39f.webp" width="1102"/><div><audio controls="" id="v6audio36" preload="none" src="recursos12/719f0fdb8e6801301a3b.mp3"></audio><p>Pronunciación sintética experimental · pendiente de validación.</p><pre>Manual de Neologismos en la Lengua Araona
+36
+E X P L I C A C I Ó N  P A R A  N I Ñ O S  Y  A D U L T O S
+Jilicajuch'uy quiere decir "papel pequeño", pero no es cualquier papel. Es una forma de decir que cosas ya usadas 
+pueden volver a servir. Como cuando haces una bolsa con hojas, o usas botellas para guardar semillas. ¡Eso 
+también es reciclaje!
+Ena-micata
+C O N T A M I N A C I Ó N
+Escuchar audio 14 (MP3)
+D E S G L O S E    ena ("agua", Pitman 1981) + micata ("estar enfermo", Pitman 1981)
+1. Origen y estructura
+Ena está documentada en Pitman (1981) como "agua del río; jugo", raíz estrechamente asociada al entorno 
+natural del pueblo araona, que vive en las cabeceras del río Manupari. La forma jene, usada en ediciones 
+anteriores, solo aparece en Pitman como parte del sufijo jeneti ("desde un lugar"), no como "agua". Micata sí 
+aparece en el diccionario de Pitman (1981) con el significado "estar enfermo", lo que aporta validez semántica y 
+lingüística al neologismo.
+"Agua enferma" transmite de forma clara el concepto de contaminación, especialmente en un contexto donde 
+el agua es central para la vida y el equilibrio ambiental.
+2. Fonología
+(JE-NE-MI-CA-TA) → ['xe.ne.mi.ka.ta].
+E J E M P L O  D E  U S O
+“Ena-micata jidojo pachayawi.”
+→ “La contaminación afecta al cambio climático.”
+</pre></div></div></details></article><article data-chapter="Medio ambiente" id="manual-page-37"><details><summary>37 · Medio ambiente — E X P L I C A C I Ó N  P A R A  N I Ñ O S  Y  A D U L T O S</summary><div class="v6body"><img alt="Página 37 del manual" height="1426" loading="lazy" src="recursos12/42f71d6de4eb336393e2.webp" width="1102"/><div><audio controls="" id="v6audio37" preload="none" src="recursos12/1fbd03e2ad9baf89caec.mp3"></audio><p>Pronunciación sintética experimental · pendiente de validación.</p><pre>Manual de Neologismos en la Lengua Araona
+37
+E X P L I C A C I Ó N  P A R A  N I Ñ O S  Y  A D U L T O S
+Ena-micata quiere decir "agua enferma". Es como cuando un río ya no se puede beber porque está lleno de basura. 
+La palabra nos recuerda que si el agua se enferma, nosotros también.
+Pacha-etae
+E C O S I S T E M A
+Escuchar audio 15 (MP3)
+D E S G L O S E    pacha ("mundo", del quechua) + etae ("casa", Pitman 1981)
+1. Origen y estructura
+Pacha: préstamo adaptado del quechua, donde significa "tierra", "mundo" o "universo". Etae: documentada en 
+Pitman (1981) como "casa; vivienda; escondrijo", con el uso metafórico de espacio protegido o habitable. La 
+forma eto, usada en ediciones anteriores, no figura en Pitman y podía confundirse con etoa ("ojo").
+El ecosistema se concibe aquí como la "casa del mundo": el entorno natural como un hogar para todos los seres 
+vivos.
+2. Fonología
+(PA-CHA-E-TA-E) → ['pa.t a.e.ta.e].
+ʃ
+E J E M P L O  D E  U S O
+“Pacha-etae jidojo pacha-juch'ay.”
+→ “El ecosistema protege a los animales pequeños.”
+"Pacha-etae eta ajai." → "El ecosistema está en peligro."
+</pre></div></div></details></article><article data-chapter="Medio ambiente" id="manual-page-38"><details><summary>38 · Medio ambiente — E X P L I C A C I Ó N  P A R A  N I Ñ O S  Y  A D U L T O S</summary><div class="v6body"><img alt="Página 38 del manual" height="1426" loading="lazy" src="recursos12/9f157195dcf167971118.webp" width="1102"/><div><audio controls="" id="v6audio38" preload="none" src="recursos12/743781f1440b4185de39.mp3"></audio><p>Pronunciación sintética experimental · pendiente de validación.</p><pre>Manual de Neologismos en la Lengua Araona
+38
+E X P L I C A C I Ó N  P A R A  N I Ñ O S  Y  A D U L T O S
+Pacha-etae quiere decir "la casa del mundo". Es como si el bosque, el río y el cielo fueran las paredes y el techo 
+donde todos los animales viven juntos. Si cuidamos el ecosistema, cuidamos nuestra casa.
+1. Origen y estructura
+Cuada:  pronombre  de  primera  persona  plural  incluyente  ("nosotros",  incluye  hablante  y  oyente), 
+documentado en Pitman (1981). Cuiña: verbo documentado en Pitman (1981) como "criar; atender; cuidar 
+(cosas, animales, comida, personas, chaco)". Esta edición reemplaza a jiwasa (propuesta tomada del aimara) y 
+a hueno, que en Pitman significa "mañana; el día siguiente" y no "cuidar".
+Cuada-cuiña expresa la acción colectiva de proteger algo, lo cual resuena con la cosmovisión indígena, donde la 
+conservación del medio ambiente es una responsabilidad comunitaria, no individual.
+2. Fonología
+(CUA-DA-CUI-ÑA) → [kwa.da.kwi. a].
+ɲ
+Cuada-cuiña
+C O N S E R V A C I Ó N
+Escuchar audio 16 (MP3)
+D E S G L O S E    cuada ("nosotros", incluyente, Pitman 1981) + cuiña ("cuidar; criar; atender", Pitman 1981)
+E J E M P L O  D E  U S O
+“Cuada-cuiña jidojo pachapome.”
+→ “La conservación protege la biodiversidad.”
+"Cuada-cuiña eia ajai." → "Nuestro cuidado es importante."
+</pre></div></div></details></article><article data-chapter="Medio ambiente" id="manual-page-39"><details><summary>39 · Medio ambiente — Aprendemos y practicamos · Medio</summary><div class="v6body"><img alt="Página 39 del manual" height="1426" loading="lazy" src="recursos12/837b549acbf4f0ed1c35.webp" width="1102"/><div><pre>Manual de Neologismos en la Lengua Araona
+39
+Aprendemos y practicamos · Medio 
+Ambiente
+Fichas visuales de repaso. Observa las imágenes y lee los componentes de cada propuesta.
+Huatiyiojuch'uy — ENERGÍA RENOVABLE
+huati ("relámpago", propuesto) + iyo ("poder") + juch'uy ("pequeño")
+Pachayawi — CAMBIO CLIMÁTICO
+pacha ("mundo", del quechua) + yawi ("cambio" — propuesto en este manual)
+Pachapome — BIODIVERSIDAD
+pacha ("mundo", del quechua) + pome ("ser vivo" — propuesto en este manual)
+Jilicajuch'uy — RECICLAJE
+jilica ("papel") + juch'uy ("pequeño", del quechua)
+E X P L I C A C I Ó N  P A R A  N I Ñ O S  Y  A D U L T O S
+Cuada-cuiña significa "nuestro cuidado". Como cuando todos en la comunidad trabajan juntos para que el bosque 
+siga creciendo, el río esté limpio y los animales vivan en paz.
+</pre></div></div></details></article><article data-chapter="Medio ambiente" id="manual-page-40"><details><summary>40 · Medio ambiente — Fichas visuales · continuación</summary><div class="v6body"><img alt="Página 40 del manual" height="1426" loading="lazy" src="recursos12/3e51592996ccb20e8d78.webp" width="1102"/><div><pre>Manual de Neologismos en la Lengua Araona
+40
+Fichas visuales · continuación
+Ena-micata — CONTAMINACIÓN
+ena ("agua", Pitman 1981) + micata ("estar enfermo", Pitman 1981)
+Pacha-etae — ECOSISTEMA
+pacha ("mundo", del quechua) + etae ("casa", Pitman 1981)
+Cuada-cuiña — CONSERVACIÓN
+cuada ("nosotros", incluyente, Pitman 1981) + cuiña ("cuidar; criar; atender", Pitman 
+1981)
+</pre></div></div></details></article><article data-chapter="Medio ambiente" id="manual-page-41"><details><summary>41 · Medio ambiente — Actividades de aprendizaje</summary><div class="v6body"><img alt="Página 41 del manual" height="1426" loading="lazy" src="recursos12/b2e37d262382d545e249.webp" width="1102"/><div><pre>Manual de Neologismos en la Lengua Araona
+41
+Actividades de aprendizaje
+1. Asociación. Escribe la letra del significado correspondiente a cada propuesta.
+1. Huatiyiojuch'uy  ______     A. CONSERVACIÓN
+2. Pachayawi  ______     B. ECOSISTEMA
+3. Pachapome  ______     C. CONTAMINACIÓN
+4. Jilicajuch'uy  ______     D. RECICLAJE
+5. Ena-micata  ______     E. BIODIVERSIDAD
+6. Pacha-etae  ______     F. CAMBIO CLIMÁTICO
+7. Cuada-cuiña  ______     G. ENERGÍA RENOVABLE
+2. Composición. Elige dos términos y escribe sus componentes y significados.
+____________________________________________________________
+____________________________________________________________
+3. Aplicación. Explica en castellano una situación en la que utilizarías uno de los conceptos. 
+Comenta si la propuesta te parece clara.
+____________________________________________________________
+____________________________________________________________
+Autoevaluación: puedo reconocer la imagen, explicar el significado y distinguir los 
+componentes. Marca: logrado / en práctica.
+</pre></div></div></details></article><article data-chapter="Transporte" id="manual-page-42"><details><summary>42 · Transporte — C A P Í T U L O  V</summary><div class="v6body"><img alt="Página 42 del manual" height="1426" loading="lazy" src="recursos12/e4fc7612629812dfdd7f.webp" width="1102"/><div><pre>Manual de Neologismos en la Lengua Araona
+42
+C A P Í T U L O  V
+Neologismos de Transporte
+Del automóvil al tren: el movimiento nombrado desde raíces que evocan el caminar y la red.
+</pre></div></div></details></article><article data-chapter="Transporte" id="manual-page-43"><details><summary>43 · Transporte — Puri-maji</summary><div class="v6body"><img alt="Página 43 del manual" height="1426" loading="lazy" src="recursos12/1531c6c5b10c9f295c39.webp" width="1102"/><div><audio controls="" id="v6audio43" preload="none" src="recursos12/056454297eb4568e823c.mp3"></audio><p>Pronunciación sintética experimental · pendiente de validación.</p><pre>Manual de Neologismos en la Lengua Araona
+43
+Puri-maji
+A U T O M Ó V I L
+Escuchar audio 17 (MP3)
+D E S G L O S E    puri ("caminar", del quechua puri-) + maji ("hilo, trama")
+1. Origen y estructura
+Puri es una raíz propuesta en este manual basada en el quechua puri- ("caminar" o "andar"), adaptada a la 
+fonología del araona con la estructura (C)V. Maji está documentada en Pitman (1981) como "hilo" (y "barro, 
+greda"); aquí se usa por metáfora como "trama" o "conexión". La forma maja, usada en ediciones anteriores, 
+corresponde en Pitman a "tela de corteza". Se optó por unir puri y maji como un compuesto endocéntrico 
+donde el núcleo (maji) indica el objeto principal —una trama o conexión— y el modificador (puri) agrega el 
+matiz dinámico de movimiento.
+2. Metáfora y visión cultural
+Un automóvil, al ser un objeto que transporta personas, se percibe como una extensión del acto de caminar, 
+pero multiplicado en alcance. El uso de maji refuerza la idea de interconexión: el vehículo conecta lugares, 
+personas y caminos, como una red en movimiento.
+E J E M P L O  D E  U S O
+“Puri-maji jidojo cuada ela.”
+→ “El automóvil nos lleva a casa.”
+Chaka-juchuy
+B I C I C L E T A
+Escuchar audio 18 (MP3)
+D E S G L O S E    chaka ("pie", del aimara ch'aka) + juchuy ("pequeño", del quechua)
+</pre></div></div></details></article><article data-chapter="Transporte" id="manual-page-44"><details><summary>44 · Transporte — 1. Origen y estructura</summary><div class="v6body"><img alt="Página 44 del manual" height="1426" loading="lazy" src="recursos12/da255514307d8c73ac1a.webp" width="1102"/><div><audio controls="" id="v6audio44" preload="none" src="recursos12/b0759778278ecac26394.mp3"></audio><p>Pronunciación sintética experimental · pendiente de validación.</p><pre>Manual de Neologismos en la Lengua Araona
+44
+1. Origen y estructura
+Chaka: adaptación del aimara ch'aka ("pie"), tomada aquí como metáfora del pedal, por su relación directa con 
+el uso de los pies para mover la bicicleta. La forma original aimara lleva una glotalizada (ch'aka), pero el 
+araona no admite consonantes glotalizadas ni grupos consonánticos, así que en este manual se adapta como 
+chaka, siguiendo el mismo criterio de adaptación fonológica aplicado en el resto del vocabulario. Juchuy: 
+término adaptado del quechua lluch'uy, "pequeño", ya usado en otros neologismos de este manual.
+2. Metáfora y visión cultural
+En lugar de describir la bicicleta como una máquina, el término la relaciona directamente con el cuerpo 
+humano (el pie) y su escala humana (pequeño): una bicicleta no se define por ruedas o engranajes, sino por el 
+gesto que activa su uso, pedalear con los pies. También hay un contraste implícito con puri-maji (automóvil): 
+donde el automóvil es "red" y "grande", la bicicleta es individual, pequeña y propulsada por el cuerpo.
+3. Coherencia fonológica
+Estructura silábica: (cha-ka-ju-chuy), compatible con el único patrón documentado en araona, (C)V. Se 
+prefiere esta forma, sin glotalización, sobre la variante ch'akajuch'uy, que conservaría dos consonantes ajenas 
+al sistema fonológico araona (Emkow, 2012, pp. 160-161).
+E J E M P L O  D E  U S O
+“Chaka-juchuy jidojo puri da.”
+→ “La bicicleta ayuda a caminar.”
+Literal: "El pequeño pedal ayuda a caminar".
+Purimajijach'a
+A U T O B Ú S
+Escuchar audio 19 (MP3)
+D E S G L O S E    puri ("caminar") + maji ("hilo, trama") + jach'a ("grande", del aimara)
+</pre></div></div></details></article><article data-chapter="Transporte" id="manual-page-45"><details><summary>45 · Transporte — 1. Origen y estructura</summary><div class="v6body"><img alt="Página 45 del manual" height="1426" loading="lazy" src="recursos12/dfa575c2d3c129f192a1.webp" width="1102"/><div><audio controls="" id="v6audio45" preload="none" src="recursos12/72d1850dd9b09be44b3b.mp3"></audio><p>Pronunciación sintética experimental · pendiente de validación.</p><pre>Manual de Neologismos en la Lengua Araona
+45
+1. Origen y estructura
+Puri: ya propuesto en este manual como "caminar" o "moverse a pie". Maji: "hilo", "trama" o "sistema que 
+une"; en este contexto representa una red de transporte compartido. Jach'a: préstamo adaptado del aimara, 
+donde significa "grande", "amplio", "extenso". Se construye como un compuesto trinominal en el orden núcleo 
++ modificador + intensificador: puri (acción de moverse) + maji (estructura que permite ese movimiento) + 
+jach'a (amplificador de escala).
+2. Metáfora y visión cultural
+El autobús no se nombra por su estructura mecánica, sino por su función visible: transportar a muchas 
+personas al mismo tiempo. "Red que camina" implica que el autobús es una extensión de las rutas y del andar 
+comunitario, mientras que "grande" le da la escala correspondiente a su uso masivo.
+E J E M P L O  D E  U S O
+“Purimajijach'a jidojo cuada jach'a.”
+→ “El autobús transporta a muchas personas.”
+Literal: "La gran red que camina lleva a mucha gente".
+Puripeama
+T R E N
+Escuchar audio 20 (MP3)
+D E S G L O S E    puri ("caminar") + peama ("metal", Pitman 1981)
+1. Origen y estructura
+Puri: ya propuesto en este manual como raíz semántica base para los medios de transporte; en este caso 
+representa el movimiento lineal, como el del tren sobre rieles. Peama: palabra documentada en Pitman (1981) 
+con el significado "metal" (la forma tsau, usada en ediciones anteriores, no figura en el diccionario); 
+representa aquí tanto el material del tren como las vías por donde se desplaza.
+</pre></div></div></details></article><article data-chapter="Transporte" id="manual-page-46"><details><summary>46 · Transporte — 2. Metáfora y visión cultural</summary><div class="v6body"><img alt="Página 46 del manual" height="1426" loading="lazy" src="recursos12/e93fb0580fa336a204e0.webp" width="1102"/><div><pre>Manual de Neologismos en la Lengua Araona
+46
+2. Metáfora y visión cultural
+En lugar de nombrar el tren por su forma técnica, se lo conceptualiza como un "camino de metal", evocando la 
+forma en que el tren se mueve sobre rieles. Esta visión mantiene la conexión cultural con el entorno y la 
+experiencia física, evitando términos abstractos desconectados del pensamiento indígena.
+3. Coherencia fonológica
+El compuesto puripeama se forma por dos raíces unidas sin afijos intermedios, en una estructura típica de 
+compuestos endocéntricos del araona: pu.ri.pe.a.ma.
+E J E M P L O  D E  U S O
+“Puripeama jidojo majajene.”
+→ “El tren cruza la ciudad.”
+Literal: "El caminar de metal atraviesa la ciudad".
+</pre></div></div></details></article><article data-chapter="Transporte" id="manual-page-47"><details><summary>47 · Transporte — Aprendemos y practicamos · Transporte</summary><div class="v6body"><img alt="Página 47 del manual" height="1426" loading="lazy" src="recursos12/8e9e38dc3316cda579b3.webp" width="1102"/><div><pre>Manual de Neologismos en la Lengua Araona
+47
+Aprendemos y practicamos · Transporte
+Fichas visuales de repaso. Observa las imágenes y lee los componentes de cada propuesta.
+Puri-maji — AUTOMÓVIL
+puri ("caminar", del quechua puri-) + maji ("hilo, trama")
+Chaka-juchuy — BICICLETA
+chaka ("pie", del aimara ch'aka) + juchuy ("pequeño", del quechua)
+Purimajijach'a — AUTOBÚS
+puri ("caminar") + maji ("hilo, trama") + jach'a ("grande", del aimara)
+Puripeama — TREN
+puri ("caminar") + peama ("metal", Pitman 1981)
+</pre></div></div></details></article><article data-chapter="Transporte" id="manual-page-48"><details><summary>48 · Transporte — Actividades de aprendizaje</summary><div class="v6body"><img alt="Página 48 del manual" height="1426" loading="lazy" src="recursos12/6aed762a2c1f8208d547.webp" width="1102"/><div><pre>Manual de Neologismos en la Lengua Araona
+48
+Actividades de aprendizaje
+1. Asociación. Escribe la letra del significado correspondiente a cada propuesta.
+1. Puri-maji  ______     A. TREN
+2. Chaka-juchuy  ______     B. AUTOBÚS
+3. Purimajijach'a  ______     C. BICICLETA
+4. Puripeama  ______     D. AUTOMÓVIL
+2. Composición. Elige dos términos y escribe sus componentes y significados.
+____________________________________________________________
+____________________________________________________________
+3. Aplicación. Explica en castellano una situación en la que utilizarías uno de los conceptos. 
+Comenta si la propuesta te parece clara.
+____________________________________________________________
+____________________________________________________________
+Autoevaluación: puedo reconocer la imagen, explicar el significado y distinguir los 
+componentes. Marca: logrado / en práctica.
+</pre></div></div></details></article><article data-chapter="Sociedad y política" id="manual-page-49"><details><summary>49 · Sociedad y política — C A P Í T U L O  V I</summary><div class="v6body"><img alt="Página 49 del manual" height="1426" loading="lazy" src="recursos12/4dcbc9db1e3b4b24c1ac.webp" width="1102"/><div><pre>Manual de Neologismos en la Lengua Araona
+49
+C A P Í T U L O  V I
+Neologismos de Sociedad y Política
+Democracia, justicia, igualdad y ciudadanía: conceptos cívicos reconstruidos desde la dignidad de 
+la persona en comunidad.
+</pre></div></div></details></article><article data-chapter="Sociedad y política" id="manual-page-50"><details><summary>50 · Sociedad y política — Kamachiña</summary><div class="v6body"><img alt="Página 50 del manual" height="1426" loading="lazy" src="recursos12/a70e16c39ff5172fe8fe.webp" width="1102"/><div><audio controls="" id="v6audio50" preload="none" src="recursos12/80f651cbb34008c827f3.mp3"></audio><p>Pronunciación sintética experimental · pendiente de validación.</p><pre>Manual de Neologismos en la Lengua Araona
+50
+Kamachiña
+D E M O C R A C I A
+Escuchar audio 21 (MP3)
+D E S G L O S E    kamachi ("gobernar", préstamo del quechua) + -ña (sufijo propuesto en este manual)
+1. Origen y estructura
+Kamachi: término del quechua, donde kamachiy significa "mandar", "gobernar" o "hacer cumplir"; kamachiq 
+es quien hace leyes o ejerce autoridad. Se adapta al araona como préstamo por su carga semántica directa. -ña: 
+sufijo propuesto en este manual, por analogía con los nominalizadores documentados por Emkow (2012) para 
+el araona (-da, -i, =po), para expresar "esencia" o "principio fundamental". Aquí convierte el verbo prestado en 
+un sustantivo conceptual: de "gobernar" a "esencia de gobernar".
+2. Coherencia fonológica
+Silábicamente: ka-ma-chi-ña → único patrón documentado en araona, (C)V, sin diptongos ajenos.
+3. Metáfora y visión cultural
+"Democracia" no se traduce literalmente como "poder del pueblo", sino como una visión comunitaria de la 
+gobernanza. Kamachiña representa no solo el acto de gobernar, sino la esencia del buen gobierno, donde la 
+autoridad debe surgir de y para la comunidad.
+E J E M P L O  D E  U S O
+“Kamachiña jidojo cuada apojene.”
+→ “La democracia guía nuestra comunidad.”
+Literal: "La esencia del gobierno guía a nuestro pueblo".
+</pre></div></div></details></article><article data-chapter="Sociedad y política" id="manual-page-51"><details><summary>51 · Sociedad y política — Bamemiri</summary><div class="v6body"><img alt="Página 51 del manual" height="1426" loading="lazy" src="recursos12/89168cfcd6d51f8c8827.webp" width="1102"/><div><audio controls="" id="v6audio51" preload="none" src="recursos12/ceed50cad86873a6b0f8.mp3"></audio><p>Pronunciación sintética experimental · pendiente de validación.</p><pre>Manual de Neologismos en la Lengua Araona
+51
+Bamemiri
+J U S T I C I A
+Escuchar audio 22 (MP3)
+D E S G L O S E    bame ("pensar", Pitman 1981) + miri ("puro, honesto" — propuesto en este manual)
+1. Origen y estructura
+Bame: verbo documentado en Pitman (1981) como "pensar" (bamehue: "conocer"). La forma yai, usada en 
+ediciones anteriores, no figura en el diccionario. Miri: término propuesto en este manual sobre la idea de 
+"pureza" o "limpieza moral", inspirado en la raíz aimara ch'uxña ("limpio, puro") pero adaptado a la fonología 
+del araona, sin la glotalizada ajena al sistema. Fonéticamente, miri encaja en el patrón CV-CV preferido en el 
+araona.
+Bamemiri se entiende como "el pensamiento que es puro" o "sabiduría limpia", lo cual expresa el concepto de 
+justicia como equilibrio moral, no como imposición.
+2. Fonología
+ba-me-mi-ri → ['ba.me.mi.ri], ritmo (C)V claro, compatible con la fonología del araona.
+E J E M P L O  D E  U S O
+“Bamemiri jidojo jincisa jai.”
+→ “La justicia protege a la gente.”
+Literal: "El pensamiento puro protege al pueblo".
+</pre></div></div></details></article><article data-chapter="Sociedad y política" id="manual-page-52"><details><summary>52 · Sociedad y política — Pomemiri</summary><div class="v6body"><img alt="Página 52 del manual" height="1426" loading="lazy" src="recursos12/26533d310e217b230350.webp" width="1102"/><div><audio controls="" id="v6audio52" preload="none" src="recursos12/74027084efb02b7def35.mp3"></audio><p>Pronunciación sintética experimental · pendiente de validación.</p><pre>Manual de Neologismos en la Lengua Araona
+52
+Pomemiri
+D E R E C H O S  H U M A N O S
+Escuchar audio 23 (MP3)
+D E S G L O S E    pome ("persona") + miri ("puro, honesto" — propuesto en este manual)
+1. Origen y estructura
+Pome: raíz propuesta en este manual (ver A-pome, Pachapome) que significa "persona", "ser humano". Miri: 
+término propuesto ya usado en Bamemiri para representar "pureza" y "valor moral". En este compuesto, miri 
+añade un valor ético esencial a pome, resaltando el derecho inherente a ser tratado con dignidad y respeto.
+2. Metáfora y visión cultural
+En  lugar de traducir literalmente el concepto occidental de "derechos humanos", este neologismo lo 
+reinterpreta desde la cosmovisión araona: el valor de una persona nace de su conexión con la comunidad y la 
+naturaleza.
+E J E M P L O  D E  U S O
+“Pomemiri jidojo cuada pacha.”
+→ “Los derechos humanos son importantes en la comunidad.”
+Literal: "La persona con pureza es valiosa para el pueblo".
+</pre></div></div></details></article><article data-chapter="Sociedad y política" id="manual-page-53"><details><summary>53 · Sociedad y política — Pomejewa</summary><div class="v6body"><img alt="Página 53 del manual" height="1426" loading="lazy" src="recursos12/486ad24c24ea73008e1f.webp" width="1102"/><div><audio controls="" id="v6audio53" preload="none" src="recursos12/77b6a0746239a2d143aa.mp3"></audio><p>Pronunciación sintética experimental · pendiente de validación.</p><pre>Manual de Neologismos en la Lengua Araona
+53
+Pomejewa
+I G U A L D A D
+Escuchar audio 24 (MP3)
+D E S G L O S E    pome ("persona") + jewa ("igual" — propuesto en este manual)
+1. Origen y estructura
+Pome:  raíz  propuesta  que  significa  "persona".  Jewa:  término  propuesto  en  este  manual,  adaptado 
+fonológicamente a partir de referentes de igualdad en quechua y aimara, ajustando su forma a las reglas del 
+araona: se evitan sonidos glotalizados o nasales ajenos al sistema.
+Cada ser humano (pome) es reflejo de otro, y ninguno está por encima o por debajo (jewa). El morfema jewa 
+transmite la idea de equivalencia, paridad y simetría entre personas.
+2. Fonología
+po-me-je-wa → ['po.me.xe.wa], suave, sin consonantes dobles ni diptongos ajenos.
+E J E M P L O  D E  U S O
+“Pomejewa jidojo cuada apojene.”
+→ “La igualdad une a la comunidad.”
+Literal: "La persona igual mantiene unida a la gente".
+</pre></div></div></details></article><article data-chapter="Sociedad y política" id="manual-page-54"><details><summary>54 · Sociedad y política — Pomekamachi</summary><div class="v6body"><img alt="Página 54 del manual" height="1426" loading="lazy" src="recursos12/0edc2f5376031294b113.webp" width="1102"/><div><audio controls="" id="v6audio54" preload="none" src="recursos12/49a5f687ada9d99b1901.mp3"></audio><p>Pronunciación sintética experimental · pendiente de validación.</p><pre>Manual de Neologismos en la Lengua Araona
+54
+Pomekamachi
+C I U D A D A N Í A
+Escuchar audio 25 (MP3)
+D E S G L O S E    pome ("persona") + kamachi ("gobierno", préstamo del quechua)
+1. Origen y estructura
+Pome: raíz propuesta con el significado de "persona". Kamachi: préstamo léxico del quechua, donde kamachiy 
+significa "gobernar" o "mandar"; se eligió por su transparencia semántica y su familiaridad entre hablantes de 
+lenguas indígenas en Bolivia. Estructura silábica: po-me-ka-ma-chi, cinco sílabas claras, todas de estructura 
+(C)V.
+2. Metáfora y visión cultural
+En lugar de traducir literalmente "ciudadanía", se optó por una expresión relacional y funcional: ser persona 
+dentro del gobierno, o persona con vínculo al poder colectivo. Pomekamachi refleja ese vínculo: no es solo vivir 
+bajo un gobierno, sino participar y compartir responsabilidad dentro de él.
+E J E M P L O  D E  U S O
+“Pomekamachi jidojo jircasa jai.”
+→ “La ciudadanía otorga derechos y deberes.”
+Literal: "La persona del gobierno da cuidado a la gente".
+</pre></div></div></details></article><article data-chapter="Sociedad y política" id="manual-page-55"><details><summary>55 · Sociedad y política — Aprendemos y practicamos · Sociedad y</summary><div class="v6body"><img alt="Página 55 del manual" height="1426" loading="lazy" src="recursos12/c8b715a6b68d4fd8ed0f.webp" width="1102"/><div><pre>Manual de Neologismos en la Lengua Araona
+55
+Aprendemos y practicamos · Sociedad y 
+Política
+Fichas visuales de repaso. Observa las imágenes y lee los componentes de cada propuesta.
+Kamachiña — DEMOCRACIA
+kamachi ("gobernar", préstamo del quechua) + -ña (sufijo propuesto en este manual)
+Bamemiri — JUSTICIA
+bame ("pensar", Pitman 1981) + miri ("puro, honesto" — propuesto en este manual)
+Pomemiri — DERECHOS HUMANOS
+pome ("persona") + miri ("puro, honesto" — propuesto en este manual)
+Pomejewa — IGUALDAD
+pome ("persona") + jewa ("igual" — propuesto en este manual)
+</pre></div></div></details></article><article data-chapter="Sociedad y política" id="manual-page-56"><details><summary>56 · Sociedad y política — Fichas visuales · continuación</summary><div class="v6body"><img alt="Página 56 del manual" height="1426" loading="lazy" src="recursos12/76202fc8f926cd2aa7b7.webp" width="1102"/><div><pre>Manual de Neologismos en la Lengua Araona
+56
+Fichas visuales · continuación
+Pomekamachi — CIUDADANÍA
+pome ("persona") + kamachi ("gobierno", préstamo del quechua)
+</pre></div></div></details></article><article data-chapter="Sociedad y política" id="manual-page-57"><details><summary>57 · Sociedad y política — Actividades de aprendizaje</summary><div class="v6body"><img alt="Página 57 del manual" height="1426" loading="lazy" src="recursos12/89d8572d16c9429469cd.webp" width="1102"/><div><pre>Manual de Neologismos en la Lengua Araona
+57
+Actividades de aprendizaje
+1. Asociación. Escribe la letra del significado correspondiente a cada propuesta.
+1. Kamachiña  ______     A. CIUDADANÍA
+2. Bamemiri  ______     B. IGUALDAD
+3. Pomemiri  ______     C. DERECHOS HUMANOS
+4. Pomejewa  ______     D. JUSTICIA
+5. Pomekamachi  ______     E. DEMOCRACIA
+2. Composición. Elige dos términos y escribe sus componentes y significados.
+____________________________________________________________
+____________________________________________________________
+3. Aplicación. Explica en castellano una situación en la que utilizarías uno de los conceptos. 
+Comenta si la propuesta te parece clara.
+____________________________________________________________
+____________________________________________________________
+Autoevaluación: puedo reconocer la imagen, explicar el significado y distinguir los 
+componentes. Marca: logrado / en práctica.
+</pre></div></div></details></article><article data-chapter="Apéndices y cierre" id="manual-page-58"><details><summary>58 · Apéndices y cierre — A P É N D I C E  —  R E C U R S O S</summary><div class="v6body"><img alt="Página 58 del manual" height="1426" loading="lazy" src="recursos12/d2f0f2e6149d0d542ef9.webp" width="1102"/><div><pre>Manual de Neologismos en la Lengua Araona
+58
+A P É N D I C E  —  R E C U R S O S
+Glosario ilustrado ampliado
+Resumen rápido de los neologismos de este manual, con su traducción funcional y significado simbólico.
+N E O L O G I S M O
+C O N C E P T O
+D E S G L O S E
+S I G N I F I C A D O  
+S I M B Ó L I C O
+Mimi-tsidi
+Teléfono móvil
+mimi = hablar, tsidi = 
+pequeño
+“Hablar chiquito”, la voz que se 
+desplaza a distancia.
+Huati-iyo
+Electricidad
+huati = relámpago, iyo = 
+poder
+“El poder natural contenido en la 
+chispa.”
+Maji-joloi
+Internet
+maji = hilo, joloi = grande
+“Una red tan grande como el cielo.”
+Baepa-etoa
+Satélite
+baepa = cielo, etoa = ojo
+“Dispositivo que observa desde lo 
+alto.”
+A-pome
+Robot
+a = hacer, pome = persona
+“El que hace como una persona.”
+Mimi-maji
+Red social
+mimi = hablar, maji = hilo
+“El tejido invisible de las voces en 
+comunidad.”
+Etoajuch'uy
+Microscopio
+etoa = ojo, juch'uy = pequeño
+“El ojo que revela lo invisible.”
+Jilicatsa
+Investigación
+jilica = papel, tsa = buscar
+“Buscar en los datos para 
+descubrir.”
+Baetotsa
+Descubrimiento
+baeto = ver, tsa = buscar
+“Mirar para encontrar algo nuevo.”
+Huatiyiojuch'uy
+Energía renovable
+huati = relámpago, iyo = 
+poder, juch'uy = pequeño
+“La pequeño poder del relámpago.”
+Pachayawi
+Cambio climático
+pacha = mundo, yawi = 
+cambio
+“El mundo que cambia su forma de 
+respirar.”
+Pachapome
+Biodiversidad
+pacha = mundo, pome = ser 
+vivo
+“Todos los seres que viven en el 
+mundo.”
+Jilicajuch'uy
+Reciclaje
+jilica = papel, juch'uy = 
+pequeño
+“Dar valor a lo que parece inútil.”
+Ena-micata
+Contaminación
+ena = agua, micata = estar 
+enfermo
+“El agua enferma que advierte al 
+ecosistema.”
+Pacha-etae
+Ecosistema
+pacha = mundo, etae = casa
+“La casa del mundo para todos los 
+seres.”
+</pre></div></div></details></article><article data-chapter="Apéndices y cierre" id="manual-page-59"><details><summary>59 · Apéndices y cierre — N E O L O G I S M O</summary><div class="v6body"><img alt="Página 59 del manual" height="1426" loading="lazy" src="recursos12/20717f5ec8f1f910a449.webp" width="1102"/><div><pre>Manual de Neologismos en la Lengua Araona
+59
+N E O L O G I S M O
+C O N C E P T O
+D E S G L O S E
+S I G N I F I C A D O  
+S I M B Ó L I C O
+Cuada-cuiña
+Conservación
+cuada = nosotros, cuiña = 
+cuidar
+“El cuidado colectivo de la 
+naturaleza.”
+Puri-maji
+Automóvil
+puri = caminar, maji = hilo
+“Una red que se mueve.”
+Chaka-juchuy
+Bicicleta
+chaka = pie/pedal, juchuy = 
+pequeño
+“El pequeño pedal que ayuda a 
+caminar.”
+Purimajijach'a
+Autobús
+puri = caminar, maji = hilo, 
+jach'a = grande
+“La gran red que camina junta.”
+Puripeama
+Tren
+puri = caminar, peama = 
+metal
+“Caminar sobre el metal.”
+Kamachiña
+Democracia
+kamachi = gobernar, -ña = 
+esencia
+“La esencia del buen gobierno 
+colectivo.”
+Bamemiri
+Justicia
+bame = pensar, miri = puro
+“El pensamiento puro que 
+equilibra.”
+Pomemiri
+Derechos humanos
+pome = persona, miri = puro
+“La persona que merece dignidad 
+por esencia.”
+Pomejewa
+Igualdad
+pome = persona, jewa = igual
+“Cada ser humano es reflejo de 
+otro.”
+Pomekamachi
+Ciudadanía
+pome = persona, kamachi = 
+gobierno
+“La persona que participa en el 
+gobierno común.”
+</pre></div></div></details></article><article data-chapter="Apéndices y cierre" id="manual-page-60"><details><summary>60 · Apéndices y cierre — Glosario ilustrado: educación y salud</summary><div class="v6body"><img alt="Página 60 del manual" height="1426" loading="lazy" src="recursos12/856050a67a11ea7dc4d5.webp" width="1102"/><div><pre>Manual de Neologismos en la Lengua Araona
+60
+Glosario ilustrado: educación y salud
+Área: Educación
+N E O L O G I S M O
+C O N C E P T O
+D E S G L O S E
+S I G N I F I C A D O  
+S I M B Ó L I C O
+Yati-pakiña
+Escuela
+yati = saber, pakiña = casa
+“Casa del saber”: lugar donde el 
+conocimiento vive y se transmite.
+Yati-wariña
+Profesor/a
+wariña = dar
+“Quien entrega el saber”: persona 
+que ofrece conocimiento a los 
+demás.
+Yati-mikiña
+Estudiante
+mikiña = tomar
+“Quien toma el saber”: persona que 
+absorbe y aprende.
+Yati-tuma
+Libro
+tuma = memoria
+“Memoria del saber”: objeto donde 
+el conocimiento queda guardado.
+Área: Salud
+N E O L O G I S M O
+C O N C E P T O
+D E S G L O S E
+S I G N I F I C A D O  
+S I M B Ó L I C O
+Ñakiña
+Enfermedad
+ñaki = dolor
+“Dolor del cuerpo”: estado en que el 
+cuerpo pierde su equilibrio.
+Ñaki-pakiña
+Hospital
+ñaki = dolor, pakiña = casa
+“Casa del dolor”: espacio donde se 
+acude cuando el cuerpo necesita 
+atención.
+Ñaki-puririña
+Médico/a
+puririña = curar/aliviar
+“Quien sana el dolor”: persona que 
+ayuda al cuerpo a recuperar su 
+estado natural.
+</pre></div></div></details></article><article data-chapter="Apéndices y cierre" id="manual-page-61"><details><summary>61 · Apéndices y cierre — Otras áreas</summary><div class="v6body"><img alt="Página 61 del manual" height="1426" loading="lazy" src="recursos12/6fee7f481ade818fbed5.webp" width="1102"/><div><pre>Manual de Neologismos en la Lengua Araona
+61
+Otras áreas
+N E O L O G I S M O
+C O N C E P T O
+D E S G L O S E
+S I G N I F I C A D O  
+S I M B Ó L I C O
+Jawi-jawiña
+Traducir
+jawi = palabra (repetida)
+“Pasar palabra a palabra”: 
+transmitir significados entre 
+lenguas.
+Illariña
+Arte
+illari = brillo/luz
+“Forma de la luz”: representación 
+creativa que transmite belleza o 
+ideas.
+</pre></div></div></details></article><article data-chapter="Apéndices y cierre" id="manual-page-62"><details><summary>62 · Apéndices y cierre — A P É N D I C E  —  R E C U R S O S  P E D A G Ó G I C O S</summary><div class="v6body"><img alt="Página 62 del manual" height="1426" loading="lazy" src="recursos12/5f4aa124e608e4f2717b.webp" width="1102"/><div><pre>Manual de Neologismos en la Lengua Araona
+62
+A P É N D I C E  —  R E C U R S O S  P E D A G Ó G I C O S
+Actividades pedagógicas
+Actividad 1: Escribe dónde corresponda
+Lee cada descripción y escribe el neologismo correcto. Usa las palabras del recuadro: mimi-tsidi · baepa-etoa · 
+huati-iyo · maji-joloi.
+N . º
+D E S C R I P C I Ó N
+C O M P L E T A
+1
+Objeto redondo que conecta a todo el mundo mediante una red.
+Es un ____________.
+2
+Aparato pequeño que llevas en el bolsillo para hablar a distancia.
+Es un ____________.
+3
+Chispa de energía que ilumina la casa.
+Es la ____________.
+4
+Dispositivo que observa la Tierra desde el espacio.
+Es un ____________.
+Actividad 2: Formando palabras
+Encuentra el neologismo correcto para cada descripción de las categorías de educación y salud (ver glosario del 
+apéndice anterior).
+N . º
+D E S C R I P C I Ó N
+C O M P L E T A
+1
+Lugar donde los niños van a aprender.
+____________
+2
+Persona que enseña en la escuela.
+____________
+3
+Objeto de papel donde se guarda el conocimiento.
+____________
+4
+Lugar donde se atiende a las personas enfermas.
+____________
+5
+Persona que cura a los enfermos.
+____________
+</pre></div></div></details></article><article data-chapter="Apéndices y cierre" id="manual-page-63"><details><summary>63 · Apéndices y cierre — A P É N D I C E  —  G U Í A  D E  U S O</summary><div class="v6body"><img alt="Página 63 del manual" height="1426" loading="lazy" src="recursos12/f49fefd3a55125110b94.webp" width="1102"/><div><pre>Manual de Neologismos en la Lengua Araona
+63
+A P É N D I C E  —  G U Í A  D E  U S O
+¿Cómo usar este manual?
+Este manual fue diseñado como una herramienta dinámica, pedagógica y culturalmente significativa para 
+apoyar el proceso de revitalización del idioma araona a través de la creación y uso de neologismos. Su 
+estructura permite que sea utilizado por diversos públicos: hablantes de la lengua, docentes bilingües, 
+investigadores lingüísticos y estudiantes en proceso de aprendizaje.
+1. Como recurso didáctico en educación intercultural
+Puede ser incorporado en clases de lengua originaria, literatura o comunicación.
+Los neologismos están organizados por categorías (tecnología, educación, salud, etc.) para facilitar su uso 
+temático.
+El glosario ilustrado ayuda a reforzar la memoria y vincular las palabras con su significado simbólico.
+2. Como puente entre tradición y modernidad
+Las palabras no solo traducen objetos modernos, sino que reinterpretan su significado desde una lógica 
+araona.
+Este enfoque promueve que el idioma siga vivo sin depender de préstamos externos innecesarios, respetando 
+su fonología, morfología y cosmovisión.
+3. Como herramienta para conversar y crear contenido en lengua araona
+Las palabras pueden usarse en conversaciones cotidianas, medios de comunicación local, radio comunitaria o 
+carteles escolares.
+Se alienta a que los hablantes experimenten con los neologismos, los adapten, los validen y los compartan.
+4. Como base para nuevos aportes lingüísticos
+Este manual no busca cerrar el vocabulario araona, sino abrir el camino para seguir creándolo.
+Cualquier lector puede proponer nuevas palabras siguiendo los principios del marco teórico, utilizando raíces 
+ya existentes o combinaciones metafóricas culturalmente coherentes.
+5. Como documento vivo, en constante construcción
+Este manual no es un diccionario definitivo, sino un compendio flexible que puede ser adaptado, enriquecido y 
+validado por los hablantes araona a lo largo del tiempo.
+Se alienta a que este material sea discutido colectivamente, aplicado en contextos reales y ampliado de forma 
+colaborativa con la comunidad.
+</pre></div></div></details></article><article data-chapter="Apéndices y cierre" id="manual-page-64"><details><summary>64 · Apéndices y cierre — C I E R R E</summary><div class="v6body"><img alt="Página 64 del manual" height="1426" loading="lazy" src="recursos12/23bfe5c4268a8d80de06.webp" width="1102"/><div><pre>Manual de Neologismos en la Lengua Araona
+64
+C I E R R E
+Palabras finales: este manual también es tuyo
+“Una lengua no se defiende solo con gramática. Se defiende con uso, con 
+orgullo y creatividad.”
+La revitalización de una lengua no es únicamente una tarea de expertos o lingüistas, es una responsabilidad 
+compartida entre hablantes, estudiantes, maestros, sabios, autoridades comunitarias y soñadores. Este 
+manual no busca imponer formas, al contrario ofrece herramientas: una base adecuada desde donde el idioma 
+araona puede crecer con libertad, sin perder su raíz. 
+Cada palabra aquí fue pensada como una traducción y como una forma de nombrar el presente sin abandonar 
+la memoria. Al usar palabras como mimi-tsidi, huati-iyo o maji-joloi, no se habla únicamente de tecnología: se 
+está hablando desde la selva, desde la comunidad, desde una forma ancestral de entender el mundo
+Este manual también es una invitación. Nadie tiene la última palabra, los neologismos aquí presentados 
+pueden adaptarse, cambiar, inspirar otros nuevos. Lo importante es que el araona siga diciendo lo que antes no 
+podía decir, con sus propios sonidos y con su propia alma.
+U N I V E R S I D A D  M A Y O R  D E  S A N  A N D R É S
+Franz Daniel Morales Siñani
+</pre></div></div></details></article><article data-chapter="Apéndices y cierre" id="manual-page-65"><details><summary>65 · Apéndices y cierre — Solucionario y guía de facilitación</summary><div class="v6body"><img alt="Página 65 del manual" height="1426" loading="lazy" src="recursos12/f7588ab6656e982ece42.webp" width="1102"/><div><pre>Manual de Neologismos en la Lengua Araona
+65
+Solucionario y guía de facilitación
+Tecnología: 1–F, 2–E, 3–D, 4–C, 5–B, 6–A
+Ciencia y Salud: 1–C, 2–B, 3–A
+Medio Ambiente: 1–G, 2–F, 3–E, 4–D, 5–C, 6–B, 7–A
+Transporte: 1–D, 2–C, 3–B, 4–A
+Sociedad y Política: 1–E, 2–D, 3–C, 4–B, 5–A
+Sesión sugerida · 35 minutos
+5 min: observar imágenes. 5 min: reconocer términos. 10 min: analizar componentes. 5 min: 
+repasar por escrito. 10 min: resolver actividades y comentar respuestas. Evaluar 
+reconocimiento, significado y composición; registrar dudas sin penalizar variantes de 
+hablantes.
+Evaluación integradora
+Selecciona un término de cada campo temático. Escribe su significado, identifica sus 
+componentes y explica una situación de uso. Criterio: un punto por cada elemento correcto 
+(15 puntos). Contrasta con las fichas del manual.
+Recursos digitales
+El archivo Glosario_Araona_ligero.html contiene las fichas y ejercicios digitales. Puede 
+abrirse en un navegador y utilizarse sin conexión a internet.
+</pre></div></div></details></article></div></section><dialog id="detail"><button id="close" style="float:right">Cerrar ×</button><img alt="" id="detailImg"/><h2 id="detailName" style="font-size:36px"></h2><p id="detailCat"></p><p id="detailAra"></p></dialog><script>
+const data=[{"n": "Energía solar", "c": "Naturaleza", "img": "recursos12/096d2887ec2475aa01ab.webp", "obj": ""}, {"n": "Sequía", "c": "Naturaleza", "img": "recursos12/d31b2a0ed01c014dcadd.webp", "obj": ""}, {"n": "Biodiversidad", "c": "Naturaleza", "img": "recursos12/0341b4b547e83969d494.webp", "obj": ""}, {"n": "Reciclaje", "c": "Naturaleza", "img": "recursos12/5f6923de6370512c31a4.webp", "obj": ""}, {"n": "Contaminación", "c": "Naturaleza", "img": "recursos12/bb88fe5ce1a7c274e487.webp", "obj": ""}, {"n": "Río", "c": "Naturaleza", "img": "recursos12/6932d9600d2a9b5d6503.webp", "obj": ""}, {"n": "Reforestación", "c": "Naturaleza", "img": "recursos12/a74a9001f20d904a4a07.webp", "obj": ""}, {"n": "Internet", "c": "Tecnología", "img": "recursos12/743586f6223df0af3689.webp", "obj": ""}, {"n": "Robot", "c": "Tecnología", "img": "recursos12/75b40d3414c0c0400730.webp", "obj": "recursos12/824bbecac9d428526e0f.webp"}, {"n": "Bombilla", "c": "Tecnología", "img": "recursos12/43368a67f58ffe2b88e5.webp", "obj": "recursos12/53ba69ab4fd988fa8da5.webp"}, {"n": "Satélite", "c": "Tecnología", "img": "recursos12/73097b42d28c9a3f7b21.webp", "obj": ""}, {"n": "Teléfono móvil", "c": "Tecnología", "img": "recursos12/9379d50b06e385576fbd.webp", "obj": ""}, {"n": "Redes sociales", "c": "Tecnología", "img": "recursos12/4b154781fb56ca22f4f9.webp", "obj": ""}, {"n": "Automóvil", "c": "Transporte", "img": "recursos12/409408a9c9cda32b7610.webp", "obj": "recursos12/52c94b465f9d17229846.webp"}, {"n": "Bicicleta", "c": "Transporte", "img": "recursos12/44ef5560169c81137e56.webp", "obj": ""}, {"n": "Autobús", "c": "Transporte", "img": "recursos12/4ca60e6274721d2e9296.webp", "obj": ""}, {"n": "Tren", "c": "Transporte", "img": "recursos12/1e3e0d132c6facb6dae9.webp", "obj": ""}, {"n": "Microscopio", "c": "Ciencia", "img": "recursos12/730210ad7e5587ad4ca7.webp", "obj": "recursos12/a22c27b63fd7c265b043.webp"}, {"n": "Investigación", "c": "Ciencia", "img": "recursos12/f424e51977c2f1f32dd2.webp", "obj": ""}, {"n": "Conservación", "c": "Ciencia", "img": "recursos12/b178b1802ddd20d1264d.webp", "obj": ""}];const ARA={"Biodiversidad":"Pachapome","Reciclaje":"Jilicajuch'uy","Contaminación":"Ena-micata","Internet":"Maji-joloi","Robot":"A-pome","Satélite":"Baepa-etoa","Teléfono móvil":"Mimi-tsidi","Redes sociales":"Mimi-maji","Automóvil":"Puri-maji","Bicicleta":"Chaka-juchuy","Autobús":"Purimajijach'a","Tren":"Puripeama","Microscopio":"Etoajuch'uy","Investigación":"Jilicatsa","Conservación":"Cuada-cuiña"};data.forEach(d=>d.ara=ARA[d.n]||'');const $=id=>document.getElementById(id);$('heroBg').style.backgroundImage=`url(${data[5].img})`;const featureArt=["recursos12/b96ea5ad188e038ee41a.webp", "recursos12/4c65553cd51d910198f1.webp", "recursos12/68c9b7386fa35167cda1.webp", "recursos12/60708c43b965a9285a09.webp"];let featured=[8,9,13,17],fi=0;featured.forEach((idx,j)=>{data[idx].img=featureArt[j]});function feature(){let d=data[featured[fi]];$('featureName').textContent=d.n;$('featureCat').textContent=d.c;$('featureAra').textContent=d.ara?'En araona (propuesta): '+d.ara:'';$('giant').textContent=d.n.toUpperCase();$('featureImg').src=featureArt[fi];$('featureImg').alt=d.n;$('featureCount').textContent=`0${fi+1} / 04`;}feature();$('prevFeature').onclick=()=>{fi=(fi+3)%4;feature()};$('nextFeature').onclick=()=>{fi=(fi+1)%4;feature()};let cat='Todas';function render(){let q=$('search').value.toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g,'');$('cards').replaceChildren();let matches=data.filter(d=>(cat==='Todas'||d.c===cat)&&d.n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(q));for(let d of matches){let b=document.createElement('button');b.className='tile';b.innerHTML=`<img loading="lazy" src="${d.img}" alt=""><div><small>${d.c}</small><h3>${d.n}</h3>${d.ara?`<b style="color:#e8c77d">${d.ara}</b><br>`:''}Explorar ↗</div>`;b.onclick=()=>{$('detailImg').src=d.img;$('detailImg').alt=d.n;$('detailName').textContent=d.n;$('detailCat').textContent=d.c;$('detailAra').textContent=d.ara?'Forma araona (propuesta del manual): '+d.ara+'. Pendiente de validación comunitaria.':'Este concepto aún no tiene propuesta en el manual.';$('detail').showModal()};$('cards').append(b)}if(!matches.length)$('cards').textContent='No se encontraron conceptos.'}for(let c of ['Todas','Naturaleza','Tecnología','Transporte','Ciencia']){let b=document.createElement('button');b.textContent=c;b.classList.toggle('active',c===cat);b.onclick=()=>{cat=c;for(let x of $('filters').children)x.classList.toggle('active',x===b);render()};$('filters').append(b)}$('search').oninput=render;render();$('close').onclick=()=>$('detail').close();let score=0,total=0,answered=false,current=-1;function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}function question(){let pool=data.map((_,i)=>i).filter(i=>i!==current);current=shuffle(pool)[0];let d=data[current];$('quizImg').src=d.img;$('feedback').textContent='';$('options').replaceChildren();answered=false;$('next').disabled=true;for(let i of shuffle([current,...shuffle(pool).slice(0,3)])){let b=document.createElement('button');b.textContent=data[i].n;b.onclick=()=>{if(answered)return;answered=true;total++;if(i===current)score++;b.classList.add(i===current?'correct':'wrong');for(let x of $('options').children){x.disabled=true;if(x.textContent===d.n)x.classList.add('correct')}$('feedback').textContent=(i===current?'¡Correcto!':'La respuesta correcta es '+d.n+'.')+(d.ara?' En araona (propuesta): '+d.ara+'.':'');$('score').textContent=`Aciertos: ${score} / ${total}`;$('next').disabled=false};$('options').append(b)}$('score').textContent=`Aciertos: ${score} / ${total}`}question();$('next').onclick=question;$('reset').onclick=()=>{score=total=0;question()};let reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;addEventListener('scroll',()=>{let y=scrollY;$('bar').style.width=(100*y/Math.max(1,document.documentElement.scrollHeight-innerHeight))+'%';if(!reduced)$('heroBg').style.transform=`translateY(${Math.min(y*.25,200)}px)`},{passive:true});if('IntersectionObserver'in window&&!reduced){let observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.05});document.querySelectorAll('.wrap > h2,.showcase,.quiz').forEach(e=>{e.classList.add('reveal');observer.observe(e)})}
+
+const scenes=[{i:8,d:'Una máquina programable que puede realizar tareas.'},{i:9,d:'Un dispositivo que transforma energía eléctrica en luz.'},{i:13,d:'Un medio de transporte terrestre motorizado.'},{i:17,d:'Un instrumento para observar objetos muy pequeños.'}];const v8assets=["recursos12/ab874c1f8be9d59a52ae.webp", "recursos12/4c65553cd51d910198f1.webp", "recursos12/68c9b7386fa35167cda1.webp", "recursos12/60708c43b965a9285a09.webp"];let scene=0,paused=reduced;const stage=$('motion'),st=stage.querySelector('.stage');const colors=['#124b50','#76501e','#394b35','#263e68'];function showScene(i){scene=(i+4)%4;const d=data[scenes[scene].i],o=$('stageObj');o.src=v8assets[scene];o.alt=d.n;$('stageBg').style.background=`radial-gradient(ellipse at 70% 45%,${colors[scene]},#080e13 78%)`;$('stageWord').textContent=d.n.toUpperCase();$('stageName').textContent=d.n;$('stageCat').textContent=d.c+' / 0'+(scene+1);$('stageDesc').textContent=scenes[scene].d;$('stageIndex').textContent=`0${scene+1} / 04`;$('stageMeter').style.width=((scene+1)*25)+'%';[...$('stageNav').children].forEach((b,j)=>{b.classList.toggle('active',scene===j);b.setAttribute('aria-pressed',String(scene===j))});if(!paused&&o.animate)o.animate([{opacity:0,scale:.88,rotate:'-5deg'},{opacity:1,scale:1,rotate:'0deg'}],{duration:650,easing:'cubic-bezier(.2,.7,.2,1)'}); }scenes.forEach((x,i)=>{let b=document.createElement('button');b.textContent='0'+(i+1);b.setAttribute('aria-label',data[x.i].n);b.onclick=()=>showScene(i);$('stageNav').append(b)});const arrows=document.createElement('div');arrows.className='v8arrows';for(const [t,n] of [['‹',-1],['›',1]]){let b=document.createElement('button');b.textContent=t;b.setAttribute('aria-label',n<0?'Anterior':'Siguiente');b.onclick=()=>showScene(scene+n);arrows.append(b)}st.append(arrows);const dust=document.createElement('div');dust.className='v8dust';for(let i=0;i<12;i++){let x=document.createElement('i');x.style.cssText=`left:${45+(i*17)%51}%;top:${10+(i*23)%72}%;animation-delay:-${i*.43}s`;dust.append(x)}st.append(dust);let down=null;st.addEventListener('pointerdown',e=>{if(!e.target.closest('button'))down=e.clientX});st.addEventListener('pointerup',e=>{if(down!==null&&Math.abs(e.clientX-down)>50)showScene(scene+(e.clientX<down?1:-1));down=null});st.addEventListener('pointermove',e=>{if(paused||e.pointerType==='touch')return;const r=st.getBoundingClientRect();$('stageObj').style.transform=`translate(${(e.clientX-r.left-r.width/2)*.025}px,${(e.clientY-r.top-r.height/2)*.025}px)`});st.addEventListener('pointerleave',()=>{$('stageObj').style.transform='none'});function toggleMotion(v){paused=v;document.body.classList.toggle('still',v);$('motionToggle').setAttribute('aria-pressed',String(v));$('motionToggle').textContent=v?'Activar movimiento':'Reducir movimiento';if(v)$('stageObj').style.transform='none'}$('motionToggle').onclick=()=>toggleMotion(!paused);toggleMotion(reduced);showScene(0);</script><script>
+const recordings=[{"es": "Internet", "ara": "Maji-joloi", "src": "recursos12/7ce3907062914e39165f.mp3"}, {"es": "Robot", "ara": "A-pome", "src": "recursos12/2a2643e3c2d550012ef3.mp3"}, {"es": "Electricidad", "ara": "Huati-iyo", "src": "recursos12/160257ac02a5efe98f04.mp3"}, {"es": "Satelite", "ara": "Baepa-etoa", "src": "recursos12/7eda4cfeaa5f5035933e.mp3"}, {"es": "Telefono", "ara": "Mimi-tsidi", "src": "recursos12/3899c1164b37b88923c0.mp3"}, {"es": "Red social", "ara": "Mimi-maji", "src": "recursos12/bf13291e11ebc0b3269f.mp3"}, {"es": "Microscopio", "ara": "Etoajuchuy", "src": "recursos12/13feb3264487d3a1b9c4.mp3"}, {"es": "Investigacion", "ara": "Jilicatsa", "src": "recursos12/3cb32225a75381862d65.mp3"}, {"es": "Descubrimiento", "ara": "Baetotsa", "src": "recursos12/243780af8bd9a6bfb378.mp3"}, {"es": "Energia", "ara": "Huatiyiojuchuy", "src": "recursos12/1a383afe640975163abb.mp3"}, {"es": "Cambio climatico", "ara": "Pachayawi", "src": "recursos12/3eb40bcca940461996fe.mp3"}, {"es": "Biodiversidad", "ara": "Pachapome", "src": "recursos12/6c6970057aea520c9244.mp3"}, {"es": "Reciclaje", "ara": "Jilicajuchuy", "src": "recursos12/9349c7e6d60cf09ee114.mp3"}, {"es": "Contaminacion", "ara": "Ena-micata", "src": "recursos12/719f0fdb8e6801301a3b.mp3"}, {"es": "Ecosistema", "ara": "Pacha-etae", "src": "recursos12/1fbd03e2ad9baf89caec.mp3"}, {"es": "Conservacion", "ara": "Cuada-cuina", "src": "recursos12/743781f1440b4185de39.mp3"}, {"es": "Automovil", "ara": "Puri-maji", "src": "recursos12/056454297eb4568e823c.mp3"}, {"es": "Bicicleta", "ara": "Chaka-juchuy", "src": "recursos12/d61be7f9300c2f1d7715.mp3"}, {"es": "Autobus", "ara": "Purimajijacha", "src": "recursos12/b0759778278ecac26394.mp3"}, {"es": "Tren", "ara": "Puripeama", "src": "recursos12/72d1850dd9b09be44b3b.mp3"}, {"es": "Democracia", "ara": "Kamachina", "src": "recursos12/80f651cbb34008c827f3.mp3"}, {"es": "Justicia", "ara": "Bamemiri", "src": "recursos12/ceed50cad86873a6b0f8.mp3"}, {"es": "Derechos humanos", "ara": "Pomemiri", "src": "recursos12/74027084efb02b7def35.mp3"}, {"es": "Igualdad", "ara": "Pomejewa", "src": "recursos12/77b6a0746239a2d143aa.mp3"}, {"es": "Ciudadania", "ara": "Pomekamachi", "src": "recursos12/49a5f687ada9d99b1901.mp3"}];let selectedAudio=0;const player=$('araPlayer');function selectAudio(i){selectedAudio=i;$('audioTitle').textContent=G[i][1];$('araWord').textContent=G[i][0];player.src=recordings[i].src;drawAudio()}function drawAudio(){
+ const norm=v=>v.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’' -]/g,'');
+ const q=norm($('audioSearch').value),list=$('audioList'),y=list.scrollTop;
+ list.replaceChildren();
+ recordings.forEach((r,i)=>{
+ const spanish=G[i][1];
+ if(!norm(spanish+' '+r.es+' '+r.ara+' '+G[i][0]).includes(q))return;
+ const b=document.createElement('button');
+ b.innerHTML='<i></i><span><b></b><em></em></span>';
+ b.querySelector('i').textContent=String(i+1).padStart(2,'0');b.querySelector('b').textContent=spanish;b.querySelector('em').textContent=G[i][0];
+ b.classList.toggle('selected',i===selectedAudio);b.setAttribute('aria-pressed',String(i===selectedAudio));
+ b.onclick=()=>{selectAudio(i);list.querySelector('.selected')?.focus({preventScroll:true})};list.append(b)});
+ list.scrollTop=y;
+}$('audioSearch').oninput=drawAudio;selectAudio(0);$('slowAudio').onclick=()=>{player.playbackRate=player.playbackRate===1?.75:1;$('slowAudio').textContent=player.playbackRate===1?'Velocidad: normal':'Velocidad: lenta'};$('repeatAudio').onclick=()=>{player.loop=!player.loop;$('repeatAudio').textContent='Repetición: '+(player.loop?'sí':'no')};let ls=0,lt=0,last=-1;function listenQuestion(){let ids=recordings.map((_,i)=>i),i=shuffle(ids.filter(x=>x!==last))[0];last=i;$('listenPlayer').src=recordings[i].src;$('listenOptions').replaceChildren();$('listenFeedback').textContent='';for(let j of shuffle([i,...shuffle(ids.filter(x=>x!==i)).slice(0,3)])){let b=document.createElement('button');b.textContent=recordings[j].es;b.onclick=()=>{lt++;if(j===i)ls++;$('listenScore').textContent=`Aciertos: ${ls} / ${lt}`;$('listenFeedback').textContent=(j===i?'¡Correcto! ':'Respuesta: ')+recordings[i].es+' · '+recordings[i].ara;for(let x of $('listenOptions').children)x.disabled=true};$('listenOptions').append(b)}}$('listenNext').onclick=listenQuestion;listenQuestion();</script><script>(()=>{let stats={points:0,right:0,rounds:0},mode='memory',epoch=0;const key='araona-game-v4';try{let v=JSON.parse(localStorage.getItem(key));if(v&&['points','right','rounds'].every(k=>Number.isFinite(v[k])&&v[k]>=0))stats=v;$('saveNote').textContent='Progreso guardado en este navegador.'}catch(e){$('saveNote').textContent='Progreso disponible durante esta sesión.'}function update(){ $('gp').textContent=stats.points;$('ga').textContent=stats.right;$('gb').textContent=stats.rounds>=10?'Maestro de práctica':stats.rounds>=3?'Aprendiz':'Explorador';try{localStorage.setItem(key,JSON.stringify(stats))}catch(e){$('saveNote').textContent='Progreso disponible durante esta sesión.'}}function reward(n,round=false){stats.points+=n;stats.right++;if(round)stats.rounds++;update()}const board=$('gameBoard'),feedback=$('gameFeedback');function button(t,fn){let b=document.createElement('button');b.textContent=t;b.onclick=fn;board.append(b);return b}function prompt(t){let d=document.createElement('div');d.className='prompt';d.textContent=t;board.append(d)}function start(){let token=++epoch;board.replaceChildren();feedback.textContent='';let n=Number($('difficulty').value);document.querySelectorAll('#gameModes button').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));if(mode==='images'){
+ $('gameTitle').textContent='Imagen y significado';$('gameHint').textContent='Elige el nombre de la imagen.';
+ const [r,...rest]=shuffle([...data]);const im=document.createElement('img');im.src=r.img;im.alt='Imagen de la ronda';im.style.cssText='grid-column:1/-1;object-fit:contain;height:210px';board.append(im);
+ shuffle([r,...rest.slice(0,n-1)]).forEach(item=>button(item.n,()=>{board.querySelectorAll('button').forEach(b=>{b.disabled=true;if(b.textContent===r.n)b.classList.add('matched')});if(item===r)reward(15,true);feedback.textContent=(item===r?'¡Correcto! ':'Respuesta correcta: ')+r.n}));return
+ }if(mode==='memory'){ $('gameTitle').textContent='Memoria visual';$('gameHint').textContent='Encuentra las parejas de imagen y nombre.';let ids=shuffle(data.map((_,i)=>i)).slice(0,n),cards=shuffle(ids.flatMap(i=>[{i,img:true},{i,img:false}])),first=null,busy=false,matched=0;cards.forEach((c,j)=>{let b=button('?',()=>{if(busy||b.disabled||first?.b===b)return;b.classList.add('open');b.replaceChildren();if(c.img){let im=document.createElement('img');im.src=data[c.i].img;im.alt=data[c.i].n;b.append(im)}else b.textContent=data[c.i].n;if(!first){first={c,b};return}let old=first;first=null;if(old.c.i===c.i){for(let x of [old.b,b]){x.disabled=true;x.classList.add('matched')}matched++;reward(10,matched===n);feedback.textContent=matched===n?'¡Ronda completa!':'¡Pareja correcta!'}else{busy=true;feedback.textContent='Intenta otra pareja.';setTimeout(()=>{if(token!==epoch)return;for(let x of [old.b,b]){x.textContent='?';x.classList.remove('open')}busy=false},850)}});b.setAttribute('aria-label','Tarjeta '+(j+1))})}else{let r=shuffle([...recordings])[0];$('gameTitle').textContent=mode==='match'?'Asocia la propuesta':mode==='listen'?'Reto auditivo':'Tarjetas de estudio';$('gameHint').textContent=mode==='match'?'Elige el significado en español.':mode==='listen'?'Escucha el audio y elige el significado.':'Intenta recordar el significado antes de revelarlo.';if(mode==='listen'){let a=document.createElement('audio');a.controls=true;a.src=r.src;board.append(a)}else prompt(r.ara);if(mode==='flash'){button('Revelar significado',()=>{feedback.textContent=r.es+' · '+r.ara;let a=document.createElement('audio');a.controls=true;a.src=r.src;board.append(a);board.querySelector('button').disabled=true;stats.rounds++;update()});return}let choices=shuffle([r,...shuffle(recordings.filter(x=>x!==r)).slice(0,n-1)]);choices.forEach(x=>button(x.es,()=>{board.querySelectorAll('button').forEach(b=>{b.disabled=true;if(b.textContent===r.es)b.classList.add('matched')});if(x===r)reward(15,true);feedback.textContent=(x===r?'¡Correcto! ':'Respuesta: ')+r.es+' · '+r.ara}))}}document.querySelectorAll('#gameModes button').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;start()});$('difficulty').onchange=start;$('gameNext').onclick=start;$('gameReset').onclick=()=>{if(confirm('¿Borrar los puntos, los logros y las palabras resueltas del taller?')){stats={points:0,right:0,rounds:0};window.dispatchEvent(new Event('reset17'));update();start()}};update();start()})();</script><script>(()=>{const E=id=>document.getElementById(id),c=E('labCanvas'),g=c.getContext('2d');let yaw=.6,pitch=.25,spin=false,drag=null;const models={robot:{name:'Robot',desc:'Máquina programable que puede realizar tareas.',q:'¿Qué permite al robot realizar tareas?',a:['Un programa','Una rueda de papel','Una hoja'],boxes:[[0,0,0,1.2,1.35,.65,'#dce5e1'],[0,-1.02,0,.95,.65,.7,'#edf4ed'],[0,-1.02,-.37,.65,.29,.08,'#254f62'],[-.83,0,0,.32,1.1,.38,'#9fb7b3'],[.83,0,0,.32,1.1,.38,'#9fb7b3'],[-.33,1.02,0,.4,.75,.48,'#c9d9d5'],[.33,1.02,0,.4,.75,.48,'#c9d9d5']]},auto:{name:'Automóvil',desc:'Vehículo destinado al transporte terrestre.',q:'¿Por dónde se desplaza normalmente?',a:['Por tierra','Por el aire','Por debajo del agua'],boxes:[[0,.15,0,2.8,.65,1.3,'#b5c9c5'],[-.15,-.43,0,1.55,.55,1.15,'#537d89'],...[-1,1].flatMap(x=>[-.72,.72].map(z=>[x,.55,z,.55,.55,.3,'#20282a']))]},telefono:{name:'Teléfono móvil',desc:'Dispositivo portátil de comunicación.',q:'¿Cuál es una de sus funciones?',a:['Comunicarse','Transportar pasajeros','Ampliar células'],boxes:[[0,0,0,1.35,2.6,.24,'#b6c6bd'],[0,-.06,-.14,1.17,2.28,.05,'#225b6d'],[0,1.16,-.16,.4,.08,.03,'#e8c77d']]},microscopio:{name:'Microscopio',desc:'Instrumento para observar estructuras pequeñas.',q:'¿Qué permite observar?',a:['Estructuras muy pequeñas','Carreteras lejanas','Mensajes de texto'],boxes:[[0,1.05,0,1.8,.25,1.3,'#9cb3af'],[.55,.05,.2,.35,1.8,.45,'#d8e4df'],[0,.15,-.1,1.25,.15,.9,'#354c49'],[0,-.65,0,.48,.95,.48,'#e1e8e3'],[0,-1.15,0,.6,.25,.6,'#283b3b'],[0,-.1,0,.25,.35,.25,'#d6b66c']]}};const extra={robot:[[0,-1.04,-.43,.22,.12,.04,'#65e8ff'],[.29,-1.04,-.43,.22,.12,.04,'#65e8ff'],[0,.05,-.36,.65,.48,.08,'#244b58'],[0,.05,-.42,.28,.15,.03,'#65e8ff'],[-.83,.64,0,.38,.32,.44,'#e4ecea'],[.83,.64,0,.38,.32,.44,'#e4ecea'],[-.33,1.43,-.12,.48,.22,.76,'#33434b'],[.33,1.43,-.12,.48,.22,.76,'#33434b']],auto:[[1.37,.04,-.43,.08,.18,.33,'#fff2c5'],[1.37,.04,.43,.08,.18,.33,'#fff2c5'],[-1.42,.04,-.43,.08,.15,.3,'#ff5353'],[-1.42,.04,.43,.08,.15,.3,'#ff5353'],[0,-.74,0,1.25,.12,.98,'#a9c7c5']],telefono:[[0,-.98,-.18,.7,.13,.02,'#7de5dc'],[0,-.65,-.18,.9,.3,.02,'#398a9a'],[0,.1,-.18,.9,.6,.02,'#34736d'],[0,.85,-.18,.5,.1,.02,'#b8e6e1']],microscopio:[[0,-1.34,0,.34,.18,.34,'#15282e'],[.45,.12,-.43,.32,.32,.14,'#627e80'],[.45,.12,.43,.32,.32,.14,'#627e80'],[0,.3,-.1,.55,.05,.45,'#93c9d0'],[0,.8,-.1,.35,.22,.35,'#f4db98']]};for(const k in extra)models[k].boxes.push(...extra[k]);const faces=[[0,1,2,3],[4,7,6,5],[0,4,5,1],[3,2,6,7],[0,3,7,4],[1,5,6,2]];function rot(v){let [x,y,z]=v;let a=x*Math.cos(yaw)+z*Math.sin(yaw),b=-x*Math.sin(yaw)+z*Math.cos(yaw);return[a,y*Math.cos(pitch)-b*Math.sin(pitch),y*Math.sin(pitch)+b*Math.cos(pitch)]}let phase=0, demo=false, visible=false, last=0;const parts={robot:[['Visor','Detecta o presenta información',[0,-1.02,-.43]],['Brazo','Ejecuta movimientos',[.83,0,0]],['Base','Sostiene el cuerpo',[.33,1.43,-.12]]],auto:[['Rueda','Permite el desplazamiento',[1,.55,-.72]],['Cabina','Espacio para pasajeros',[0,-.43,0]],['Faros','Iluminan el camino',[1.37,.04,-.43]]],telefono:[['Pantalla','Muestra información',[0,-.65,-.18]],['Cámara','Captura imágenes',[.43,-1.05,.15]],['Altavoz','Emite sonido',[0,1.16,-.16]]],microscopio:[['Ocular','Permite mirar la imagen',[0,-1.34,0]],['Platina','Sostiene la muestra',[0,.3,-.1]],['Enfoque','Ajusta la nitidez',[.45,.12,-.43]]]};const stage=c.parentElement;const dots=document.createElement('div');dots.className='labDots';stage.append(dots);function render(){let w=c.clientWidth,h=c.clientHeight;if(!w||!h)return;let d=Math.min(devicePixelRatio||1,2);if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);let scale=Math.min(w,h)*.22*Number(E('labZoom').value)/100;let all=[];let key=E('labModel').value;let boxes=models[key].boxes;for(let [x,y,z,a,b,k,col] of boxes){if(demo){if(key==='robot'&&Math.abs(x)>.7)y+=Math.sin(phase*3)*.22;if(key==='auto')y+=Math.sin(phase*4)*.025;if(key==='microscopio'&&b<.2&&Math.abs(y-.3)<.1)y+=Math.sin(phase*2)*.12;if(key==='telefono'&&z<-.15&&b<.4)col=Math.sin(phase*3)>0?'#8debdc':col;}let round=(key==='auto'&&col==='#20282a')||(key==='microscopio'&&a<.65&&k>=.25)||(key==='robot'&&Math.abs(x)>.7&&b<.4);if(round){let axis=key==='auto'||(key==='microscopio'&&Math.abs(x)>.3)?2:1;let ring=(i,side)=>{let t=i*Math.PI/12+(demo&&key==='auto'?phase*4:0);return rot(axis===2?[x+Math.cos(t)*a/2,y+Math.sin(t)*b/2,z+side*k/2]:[x+Math.cos(t)*a/2,y+side*b/2,z+Math.sin(t)*k/2])};let add=pts=>all.push({pts,z:pts.reduce((s,p)=>s+p[2],0)/pts.length,col,i:2});for(let i=0;i<24;i++){add([ring(i,-1),ring(i+1,-1),ring(i+1,1),ring(i,1)]);if(key==='auto'){let center=rot([x,y,z-k/2-.002]);all.push({pts:[center,ring(i,-1),ring(i+1,-1)],z:center[2],col:i%4===0?'#aab9b6':'#303b3e',i:2});}}add(Array.from({length:24},(_,i)=>ring(i,1)));if(key!=='auto')add(Array.from({length:24},(_,i)=>ring(i,-1)));continue;}let v=[[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]].map(([i,j,l])=>rot([x+i*a/2,y+j*b/2,z+l*k/2]));faces.forEach((f,i)=>{let pts=f.map(j=>v[j]);all.push({pts,z:pts.reduce((s,p)=>s+p[2],0)/4,col,i})})}let shadow=g.createRadialGradient(w/2,h*.84,0,w/2,h*.84,scale);shadow.addColorStop(0,'#0009');shadow.addColorStop(1,'#0000');g.fillStyle=shadow;g.beginPath();g.ellipse(w/2,h*.84,scale*.9,scale*.15,0,0,7);g.fill();all.sort((a,b)=>b.z-a.z);for(let f of all){let light=Number(E('labLight').value)/100;let u=f.pts[1].map((v,i)=>v-f.pts[0][i]),v=f.pts[2].map((v,i)=>v-f.pts[0][i]);let n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];let shade=(.42+.65*Math.abs((n[0]*-.5+n[1]*-.7+n[2]*-.5)/(Math.hypot(...n)||1)))*(.55+light*.6);let rgb=f.col.slice(1).match(/../g).map(x=>Math.min(255,Math.round(parseInt(x,16)*shade)));let xs=f.pts.map(([x,y,z])=>w/2+x*scale*5/(5+z)),ys=f.pts.map(([x,y,z])=>h*.49+y*scale*5/(5+z));let grad=g.createLinearGradient(Math.min(...xs),Math.min(...ys),Math.max(...xs)+.01,Math.max(...ys)+.01);grad.addColorStop(0,`rgb(${rgb.map(v=>Math.min(255,v*1.24+8)|0).join(',')})`);grad.addColorStop(.45,`rgb(${rgb.join(',')})`);grad.addColorStop(1,`rgb(${rgb.map(v=>v*.62|0).join(',')})`);g.fillStyle=grad;g.strokeStyle='#102b2444';g.beginPath();f.pts.forEach(([x,y,z],i)=>{let p=5/(5+z);g[i?'lineTo':'moveTo'](w/2+x*scale*p,h*.49+y*scale*p)});g.closePath();g.fill();g.stroke()}[...dots.children].forEach((b,i)=>{let [x,y,z]=rot(parts[key][i][2]);b.style.left=(w/2+x*scale*5/(5+z))+'px';b.style.top=(h*.49+y*scale*5/(5+z))+'px';});}function select(){let m=models[E('labModel').value];dots.replaceChildren();parts[E('labModel').value].forEach(([name,desc],i)=>{let b=document.createElement('button');b.textContent=i+1;b.title=name;b.setAttribute('aria-label',name);b.onclick=()=>E('labPart').textContent=name+' — '+desc;dots.append(b)});E('labPart').textContent='Selecciona un punto numerado para conocer su función.';E('labName').textContent=m.name;E('labDesc').textContent=m.desc;E('labQuestion').textContent=m.q;E('labFeedback').textContent='';E('labAnswers').replaceChildren();[...m.a].sort(()=>Math.random()-.5).forEach(a=>{let b=document.createElement('button');b.textContent=a;b.onclick=()=>{E('labFeedback').textContent=a===m.a[0]?'¡Correcto!':'Intenta nuevamente.'};E('labAnswers').append(b)});E('labAudio').replaceChildren();let r=recordings.find(r=>r.es.toLowerCase()===m.name.toLowerCase());if(r){let p=document.createElement('p');p.textContent=r.ara+' · Pronunciación sintética experimental';let a=document.createElement('audio');a.controls=true;a.src=r.src;E('labAudio').append(p,a)}render()}c.onpointerdown=e=>{drag=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId)};c.onpointermove=e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.012;pitch=Math.max(-1.4,Math.min(1.4,pitch+(e.clientY-drag[1])*.012));drag=[e.clientX,e.clientY];render()};c.onpointerup=c.onpointercancel=()=>drag=null;c.onkeydown=e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','-'].includes(e.key)){e.preventDefault();if(e.key==='ArrowLeft')yaw-=.15;if(e.key==='ArrowRight')yaw+=.15;if(e.key==='ArrowUp')pitch-=.15;if(e.key==='ArrowDown')pitch+=.15;if(e.key==='+'||e.key==='-')E('labZoom').value=Number(E('labZoom').value)+(e.key==='+'?5:-5);render()}};E('labModel').onchange=select;E('labZoom').oninput=E('labLight').oninput=render;E('labReset').onclick=()=>{yaw=.6;pitch=.25;E('labZoom').value=100;E('labLight').value=80;render()};E('labSpin').onclick=()=>{spin=!spin;E('labSpin').setAttribute('aria-pressed',spin);E('labSpin').textContent=spin?'Detener giro':'Giro automático'};function tick(t){if(visible&&t-last>32){last=t;if(demo&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&E('motionToggle').getAttribute('aria-pressed')!=='true'){phase+=.033;render()}}if(visible&&spin&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&E('motionToggle').getAttribute('aria-pressed')!=='true'){yaw+=.009;render()}requestAnimationFrame(tick)}window.addEventListener('resize',render);E('labDemo96').onclick=()=>{demo=!demo;E('labDemo96').setAttribute('aria-pressed',demo);E('labDemo96').textContent=demo?'Pausar demostración':'Demostrar funcionamiento';render()};E('labFull96').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await stage.requestFullscreen()}catch{stage.classList.toggle('labExpanded');}};E('labExit96').onclick=()=>document.exitFullscreen();document.addEventListener('fullscreenchange',()=>{E('labExit96').hidden=!document.fullscreenElement;render()});new ResizeObserver(render).observe(c);new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible)render()}).observe(stage);select();requestAnimationFrame(tick)})();</script><script>(()=>{const s=document.getElementById('v6search'),c=document.getElementById('v6chapter'),p=[...document.querySelectorAll('#v6pages article')],norm=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();function filter(){let n=0;for(const a of p){a.hidden=!( (!c.value||a.dataset.chapter===c.value)&&norm(a.textContent).includes(norm(s.value)));if(!a.hidden)n++;}document.getElementById('v6count').textContent=n+' de '+p.length+' páginas';}s.addEventListener('input',filter);c.addEventListener('change',filter);document.getElementById('v6reset').onclick=()=>{s.value='';c.value='';filter()};filter()})();</script><script>(()=>{const pages=[10, 11, 13, 14, 16, 17, 24, 25, 27, 32, 33, 34, 35, 36, 37, 38, 43, 43, 44, 45, 50, 51, 52, 53, 54];const grid=document.getElementById('v7grid');const norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();let cards=[];recordings.forEach((r,i)=>{const a=document.createElement('article');a.className='v7card';a.innerHTML=`<img class="cover12" loading="lazy" decoding="async" alt="" src="tema${G[i][2]}.webp"><small>PROPUESTA ${String(i+1).padStart(2,'0')} · PÁGINA ${pages[i]}</small><h3></h3><p></p><button type="button" class="v7listen">Escuchar en laboratorio</button><button type="button" class="v7read">Consultar ficha original</button>`;a.querySelector('h3').textContent=r.es;a.querySelector('p').textContent=r.ara;a.querySelector('.v7listen').onclick=()=>{selectAudio(i);document.getElementById('audioLab').scrollIntoView();};a.querySelector('.v7read').onclick=()=>{document.getElementById('v6search').value='';document.getElementById('v6chapter').value='';document.getElementById('v6search').dispatchEvent(new Event('input'));let p=document.getElementById('manual-page-'+pages[i]);p.querySelector('details').open=true;p.scrollIntoView();};grid.append(a);cards.push(a);});document.getElementById('v7query').oninput=e=>{let n=0;cards.forEach((a,i)=>{a.hidden=!norm(recordings[i].es+' '+recordings[i].ara).includes(norm(e.target.value));if(!a.hidden)n++;});document.getElementById('v7status').textContent=n+' de 25 propuestas';};})();</script><script>(()=>{const art=document.getElementById('c9art'),root=document.getElementById('cinema9'),el=id=>document.getElementById(id),assets=Array.from({length:5},(_,i)=>'tema'+i+'.webp'),names=['Tecnología','Ciencia y salud','Medio ambiente','Transporte','Sociedad y política'],starts=[0,6,9,16,20,25],pages=[10,11,13,14,16,17,24,25,27,32,33,34,35,36,37,38,43,43,44,45,50,51,52,53,54];let cat=0;function term(i){const r=recordings[i];el('c9es').textContent=r.es;el('c9ara').textContent=r.ara;el('c9audio').src=r.src;el('c9read').onclick=()=>{el('v6search').value='';el('v6chapter').value='';el('v6search').dispatchEvent(new Event('input'));const p=el('manual-page-'+pages[i]);if(p){p.querySelector('details').open=true;p.scrollIntoView()}}}function show(n){cat=(n+5)%5;art.style.backgroundImage='url('+assets[cat]+')';if(!document.body.classList.contains('still')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)art.animate([{opacity:.65,scale:1.025},{opacity:1,scale:1}],{duration:650});el('c9number').textContent='0'+(cat+1)+' / 05 — CAPÍTULOS';el('c9title').textContent=names[cat];el('c9terms').replaceChildren();for(let i=starts[cat];i<starts[cat+1];i++){const o=new Option(recordings[i].es,i);el('c9terms').add(o)}term(starts[cat]);[...el('c9tabs').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===cat))}names.forEach((n,i)=>{const b=document.createElement('button');const pic=document.createElement("img");pic.src=assets[i];pic.alt="";const label=document.createElement("span");label.textContent=n;b.append(pic,label);b.onclick=()=>show(i);el('c9tabs').append(b)});el('c9terms').onchange=e=>term(+e.target.value);el('c9prev').onclick=()=>show(cat-1);el('c9next').onclick=()=>show(cat+1);root.addEventListener('pointermove',e=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const r=root.getBoundingClientRect();art.style.transform=`scale(1.06) translate(${(e.clientX-r.left-r.width/2)*.012}px,${(e.clientY-r.top-r.height/2)*.012}px)`});root.addEventListener('pointerleave',()=>art.style.transform='scale(1.04)');show(0)})();</script><script>(()=>{const A=["recursos12/67a8399cde6f0af08aa8.webp", "recursos12/4658db9fa7b4cf209bfe.webp", "recursos12/20d7f018a081813953cf.webp", "recursos12/73cad51d025b750b450b.webp", "recursos12/78d5039c1112bf350dad.webp"],E=id=>document.getElementById(id),root=E('cinema9'),f=document.createElement('img'),dust=document.createElement('div');f.id='betaFloat';f.alt='';dust.id='betaDust';dust.setAttribute('aria-hidden','true');root.append(f,dust);for(let i=0;i<24;i++){let n=document.createElement('i');n.style.left=(i*37%100)+'%';n.style.top=(i*61%100)+'%';n.style.animationDelay=-(i%7)+'s';dust.append(n)}let cat=0;const tabs=E('c9tabs');function sync(){let i=[...tabs.children].findIndex(x=>x.getAttribute('aria-pressed')==='true');if(i<0)return;cat=i;if(f.getAttribute('src')!==A[i]){f.src=A[i];if(!reduced())f.animate([{opacity:0,transform:'scale(.7) rotate(-12deg)'},{opacity:1,transform:'scale(1) rotate(0)'}],{duration:850,easing:'cubic-bezier(.2,.8,.2,1)'})}}function reduced(){return matchMedia('(prefers-reduced-motion: reduce)').matches||E('motionToggle')?.getAttribute('aria-pressed')==='true'}new MutationObserver(sync).observe(tabs,{subtree:true,attributes:true,attributeFilter:['aria-pressed']});sync();E('motionToggle')?.addEventListener('click',()=>{f.style.animationPlayState=reduced()?'paused':'running';dust.hidden=reduced()});let select=E('betaTerm'),audio=E('betaAudio'),screen=E('betaScreen'),clip=E('betaClip');recordings.forEach((r,i)=>select.add(new Option(r.es,i)));function update(){let i=+select.value,r=recordings[i],c=i<6?0:i<9?1:i<16?2:i<20?3:4;clip.src=A[c];audio.src=r.src;E('betaCaption').textContent=r.es+' — '+r.ara+' · Pronunciación sintética experimental';screen.classList.remove('play')}select.onchange=update;E('betaPlay').onclick=()=>{screen.classList.remove('play');void screen.offsetWidth;if(!reduced())screen.classList.add('play');audio.currentTime=0;audio.play().catch(()=>{})};E('betaStop').onclick=()=>{audio.pause();screen.classList.remove('play')};update()})();</script><script>(()=>{const stage=document.querySelector('.lab3stage');const art=null;if(stage&&art){let sync=()=>{stage.style.backgroundImage='linear-gradient(#071b18bb,#071b18ee),'+getComputedStyle(art).backgroundImage;stage.style.backgroundSize='cover';stage.style.backgroundPosition='center'};sync();new MutationObserver(sync).observe(art,{attributes:true,attributeFilter:['style']});} })();</script><section class="wrap" id="academia"><span class="eyebrow">Proyecto de grado · 2026</span><h2>Presentación académica</h2><p>Franz Daniel Morales Siñani · Manual de Neologismos en la Lengua Araona</p></section></body></html>

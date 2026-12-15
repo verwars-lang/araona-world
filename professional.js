@@ -153,9 +153,15 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // Lightweight software rendering for the 25 bundled, single-mesh GLBs.
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
   const viewer = document.querySelector('#m3v');
-  if (!viewer || (customElements.get('model-viewer') && document.createElement('canvas').getContext('webgl2'))) return;
+  if (!viewer) return;
+  if (location.protocol!=='file:' && document.createElement('canvas').getContext('webgl2')) {
+    try {
+      await import('https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js');
+      if(customElements.get('model-viewer')) return;
+    } catch {}
+  }
   const canvas = document.createElement('canvas');
   canvas.style.cssText = 'width:100%;height:clamp(260px,53svh,540px);touch-action:none;display:block;cursor:grab';
   canvas.tabIndex = 0;
@@ -171,7 +177,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const w=canvas.width,h=canvas.height;
     ctx.clearRect(0,0,w,h);
     const c=Math.cos(yaw),s=Math.sin(yaw),a=Math.cos(pitch),b=Math.sin(pitch);
-    const pts=vertices.map(([x,y,z])=>{
+    const factor=+document.querySelector('#zoom17').value/100;const pts=vertices.map(([x,y,z])=>{x*=factor;y*=factor;z*=factor;
       const t=z*c-x*s;
       return [w/2+x*c+z*s,h/2-y*a+t*b,t*a+y*b];
     });
@@ -190,6 +196,8 @@ document.addEventListener('DOMContentLoaded', () => {
       ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1]);ctx.lineTo(r[0],r[1]);ctx.closePath();ctx.fill();ctx.stroke();
     }
   }
+  window.addEventListener('museum-optics',draw);
+  window.addEventListener('museum-reset',()=>{yaw=.48;pitch=.28;draw()});
   function reset() {serial++;vertices=[];faces=[];draw();bar.style.width='0';}
   sel.addEventListener('change',reset);
   const jump=window.open3d;
@@ -199,7 +207,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const token=serial, name=sel.selectedOptions[0].textContent;
     info.textContent='Cargando figura…';
     try {
-      const res=await fetch('figuras/'+String(sel.selectedIndex).padStart(2,'0')+'.glb');
+      const path='figuras/'+String(sel.selectedIndex).padStart(2,'0')+'.glb';
+      const res=await fetch(window.pack17?.[path]||path);
       if(!res.ok)throw Error();
       const data=await res.arrayBuffer();
       if(token!==serial)return;
@@ -233,4 +242,14 @@ document.addEventListener('DOMContentLoaded', () => {
     e.preventDefault();yaw+=.14*((e.key==='ArrowRight')-(e.key==='ArrowLeft'));
     pitch+=.14*((e.key==='ArrowDown')-(e.key==='ArrowUp'));draw();
   };
+});
+
+window.addEventListener('load',()=>{
+  const topic=new URLSearchParams(location.search).get('tema');
+  if(!/^[0-4]$/.test(topic))return;
+  const filters=document.querySelectorAll('#gfilters button');
+  const selected=filters[Number(topic)+1];
+  if(!selected)return;
+  selected.click();
+  document.querySelector('#glosario').scrollIntoView({behavior:'instant'});
 });

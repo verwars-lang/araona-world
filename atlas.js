@@ -127,26 +127,36 @@ btn(tools,'Restablecer vista',()=>{mag.value=light.value=100;by('m3v').setAttrib
 for(const d of [-1,1])btn(tools,d<0?'← Anterior':'Siguiente →',()=>{sel.selectedIndex=(sel.selectedIndex+d+25)%25;sel.dispatchEvent(new Event('change'));by('m3load').click()});
 const original=window.open3d;if(original)window.open3d=k=>{original(k);exhibit()};
 const academia=by('academia'),talk=add('dialog',document.body,'','slide17');talk.setAttribute('aria-label','Presentación del proyecto de grado');
-const step=add('output',talk);btn(talk,'Salir',()=>talk.close());const pick=add('select',talk);pick.setAttribute('aria-label','Ejemplo de propuesta');
+const head=add('div',talk,'','defHead'),step=add('output',head);
+const meter=add('progress',head);meter.max=5;meter.setAttribute('aria-label','Avance de la presentación');
+btn(head,'Salir',()=>talk.close());const pick=add('select',talk);pick.setAttribute('aria-label','Ejemplo de propuesta');
 const screen=add('div',talk,'','talk17');screen.setAttribute('aria-live','polite');
-const back=btn(talk,'← Anterior',()=>present(slide-1)),forward=btn(talk,'Siguiente →',()=>present(slide+1));
+const footer=add('div',talk,'','defNav');
+const back=btn(footer,'← Anterior',()=>present(slide-1)),forward=btn(footer,'Siguiente →',()=>present(slide+1));
 words.forEach((w,i)=>pick.add(new Option(w[1],i)));
+const voice=add('audio',screen);voice.controls=true;voice.preload='none';
+talk.addEventListener('close',()=>voice.pause());
+voice.onplay=()=>document.querySelectorAll('audio').forEach(a=>{if(a!==voice)a.pause()});
 let slide=0;
 const titles=['Neologismos en lengua araona','Del concepto a la propuesta','Análisis de una palabra','Cómo interpretar las fuentes','Alcance y validación'];
 function present(n){
- slide=Math.max(0,Math.min(4,n));screen.replaceChildren();step.textContent='Proyecto de grado · '+(slide+1)+' / 5 ';
+ slide=Math.max(0,Math.min(4,n));voice.pause();meter.value=slide+1;screen.replaceChildren();screen.scrollTop=0;step.textContent='Proyecto de grado · '+(slide+1)+' / 5 ';
  add('h3',screen,titles[slide]);pick.hidden=slide!==2;
  const para=t=>add('p',screen,t);
  if(!slide){para('Franz Daniel Morales Siñani');para('25 propuestas léxicas organizadas en cinco campos temáticos.')}
  if(slide===1){para('1. Identificar el concepto que se quiere expresar.');para('2. Revisar las raíces, su significado y la procedencia que señala el manual.');para('3. Combinar los componentes y explicar la relación con el concepto.')}
- if(slide===2){const i=+pick.value,w=words[i];para(w[0]+' · '+w[1]);roots(screen,i);para(w[4]);btn(screen,'Consultar página '+refs[i],()=>openPage(refs[i]))}
+ if(slide===2){const i=+pick.value,w=words[i];para(w[0]+' · '+w[1]);roots(screen,i);para(w[4]);
+ const sample=add('div',screen,'','sample18');
+ add('small',sample,'Voz sintética experimental · Sin validación comunitaria');
+ voice.src=recordings[i].src;voice.setAttribute('aria-label','Escuchar '+w[0]);sample.append(voice);
+ btn(sample,'Consultar página '+refs[i],()=>{voice.pause();openPage(refs[i])})}
  if(slide===3){para('La atribución de una raíz a una fuente no valida la palabra completa. Las fichas distinguen raíces atribuidas a Pitman, préstamos, propuestas del manual y fuentes no indicadas.');btn(screen,'Ver criterios de la edición · pág. 2',()=>openPage(2))}
  if(slide===4){para('Las propuestas requieren revisión de hablantes de araona. Las voces sintéticas sirven para practicar y no acreditan una pronunciación comunitaria.');para('Franz Daniel Morales Siñani · 2026')}
  forward.disabled=slide===4;back.disabled=slide===0
 }
 pick.onchange=()=>present(2);
 btn(academia,'Iniciar presentación',()=>{present(0);talk.showModal()}).id='start17';
-talk.onkeydown=e=>{if(e.target===pick)return;if(e.key==='ArrowRight')present(slide+1);if(e.key==='ArrowLeft')present(slide-1)};
+talk.onkeydown=e=>{if(e.target===pick||e.target===voice)return;if(e.key==='ArrowRight')present(slide+1);if(e.key==='ArrowLeft')present(slide-1)};
 const source=panel(academia,'source17');add('h3',source,'Fuentes citadas en el manual');
 add('p',source,'Elige un autor para localizar las menciones en las páginas originales. Las atribuciones proceden del manual y requieren cotejo con las obras citadas.');
 for(const [label,q] of [['Pitman (1981)','Pitman'],['Emkow (2012)','Emkow']])btn(source,label,()=>{chapter.value='';search.value=q;search.dispatchEvent(new Event('input'));by('v6count').scrollIntoView({block:'center'})});

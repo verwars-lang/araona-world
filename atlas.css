@@ -99,3 +99,19 @@ dialog::backdrop{background:#02110ef2}
 #book17 button{padding:10px 13px}
 @media(max-width:600px){#book17 button{padding:8px 10px;font-size:14px}#book17{padding:10px}}
 .home #jump17{justify-content:flex-start;padding:0;margin-top:20px}.home #jump17 a{background:#092820db;color:#fff4de}.home #jump17 a:hover{color:#12291d;background:#ffda8a}
+
+/* Defensa: la ficha se desplaza sin ocultar la navegación. */
+#slide17[open]{display:flex;flex-direction:column;gap:12px;box-sizing:border-box;max-height:94dvh;padding:clamp(12px,2.5vw,30px);background:radial-gradient(ellipse at 98% 2%,#165043,transparent 58%),#07251f}
+#defHead,#defNav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:none}
+#defHead output{font:600 clamp(13px,1.4vw,17px)/1.4 system-ui;letter-spacing:.035em}
+#defHead progress{flex:1;min-width:20px;height:8px;accent-color:#ffdc91}
+#slide17 #talk17{min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 5px 6px;scrollbar-color:#8edac5 #092920}
+#slide17 #talk17 h3{font-size:clamp(28px,4vw,56px)}
+#defNav{border-top:1px solid #598278;padding-top:8px}
+#defNav button:last-child:enabled{background:#ffdc91;color:#092920}
+#defNav button:disabled{opacity:.55}
+#slide17 select{margin:0;align-self:flex-start;max-width:100%;color:#fbf7e7;background:#123e34;border:1px solid #88cbb9}
+#sample18{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#sample18 small{width:100%;color:#bef0dc;font:500 15px/1.5 system-ui}
+#slide17 #sample18 audio{flex:1 1 300px;min-width:0;width:100%;max-width:480px;margin:0}
+@media(max-height:500px){#slide17[open]{gap:3px;padding:6px 12px}#defNav{padding:0}#slide17 button{margin:1px;padding:6px}}

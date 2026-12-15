@@ -1,19 +1,5 @@
-// Mantener el manual autónomo, incluidos sus recursos y scripts originales.
-const reader = document.querySelector('#reader');
-reader.src = 'manual.html' + location.search + location.hash;
-window.addEventListener('hashchange', () => {
-  const inner = reader.contentWindow;
-  if (inner.location.hash !== location.hash) inner.location.hash = location.hash;
-});
-
-function enhance() {
-  const doc = reader.contentDocument;
-  if (!doc?.querySelector('#cinema9') || doc.querySelector('#professional')) return;
-  const css = doc.createElement('link');
-  css.id = 'professional';
-  css.rel = 'stylesheet';
-  css.href = 'professional.css';
-  doc.head.append(css);
+(() => {
+  const doc = document;
   const nav = doc.querySelector('header nav');
   nav.setAttribute('aria-label', 'Secciones del manual');
   const menu = doc.createElement('button');
@@ -37,10 +23,9 @@ function enhance() {
       menu.focus();
     }
   });
-  const inner = reader.contentWindow;
+  const inner = window;
   function sync() {
     const hash = inner.location.hash;
-    if (hash !== location.hash) history.replaceState(null, '', location.pathname + location.search + hash);
     for (const a of nav.querySelectorAll('a')) {
       if (a.hash === hash) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
@@ -48,18 +33,9 @@ function enhance() {
   }
   inner.addEventListener('hashchange', sync);
   sync();
-}
-reader.addEventListener('load', enhance);
-const pending = setInterval(() => {
-  if (reader.contentDocument?.querySelector('main')) {
-    clearInterval(pending);
-    enhance();
-  }
-}, 80);
-setTimeout(() => clearInterval(pending), 15000);
-
-reader.addEventListener('load', () => {
-  const doc = reader.contentDocument;
+})();
+document.addEventListener('DOMContentLoaded', () => {
+  const doc = document;
   if (!doc) return;
   const viewer = doc.querySelector('#m3v');
   if (viewer && doc.querySelector('#m3bar')) {
@@ -129,4 +105,49 @@ reader.addEventListener('load', () => {
   }
   new MutationObserver(refresh).observe(grid, {childList:true});
   refresh();
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+  const doc = document;
+  if (!doc) return;
+  const player = doc.querySelector('#araPlayer');
+  const slow = doc.querySelector('#slowAudio');
+  if (player && slow) {
+    slow.addEventListener('click', () => {
+      player.defaultPlaybackRate = player.playbackRate;
+      slow.setAttribute('aria-pressed', String(player.playbackRate !== 1));
+    });
+    const list = doc.querySelector('#audioList');
+    const status = doc.createElement('p');
+    status.id = 'audioResults';
+    status.setAttribute('role', 'status');
+    list.before(status);
+    function results() {
+      const total = list.querySelectorAll('button').length;
+      status.textContent = total ? total + (total === 1 ? ' grabación' : ' grabaciones') : 'Sin resultados. Prueba otra palabra.';
+    }
+    new MutationObserver(results).observe(list, {childList:true});
+    results();
+  }
+  doc.addEventListener('play', event => {
+    if (event.target.tagName !== 'AUDIO') return;
+    for (const other of doc.querySelectorAll('audio')) {
+      if (other !== event.target && !other.paused) other.pause();
+    }
+  }, true);
+  const board = doc.querySelector('#gameBoard');
+  if (!board) return;
+  function updateBoard() {
+    for (const mode of doc.querySelectorAll('#gameModes button')) {
+      mode.setAttribute('aria-pressed', String(mode.classList.contains('active')));
+    }
+    for (const card of board.querySelectorAll('button[aria-label]')) {
+      const label = card.dataset.number ||= card.getAttribute('aria-label');
+      const value = card.querySelector('img')?.alt || card.textContent;
+      card.setAttribute('aria-label', label + (value === '?' ? ', oculta' : ', ' + value)
+        + (card.disabled ? ', pareja encontrada' : ''));
+    }
+  }
+  new MutationObserver(updateBoard).observe(board, {subtree:true, childList:true, attributes:true, attributeFilter:['disabled']});
+  updateBoard();
 });

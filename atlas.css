@@ -182,3 +182,42 @@ body #sections.expanded{position:absolute;top:calc(100% + 4px);right:3%;width:mi
  body #fichasV7 input,body #audioLab input,body #v6search{font-size:16px;max-width:100%}
  body #audioLab #audioList{max-height:min(44dvh,340px)}
 }
+
+/* Amazonía viva */
+body:not(.home){isolation:isolate}
+#paisaje26{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;opacity:0;transition:opacity .55s;--tint26:4 31 30}
+#paisaje26.visible26{opacity:1}
+#paisaje26>div{position:absolute;inset:0}
+#paisaje26 .vista26{background-size:cover;opacity:0;transition:opacity .8s ease}
+#paisaje26 .current26{opacity:1}
+#paisaje26 .velo26{background:linear-gradient(90deg,rgb(var(--tint26)/.32),rgb(var(--tint26)/.81) 18%,rgb(var(--tint26)/.67) 55%,rgb(var(--tint26)/.17)),linear-gradient(0deg,#001817ad,transparent 65%,#00181738)}
+#paisaje26 .haz26{inset:-10%;background:linear-gradient(118deg,transparent 48%,#ffe8a51a 53%,transparent 56%,#fff9d512 60%,transparent 65%);animation:haz26 16s ease-in-out infinite alternate}
+#paisaje26:is([data-kind=luna],[data-kind=bosque]) .haz26{background:radial-gradient(ellipse at 75% 20%,#58c5ff28,transparent 46%)}
+#paisaje26[data-kind=bruma] .haz26{background:radial-gradient(ellipse at 24% 68%,#f0fde430,transparent 45%)}
+#paisaje26 i{position:absolute;width:var(--r);height:var(--r);background:#ffecae;border-radius:50%;box-shadow:0 0 8px 2px #ffb937ab;animation:vaga26 var(--t) ease-in-out var(--d) infinite alternate}
+#paisaje26:not([data-kind=luna],[data-kind=bosque]) i{width:2px;height:2px;box-shadow:0 0 5px #ffffbd}
+#paisaje26[data-kind=rocio] i{width:var(--r);height:calc(1.4 * var(--r));background:#cefff666;border:1px solid #e5fffb88;animation-name:gota26}
+#paisaje26 .onda26,#paisaje26 .alas26{display:none}
+#paisaje26[data-kind=agua] .onda26{display:block;inset:64% 0 0;background:repeating-radial-gradient(ellipse at 76% 60%,transparent 0 21px,#a7efff33 22px,transparent 24px 38px);animation:ondas26 7s infinite ease-out}
+#paisaje26[data-kind=alas] .alas26{display:flex;inset:32% auto auto 86%;animation:vuelo26 14s ease-in-out infinite alternate;perspective:100px}
+.alas26 b{width:17px;height:24px;background:radial-gradient(ellipse at bottom,#063143,#64fff0 55%,#1267af 68%,#011926 76%);border-radius:80% 16% 65% 40%;transform-origin:right center;animation:ala26 .52s infinite alternate ease-in-out}
+.alas26 b+b{transform-origin:left center;border-radius:16% 80% 40% 65%;animation-direction:alternate-reverse}
+@keyframes ala26{to{transform:rotateY(70deg)}}
+@keyframes vuelo26{50%{transform:translate(-10vw,-12vh) rotate(15deg)}to{transform:translate(3vw,20vh) rotate(-20deg)}}
+@keyframes ondas26{from{transform:scale(.76,.24);opacity:0}50%{opacity:.75}to{transform:scale(1.35,.63);opacity:0}}
+@keyframes haz26{from{transform:translateX(-5%);opacity:.45}to{transform:translateX(6%)}}
+@keyframes gota26{from{opacity:0}45%{opacity:.6}to{opacity:0;transform:translateY(55px)}}
+@keyframes vaga26{0%{opacity:.08;transform:translate(-12px,26px)}46%{opacity:.95;transform:translate(16px,-12px)}to{opacity:.18;transform:translate(-7px,-66px)}}
+#paisaje26:not(.visible26) *,#paisaje26.sleep26 *{animation-play-state:paused}
+body.still #paisaje26 *,body.still #paisaje26{transition:none!important;animation:none!important}
+body.still #paisaje26 :is(i,.alas26,.onda26,.haz26){display:none}
+@media(prefers-reduced-motion:reduce){#paisaje26 :is(i,.alas26,.onda26,.haz26){display:none}#paisaje26,#paisaje26 *{transition:none!important}}
+body section.wrap>:is(h2,p,.eyebrow),#badges17{text-shadow:0 2px 7px #001413,0 0 14px #001413}
+body #games :is(.gameStats>div,.audioPanel,.panel17),body #audioLab .audioPanel,body #visual23 #gallery17{background:linear-gradient(125deg,#103637e8,#061d24de);border:1px solid #c1f5de42;box-shadow:0 12px 30px #00161633}
+body #games :is(.gameStats>div,.audioPanel,.panel17){background:linear-gradient(125deg,#0e3844e3,#061b2be8)}
+@media(min-width:850px){#games .gameStats>div,#audioLab .audioPanel{backdrop-filter:blur(7px)}}
+@media(max-width:760px){#paisaje26 .velo26{background:linear-gradient(90deg,rgb(var(--tint26)/.82),rgb(var(--tint26)/.42)),linear-gradient(0deg,#00181788,transparent)}#paisaje26 i:nth-child(n+17){display:none}#paisaje26[data-kind=alas] .alas26{left:82%}}
+@media print{#paisaje26{display:none}}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.still) #paisaje26 .vista26{inset:-16px 0;transform:translateY(var(--drift26,0px))}
+}

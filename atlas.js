@@ -112,7 +112,7 @@ const sel=by('m3sel'),gallery=panel(by('modelos3d'),'gallery17');
 function exhibit(){
  const i=+sel.value,w=words[i];if(!w)return;
  gallery.replaceChildren();add('small',gallery,CH[w[2]]+' · Propuesta '+(i+1)+' / 25');
- add('h3',gallery,w[0]+' · '+w[1]);add('p',gallery,w[4]);roots(gallery,i);
+ add('h3',gallery,w[0]+' · '+w[1]);add('p',gallery,w[4]);roots(gallery,i);context20(gallery,i);
  btn(gallery,'Ver ficha · pág. '+refs[i],()=>openPage(refs[i]))
 }
 sel.addEventListener('change',exhibit);exhibit();
@@ -126,6 +126,75 @@ function optics(){
 btn(tools,'Restablecer vista',()=>{mag.value=light.value=100;by('m3v').setAttribute('camera-orbit','0deg 75deg auto');window.dispatchEvent(new Event('museum-reset'));optics()});
 for(const d of [-1,1])btn(tools,d<0?'← Anterior':'Siguiente →',()=>{sel.selectedIndex=(sel.selectedIndex+d+25)%25;sel.dispatchEvent(new Event('change'));by('m3load').click()});
 const original=window.open3d;if(original)window.open3d=k=>{original(k);exhibit()};
+const box=by('m3box'),viewer=by('m3v'),load3=by('m3load'),museum=by('modelos3d');
+const stage=add('div',box,'','stage20');viewer.before(stage);stage.append(viewer);
+const oldCanvas=one('#m3box canvas');if(oldCanvas&&!stage.contains(oldCanvas))stage.append(oldCanvas);
+const cover=btn(stage,'',()=>load3.click());cover.id='cover20';
+const cap=add('small',cover),term=add('span',cover),action=add('strong',cover,'Explorar en 3D  ↗');
+const label=add('span',stage,'','label20');label.hidden=true;
+function poster(){
+ const i=+sel.value,w=words[i];if(!w)return;
+ cover.hidden=false;label.hidden=true;action.textContent='Explorar en 3D  ↗';
+ cap.textContent=CH[w[2]]+'  /  '+String(i+1).padStart(2,'0')+' de 25';
+ term.textContent=w[0];label.textContent=w[0]+' · '+w[1];
+ cover.style.setProperty('--scene','url("tema'+w[2]+'.webp")');
+ viewer.setAttribute('alt','Modelo esquemático de '+w[1]);
+}
+function unveiled(){cover.hidden=true;label.hidden=false}
+viewer.addEventListener('load',()=>{if(viewer.hasAttribute('src'))unveiled()});
+viewer.addEventListener('error',poster);
+load3.addEventListener('click',()=>{if(!cover.hidden)action.textContent='Cargando…'},true);
+new MutationObserver(()=>{
+ const info=by('m3info').textContent;
+ if(info.includes('Arrastra o usa'))unveiled();
+ if(/No se pudo|necesita conexión/.test(info))action.textContent='Volver a intentar';
+}).observe(by('m3info'),{childList:true,characterData:true,subtree:true});
+sel.addEventListener('change',poster);poster();
+const openBefore=window.open3d;window.open3d=i=>{openBefore(i);poster()};
+const voice20=add('audio',gallery.parentElement);voice20.preload='none';
+by('m3hear').onclick=()=>{voice20.src=recordings[+sel.value].src;voice20.play().catch(()=>{by('m3info').textContent='No se pudo reproducir. Inténtalo de nuevo.'})};
+sel.addEventListener('change',()=>voice20.pause());
+function context20(p,i){
+ const w=words[i];if(!w[5]||!w[6])return;
+ const q=add('div',p);q.className='use20';add('small',q,'Ejemplo del manual');add('p',q,w[5]);add('span',q,w[6])
+}
+const challenge=panel(by('games'),'reto20');score.before(challenge);
+const pool=Array.from({length:5},(_,c)=>words.map((w,i)=>w[2]===c?i:-1).filter(i=>i>=0));
+let route,turn,points,missed;
+function begin20(){route=pool.map(a=>shuffle([...a])[0]);turn=points=0;missed=[];question20()}
+function question20(){
+ challenge.replaceChildren();const i=route[turn],w=words[i],cat=w[2];
+ const header=add('div',challenge);header.className='head20';
+ header.style.setProperty('--scene','url("tema'+cat+'.webp")');
+ add('small',header,'Ruta de palabras  /  '+(turn+1)+' de '+route.length+'  ·  '+CH[cat]);
+ const title=add('h3',header,'¿Qué propuesta corresponde a «'+w[1]+'»?');title.tabIndex=-1;
+ const options=add('div',challenge,'','options20'),feedback=add('div',challenge);feedback.setAttribute('aria-live','polite');
+ const choices=shuffle([i,...shuffle(pool[cat].filter(x=>x!==i)).slice(0,2)]);
+ for(const k of choices){
+ const option=btn(options,words[k][0],()=>{
+ for(const button of options.children)button.disabled=true;
+ options.children[choices.indexOf(i)].classList.add('right20');
+ if(k===i)points++;else{missed.push(i);option.classList.add('wrong20')}
+ add('p',feedback,(k===i?'¡Correcto! ':'La respuesta es ')+w[0]+' · '+w[1]+'. '+w[4]);
+ context20(feedback,i);
+ const audio=add('audio',feedback);audio.controls=true;audio.preload='none';audio.src=recordings[i].src;audio.setAttribute('aria-label','Escuchar '+w[0]+', voz sintética experimental');
+ const next20=btn(feedback,turn+1===route.length?'Ver resultado':'Continuar →',()=>{
+ audio.pause();turn++;
+ if(turn<route.length)question20();else{
+ challenge.replaceChildren();add('small',challenge,'Ruta de palabras · Resultado');
+ add('h3',challenge,points+' de '+route.length+' aciertos');
+ if(missed.length){add('p',challenge,'Para repasar · '+missed.map(n=>words[n][1]).join(', '));btn(challenge,'Practicar las pendientes',()=>{route=missed.slice();missed=[];turn=points=0;question20();focus20()})}
+ else add('p',challenge,'¡Completaste la ruta sin errores!');
+ btn(challenge,'Nueva ruta',()=>{begin20();focus20()})
+ }
+ focus20()
+ });next20.focus({preventScroll:true})
+ })
+ }
+}
+function focus20(){const t=challenge.querySelector('h3');t.tabIndex=-1;t.focus({preventScroll:true});challenge.scrollIntoView({block:'start',behavior:calm()?'instant':'smooth'})}
+begin20();window.addEventListener('reset17',begin20);
+
 const academia=by('academia'),talk=add('dialog',document.body,'','slide17');talk.setAttribute('aria-label','Presentación del proyecto de grado');
 const head=add('div',talk,'','defHead'),step=add('output',head);
 const meter=add('progress',head);meter.max=5;meter.setAttribute('aria-label','Avance de la presentación');

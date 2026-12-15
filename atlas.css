@@ -115,3 +115,30 @@ dialog::backdrop{background:#02110ef2}
 #sample18 small{width:100%;color:#bef0dc;font:500 15px/1.5 system-ui}
 #slide17 #sample18 audio{flex:1 1 300px;min-width:0;width:100%;max-width:480px;margin:0}
 @media(max-height:500px){#slide17[open]{gap:3px;padding:6px 12px}#defNav{padding:0}#slide17 button{margin:1px;padding:6px}}
+/* Museo y práctica contextual */
+#stage20{position:relative;isolation:isolate;background:radial-gradient(ellipse 31% 5% at 50% 85%,#03141099,transparent),radial-gradient(ellipse at 50% 48%,#467965,#113f35 55%,#041a17)}
+#modelos3d #cover20,#reto20 .head20{background:linear-gradient(90deg,#021612fa,#041914ba 42%,#031c1552 85%),var(--scene) center 45%/cover;color:#fff9ec}
+#modelos3d #cover20{position:absolute;inset:0;z-index:2;width:100%;height:100%;margin:0;padding:clamp(18px,5vw,76px);border:0;border-radius:0;text-align:left;transform:none}
+#cover20:not([hidden]){display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:14px}
+#stage20 [hidden]{display:none!important}
+#modelos3d #cover20:focus-visible{outline-offset:-5px}
+#cover20 small,#reto20 small,.use20 small{font:700 .8rem/1.55 Interfaz,sans-serif;text-transform:uppercase;letter-spacing:.09em;color:#ffdfa1}
+#cover20 span{font:400 clamp(26px,min(5.2vw,8vh),76px)/1.2 Palabra,serif;max-width:100%;overflow-wrap:anywhere;text-shadow:0 2px 14px #041613}
+#cover20 strong{background:#ffdf9e;color:#092920;border-radius:32px;padding:13px 21px;font:700 1rem Interfaz,sans-serif;transition:background .25s}
+#cover20:hover strong{background:#acf6df}
+#label20{position:absolute;left:14px;top:14px;background:#04211ceb;color:#b2f8df;border:1px solid #a3f3dc66;border-radius:14px;padding:8px 14px;font:400 1rem/1.35 Palabra,serif;pointer-events:none;max-width:90%;overflow-wrap:anywhere}
+#reto20{scroll-margin-top:100px;margin:32px 0}
+#reto20 .head20{border-radius:16px;padding:clamp(16px,3vw,40px)}
+#reto20 .head20 h3{max-width:24ch;margin:12px 0;color:#fff9ec;font:700 clamp(28px,3.5vw,52px)/1.08 Titular,serif;overflow-wrap:anywhere}
+#options20{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+#options20 button{font:400 clamp(17px,1.8vw,24px)/1.4 Palabra,serif;overflow-wrap:anywhere;padding:14px 8px;margin:0;color:#b7f8de;background:#123e34;border-radius:14px;border:1px solid #649e88}
+#options20 button:is(:hover:enabled,.right20){background:#acf6df;color:#07291f}
+#options20 button:disabled{opacity:.8}
+#options20 button.right20{opacity:1}
+#options20 .right20:before{content:'✓  '}
+#options20 button.wrong20{color:#ffd9c7;border-color:#ffae8a}
+#options20 .wrong20:before{content:'×  '}
+.use20{margin:18px 0;padding:8px 18px;border-left:2px solid #e4b275}
+.use20 p,#reto20 .use20 p{font:400 clamp(18px,2vw,25px)/1.45 Palabra,serif;color:#a3f3dc;margin:6px 0}
+#reto20 audio{display:block;width:min(100%,430px);margin:14px 0}
+@media(max-width:700px){#options20{grid-template-columns:1fr}#options20 button{padding:10px}#modelos3d #cover20{gap:9px}#m3bar select{min-width:0}}

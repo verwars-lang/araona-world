@@ -155,3 +155,30 @@ dialog::backdrop{background:#02110ef2}
 body #detail a.go24,body .v7card a.go24{display:flex;justify-content:center;align-items:center;min-height:46px;text-align:center;background:#ffdf9e;color:#092920;font:700 .93rem/1.4 Interfaz,system-ui,sans-serif;border-radius:24px;padding:8px 14px;margin-top:10px;text-decoration:none}
 body #detail a.go24:hover,body .v7card a.go24:hover{background:#a3f3dc}
 #detail h2{overflow-wrap:anywhere}
+/* Navegación común a los tres tamaños de pantalla. */
+body:not(.home) header{z-index:100;gap:10px;min-height:62px;flex-wrap:nowrap;padding:9px 3%}
+body #quick25{display:flex;align-items:center;justify-content:center;flex:1;gap:5px}
+body #quick25 a,body #sections a{display:flex;align-items:center;padding:10px 13px;min-height:44px;border-radius:12px;font:700 14px/1.35 Interfaz,system-ui,sans-serif;white-space:normal;color:#fff9ec}
+body #sections a[href="#lab3d"]{display:flex!important}
+body #quick25 a:is(:hover,[aria-current]),body #sections a:is(:hover,[aria-current]){color:#ffdf9e;background:#21473c}
+body #menuToggle,body #motionToggle{display:block;min-height:44px;margin:0;padding:8px 14px;font-size:13px;white-space:nowrap}
+body #menuToggle{background:#ffdf9e;color:#092920;min-width:80px}
+body #sections[hidden]{display:none!important}
+body #sections.expanded{position:absolute;top:calc(100% + 4px);right:3%;width:min(680px,94%);max-height:calc(100dvh - 94px);overflow:auto;overscroll-behavior:contain;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:18px;border:1px solid #50786a;border-radius:18px;background:#092820;box-shadow:0 15px 50px #0008;align-items:start}
+#sections strong{display:block;color:#9cebd2;font:700 12px/1.4 Interfaz,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:8px 12px}
+@media(max-width:1050px){
+ body #quick25{display:none}
+ body #menuToggle{margin-left:auto}
+}
+@media(max-width:640px){
+ body:not(.home) header{gap:6px;padding:7px 3%;flex-wrap:wrap}
+ body #menuToggle,body #motionToggle{font-size:12px;padding:7px 9px;min-width:0}
+ body #sections.expanded{padding:10px;gap:6px}
+ #sections.expanded>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+ body #sections.expanded{grid-template-columns:minmax(0,1fr)}
+ #sections strong{grid-column:1/-1;padding:7px 9px;border-bottom:1px solid #ffffff20}
+ body #sections a{padding:7px 9px;font-size:13px;overflow-wrap:anywhere}
+ #fichasV7 #v7grid{grid-template-columns:minmax(0,1fr)}
+ body #fichasV7 input,body #audioLab input,body #v6search{font-size:16px;max-width:100%}
+ body #audioLab #audioList{max-height:min(44dvh,340px)}
+}

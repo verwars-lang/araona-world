@@ -5,17 +5,22 @@
   const menu = doc.createElement('button');
   menu.id = 'menuToggle';
   menu.textContent = 'Menú';
+  menu.type='button';
   nav.id ||= 'sections';
   menu.setAttribute('aria-controls', nav.id);
   function open(value) {
     menu.setAttribute('aria-expanded', String(value));
     nav.classList.toggle('expanded', value);
+    nav.hidden=!value;
+    menu.textContent=value?'Cerrar':'Menú';
   }
   open(false);
   nav.before(menu);
   menu.onclick = () => open(!nav.classList.contains('expanded'));
   doc.addEventListener('click', event => {
-    if (!menu.contains(event.target)) open(false);
+    if (nav.hidden || menu.contains(event.target)) return;
+    if(nav.contains(event.target)&&!event.target.closest('a'))return;
+    open(false);
   });
   doc.addEventListener('keydown', event => {
     if (event.key === 'Escape' && nav.classList.contains('expanded')) {
@@ -23,15 +28,22 @@
       menu.focus();
     }
   });
+  doc.addEventListener('focusin',e=>{
+    if(!nav.hidden && !nav.contains(e.target) && !menu.contains(e.target))open(false);
+  });
+  menu.addEventListener('keydown',e=>{
+    if(e.key==='ArrowDown'){e.preventDefault();open(true);nav.querySelector('a').focus()}
+  });
   const inner = window;
   function sync() {
-    const hash = inner.location.hash;
-    for (const a of nav.querySelectorAll('a')) {
+    const hash = inner.location.hash || '#cinema9';
+    for (const a of doc.querySelectorAll('#quick25 a, #sections a')) {
       if (a.hash === hash) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     }
   }
   inner.addEventListener('hashchange', sync);
+  inner.addEventListener('popstate',sync);
   sync();
 })();
 document.addEventListener('DOMContentLoaded', () => {

@@ -142,3 +142,13 @@ dialog::backdrop{background:#02110ef2}
 .use20 p,#reto20 .use20 p{font:400 clamp(18px,2vw,25px)/1.45 Palabra,serif;color:#a3f3dc;margin:6px 0}
 #reto20 audio{display:block;width:min(100%,430px);margin:14px 0}
 @media(max-width:700px){#options20{grid-template-columns:1fr}#options20 button{padding:10px}#modelos3d #cover20{gap:9px}#m3bar select{min-width:0}}
+#nav23{display:flex;align-items:center;gap:10px;margin:20px 0}
+#nav23 select{min-width:0;flex:1;max-width:440px;background:#0f382f;color:#fff9ec;border:1px solid #67988a;padding:12px;border-radius:12px}
+#nav23 button{min-width:44px;padding:10px;font-size:20px}
+#visual23{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,40px);align-items:start}
+#pic23{display:block;width:100%;height:auto;aspect-ratio:2;object-fit:contain;border-radius:18px;background:#051915}
+#audio23{display:block;width:100%;margin:16px 0 8px}
+#visual23 small{color:#cee9de}
+#visual23 #gallery17{margin:0;min-width:0;overflow-wrap:anywhere}
+#visual23 #gallery17 h3{font:400 clamp(27px,3vw,42px)/1.25 Palabra,Georgia,serif;color:#a3f3dc;margin:10px 0}
+@media(max-width:800px){#visual23{grid-template-columns:minmax(0,1fr)}}

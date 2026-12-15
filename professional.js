@@ -151,3 +151,86 @@ document.addEventListener('DOMContentLoaded', () => {
   new MutationObserver(updateBoard).observe(board, {subtree:true, childList:true, attributes:true, attributeFilter:['disabled']});
   updateBoard();
 });
+
+// Lightweight software rendering for the 25 bundled, single-mesh GLBs.
+document.addEventListener('DOMContentLoaded', () => {
+  const viewer = document.querySelector('#m3v');
+  if (!viewer || (customElements.get('model-viewer') && document.createElement('canvas').getContext('webgl2'))) return;
+  const canvas = document.createElement('canvas');
+  canvas.style.cssText = 'width:100%;height:clamp(260px,53svh,540px);touch-action:none;display:block;cursor:grab';
+  canvas.tabIndex = 0;
+  canvas.setAttribute('aria-label','Figura 3D. Arrastra o usa las flechas para girar.');
+  viewer.style.display = 'none';
+  viewer.after(canvas);
+  const ctx = canvas.getContext('2d'), sel = document.querySelector('#m3sel');
+  const info = document.querySelector('#m3info'), bar = document.querySelector('#m3prog');
+  const spin = document.querySelector('#m3bar button:last-child');
+  if (spin && spin.textContent.includes('giro')) spin.hidden = true;
+  let vertices=[], faces=[], yaw=.48, pitch=.28, drag, serial=0;
+  function draw() {
+    const w=canvas.width,h=canvas.height;
+    ctx.clearRect(0,0,w,h);
+    const c=Math.cos(yaw),s=Math.sin(yaw),a=Math.cos(pitch),b=Math.sin(pitch);
+    const pts=vertices.map(([x,y,z])=>{
+      const t=z*c-x*s;
+      return [w/2+x*c+z*s,h/2-y*a+t*b,t*a+y*b];
+    });
+    const list=[];
+    for (const [i,j,k,color] of faces) {
+      const p=pts[i],q=pts[j],r=pts[k];
+      const [x,y,z]=q.map((v,l)=>v-p[l]),[u,v,t]=r.map((n,l)=>n-p[l]);
+      const nx=y*t-z*v,ny=z*u-x*t,nz=x*v-y*u;
+      if(nz>=0)continue;
+      const light=.64+.42*Math.max(0,(.36*nx+.64*ny-.67*nz)/Math.hypot(nx,ny,nz));
+      list.push([p[2]+q[2]+r[2],p,q,r,'rgb('+color.map(v=>Math.round(v*light)).join(',')+')']);
+    }
+    list.sort((a,b)=>a[0]-b[0]);
+    for(const [,p,q,r,color] of list){
+      ctx.fillStyle=ctx.strokeStyle=color;ctx.lineWidth=.7;ctx.beginPath();
+      ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1]);ctx.lineTo(r[0],r[1]);ctx.closePath();ctx.fill();ctx.stroke();
+    }
+  }
+  function reset() {serial++;vertices=[];faces=[];draw();bar.style.width='0';}
+  sel.addEventListener('change',reset);
+  const jump=window.open3d;
+  if(jump) window.open3d=i=>{reset();jump(i)};
+  document.querySelector('#m3load').onclick=async()=>{
+    reset();
+    const token=serial, name=sel.selectedOptions[0].textContent;
+    info.textContent='Cargando figura…';
+    try {
+      const res=await fetch('figuras/'+String(sel.selectedIndex).padStart(2,'0')+'.glb');
+      if(!res.ok)throw Error();
+      const data=await res.arrayBuffer();
+      if(token!==serial)return;
+      const len=new DataView(data).getUint32(12,true);
+      const gltf=JSON.parse(new TextDecoder().decode(new Uint8Array(data,20,len)));
+      function read(n,T,size){
+        const acc=gltf.accessors[n],view=gltf.bufferViews[acc.bufferView];
+        return new T(data,28+len+(view.byteOffset||0)+(acc.byteOffset||0),acc.count*size);
+      }
+      const indices=read(0,Uint32Array,1), pos=read(1,Float32Array,3), colors=read(2,Uint8Array,4);
+      const {min,max}=gltf.accessors[1];
+      canvas.width=Math.round(canvas.clientWidth*2);canvas.height=Math.round(canvas.clientHeight*2);
+      const scale=.86*Math.min(canvas.width,canvas.height)/Math.hypot(...max.map((n,i)=>n-min[i]));
+      for(let i=0;i<pos.length;i+=3)vertices.push(min.map((n,j)=>(pos[i+j]-(n+max[j])/2)*scale));
+      for(let i=0;i<indices.length;i+=3){
+        const offset=4*indices[i];
+        faces.push([indices[i],indices[i+1],indices[i+2],Array.from(colors.slice(offset,offset+3))]);
+      }
+      draw();bar.style.width='100%';info.textContent=name+' · Arrastra o usa las flechas para girar la figura.';
+    } catch {if(token===serial) info.textContent='No se pudo abrir la figura. Vuelve a intentar la carga.';}
+  };
+  canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]};
+  canvas.onlostpointercapture=()=>drag=null;
+  canvas.onpointermove=e=>{
+    if(!drag)return;
+    yaw+=(e.clientX-drag[0])*.012;pitch+=(e.clientY-drag[1])*.012;
+    drag=[e.clientX,e.clientY];draw();
+  };
+  canvas.onkeydown=e=>{
+    if(!e.key.startsWith('Arrow'))return;
+    e.preventDefault();yaw+=.14*((e.key==='ArrowRight')-(e.key==='ArrowLeft'));
+    pitch+=.14*((e.key==='ArrowDown')-(e.key==='ArrowUp'));draw();
+  };
+});

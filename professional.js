@@ -165,7 +165,6 @@ document.addEventListener('DOMContentLoaded',()=>{
   explora:['selva','bruma','75%','23 49 34'],
   catalogo:['tema2','alas','39%','5 42 31'],
   practica:['noche','bosque','10%','13 43 39'],
-  lab3d:['tema0','luz','75%','32 37 26'],
   audioLab:['orilla','agua','65%','3 41 53'],
   games:['noche','luna','78%','3 28 46'],
   glosario:['biblioteca','polvo','12%','53 30 15'],

@@ -1,6 +1,6 @@
 body{--gold:#ffda8a;--cream:#fff9ec}
 body:not(.home) :is(.wrap,#betaDemo){--accent:#ffda8a}
-body #audioLab,body #lab3d,body #glosario{--accent:#9cf3d7!important}
+body #audioLab,body #glosario{--accent:#9cf3d7!important}
 body #games,body #practica{--accent:#ffbe92!important}
 body #modelos3d,body #fichasV7{--accent:#b4ddff!important}
 main section.wrap>h2,#betaDemo h2,.home h2{font:500 clamp(34px,4.6vw,67px)/1.1 Georgia,serif;letter-spacing:-.028em;color:#fffaf0}
@@ -159,7 +159,7 @@ body #detail a.go24:hover,body .v7card a.go24:hover{background:#a3f3dc}
 body:not(.home) header{z-index:100;gap:10px;min-height:62px;flex-wrap:nowrap;padding:9px 3%}
 body #quick25{display:flex;align-items:center;justify-content:center;flex:1;gap:5px}
 body #quick25 a,body #sections a{display:flex;align-items:center;padding:10px 13px;min-height:44px;border-radius:12px;font:700 14px/1.35 Interfaz,system-ui,sans-serif;white-space:normal;color:#fff9ec}
-body #sections a[href="#lab3d"]{display:flex!important}
+
 body #quick25 a:is(:hover,[aria-current]),body #sections a:is(:hover,[aria-current]){color:#ffdf9e;background:#21473c}
 body #menuToggle,body #motionToggle{display:block;min-height:44px;margin:0;padding:8px 14px;font-size:13px;white-space:nowrap}
 body #menuToggle{background:#ffdf9e;color:#092920;min-width:80px}
@@ -257,3 +257,21 @@ body #grid button[data-tono]:hover,body #glosario .gcard[data-tono]:focus-within
 [data-matiz="2"]{--glow27:color-mix(in srgb,var(--mid27) 78%,var(--rim27))}
 body #glosario #gfilters button[data-tono].active,body #glosario #gfilters button[data-tono]:hover{background:var(--rim27);color:#141621;border-color:var(--rim27)}
 body #glosario #gfilters button:not([data-tono]):not(.active),body #manualV6 .v6tools button:not([aria-pressed=true]){background:#302420e6;color:#fff4da;border-color:#d7b789}
+
+/* Memoria, audio y comprensión */
+body #practica .quiz{background:linear-gradient(130deg,#392e58ed,#17172fee);border-color:#c6b9f066}
+body #practica #score{color:#ead4ff}
+body #practica .quiz button:not(.correct):not(.wrong){background:#30294d;color:#fff8ff;border-color:#b9a9e6a1}
+body #practica .quiz #next{background:#ead4ff;color:#211630}
+body #audioLab .audioGrid .audioPanel,body #audioLab .audioGrid .audioPanel:nth-child(2){background:linear-gradient(140deg,#143e61ef,#0b2038f5);border-color:#95d7ff66}
+body #audioLab #audioSearch,body #audioLab #audioList button:not(.selected){background:#091f36b8;color:#f6fbff;border-color:#acd9f254}
+body #audioLab #audioList button:not(.selected):hover{background:#235579}
+body #audioLab #audioList button:not(.selected) em,body #audioLab #araWord{color:#b3ecff}
+body #audioLab #audioList button.selected{color:#142133;background:#ffdc99}
+body #audioLab #escucha05{scroll-margin-top:95px;background:linear-gradient(125deg,#542d39ef,#251b31f5);border-color:#ffcbaf70}
+body #audioLab #escucha05 .eyebrow{color:#ffd2af}
+body #audioLab #escucha05 #listenNext{color:#2b1820;background:#ffceaa}
+body #audioLab .audioGrid .audioPanel>button:not([aria-pressed=true]){background:#123656;color:white;border-color:#a3d5ff88}
+body #audioLab #listenOptions button{background:#49253b;color:#fff6ee;border-color:#eac0b499}
+body #audioLab #listenOptions button:enabled:hover,body #practica #options button:enabled:hover{background:#ffe1bb;color:#271a28}
+body #practica #options button.correct{background:#284f80;color:#fff;border-color:#9ddfff}

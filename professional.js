@@ -58,6 +58,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let persistent = true;
   try { saved = new Set(JSON.parse(localStorage.getItem(key) || '[]')); }
   catch { persistent = false; }
+  if(typeof G!=='undefined') saved=new Set(G.map(w=>w[0]).filter(term=>saved.has(term)));
   const filter = doc.createElement('button');
   filter.type = 'button';
   filter.className = 'study-filter';

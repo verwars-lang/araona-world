@@ -11,3 +11,49 @@ body:not(.still) .wave12.running i.done{background:#ffe4ac;box-shadow:0 0 9px #f
 body:not(.still) :is(.gcard,.v7card):is(:hover,:focus-within) h3{animation:brilloFlor .8s ease-out}
 @keyframes brilloFlor{45%{text-shadow:0 0 14px #ffdf92bd}}
 }
+
+/* Paisajes y entradas vinculados a la posición de lectura */
+.ribera30{width:100%;height:clamp(42px,5vw,74px);display:block;overflow:visible;color:var(--accent,#e8c87e);margin:0 0 1.35rem;pointer-events:none}
+body main section.wrap:has(>.ribera30){border-top:0}
+@media print{.ribera30{display:none}}
+@keyframes cauce30{from{stroke-dashoffset:1;opacity:.2}to{stroke-dashoffset:0;opacity:1}}
+@keyframes subir30{from{opacity:.32;translate:0 44px;scale:.975}to{opacity:1;translate:none;scale:1}}
+@keyframes titulo30{from{opacity:.4;translate:0 20px}to{opacity:1;translate:none}}
+@keyframes ampliar30{from{translate:0 0}to{translate:0 7%}}
+@keyframes lente30{from{scale:1}to{scale:1.16}}
+@keyframes estante30{from{translate:8% 16px;opacity:.45}to{translate:0 0;opacity:1}}
+@keyframes flor30{from{transform:scale(.12,.44);opacity:.12}to{transform:none;opacity:1}}
+@keyframes hoja30{from{opacity:.4;translate:0 12px}to{opacity:1;translate:none}}
+@media screen and (prefers-reduced-motion:no-preference){
+ body:not(.still) #paisaje26 .vista26{inset:-6% -2%;transform:translateY(var(--drift26,0px)) scale(var(--zoom30,1))}
+ body:not(.still) #paisaje26 .haz26{translate:0 var(--mist30,0px)}
+ body:not(.still) #paisaje26 i{translate:0 var(--light30,0px)}
+ body:not(.still) #paisaje26 i:nth-child(even){translate:0 calc(var(--light30,0px) * -.6)}
+ @supports (animation-timeline:view()) and (animation-range:entry 0% entry 90%){
+  body:not(.still) #cinema9{view-timeline:--portada block}
+  body:not(.still) #c9art{animation:ampliar30 linear both;animation-timeline:--portada;animation-range:exit 0% exit 100%}
+  body:not(.still) #explora #featureImg{animation:lente30 linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+  body:not(.still) .ribera30{view-timeline:--rio block}
+  body:not(.still) .ribera30 path{stroke-dasharray:1;animation:cauce30 linear both;animation-timeline:--rio;animation-range:cover 0% cover 39%}
+  body:not(.still) section.wrap>h2 .palabra30{display:inline-block;animation:titulo30 linear both;animation-timeline:view();animation-range:cover 0% cover var(--paso30)}
+  body:not(.still) :is(#catalogo .tile,#glosario .gcard,#fichasV7 .v7card,.gameStats>div,#visual23 #gallery17):not(:focus-within){
+   animation:subir30 linear both;animation-timeline:view();animation-range:entry 0% entry var(--hasta30,46%)
+  }
+  body:not(.still) :is(.tile,.gcard,.v7card,.gameStats>div):nth-child(even){--hasta30:59%}
+  body:not(.still) #shelf17 button:not(:focus){animation:estante30 linear both;animation-timeline:view();animation-range:entry 0% entry 85%}
+  body:not(.still) #v6pages article:not(:has(details[open],:focus)){animation:hoja30 linear both;animation-timeline:view();animation-range:entry 0% entry 95%}
+  body:not(.still) .corola{view-timeline:--final block}
+  body:not(.still) .corola svg>g{animation:flor30 linear both;animation-timeline:--final;animation-range:entry 0% entry 93%}
+  body:not(.still) .corola svg>g:nth-of-type(2){animation-range:entry 12% entry 96%}
+  body:not(.still) .corola svg>g:nth-of-type(3){animation-range:entry 22% entry 100%}
+ }
+}
+@media(min-width:901px) and (min-height:680px) and (prefers-reduced-motion:no-preference){
+ body:not(.still) #visual23>div:first-child{position:sticky;top:104px}
+}
+@media(max-width:680px){
+ body #shelf17{display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding:12px 5px 20px;scroll-padding:5px;scrollbar-color:#cfac72 #16272b}
+ body #shelf17 button{flex:0 0 62%;scroll-snap-align:start}
+ body #shelf17 img{height:115px}
+}
+body #audioLab h2 > span.palabra30{font-style:inherit;color:inherit} .palabra30{max-width:100%;overflow-wrap:anywhere}

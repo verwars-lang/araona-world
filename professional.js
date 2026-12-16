@@ -205,10 +205,15 @@ document.addEventListener('DOMContentLoaded',()=>{
   let chosen=targets[0];
   for(const el of targets){const r=el.getBoundingClientRect();if(r.height&&r.top<=cut)chosen=el}
   show(chosen.id);
-  if(active!=='cinema9'&&!document.body.classList.contains('still')){
+  if(active!=='cinema9'&&!document.body.classList.contains('still')&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
    const box=chosen.getBoundingClientRect();
    const drift=Math.max(-1,Math.min(1,2*(cut-box.top)/Math.max(box.height,1)-1));
-   field.style.setProperty('--drift26',(drift*14).toFixed(1)+'px')
+   const travel=Math.min(innerHeight*.043,43);
+   const phase=(cut-box.top)/Math.max(1,innerHeight);
+   field.style.setProperty('--drift26',(drift*travel).toFixed(1)+'px');
+   field.style.setProperty('--zoom30',(1.04+.04*Math.sin(phase*1.25)).toFixed(4));
+   field.style.setProperty('--mist30',(-Math.sin(phase*1.6)*travel*1.6).toFixed(1)+'px');
+   field.style.setProperty('--light30',(Math.sin(phase*2)*travel*2).toFixed(1)+'px')
   }
  }
  let pending=false;

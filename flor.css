@@ -57,3 +57,25 @@ body main section.wrap:has(>.ribera30){border-top:0}
  body #shelf17 img{height:115px}
 }
 body #audioLab h2 > span.palabra30{font-style:inherit;color:inherit} .palabra30{max-width:100%;overflow-wrap:anywhere}
+
+#morpho32,.rastro32,.toque32{position:fixed;pointer-events:none!important;z-index:9997;user-select:none}
+#morpho32{left:0;top:0;width:34px;height:32px;display:none}
+#morpho32[data-kind="azul"],#morpho32[data-kind="luz"]{display:block}
+#morpho32 svg,.toque32 svg{width:100%;display:block;overflow:visible;filter:drop-shadow(0 2px 2px #001432a6)}
+.vuelo32{transform:rotate(var(--giro32,0deg));transition:transform .22s ease-out}
+.ala32{animation:aletear32 .24s ease-in-out infinite alternate;transform-origin:0 0}
+@keyframes aletear32{from{transform:scaleX(.33) skewY(-6deg)}to{transform:scaleX(1)}}
+#morpho32.posada32 .vuelo32{transform:translateY(11px) rotate(-16deg);transition-duration:.65s}
+#morpho32.posada32 .ala32{animation:none;transform:scaleX(.72)}
+#morpho32.sobre32 .ala32{animation:none;transform:scaleX(1)}
+#morpho32.sobre32 svg{filter:drop-shadow(0 0 4px #ffc449) drop-shadow(0 0 1px #fff7c8)}
+#morpho32[data-kind="luz"] svg{display:none}
+#morpho32[data-kind="luz"]:after{content:"";display:block;margin:16px 0 0 4px;width:6px;height:8px;border-radius:50%;background:#fffbc2;box-shadow:0 0 5px 2px #ffbc27,0 0 13px 6px #ffb13a99;animation:pulso32 .85s ease-in-out infinite alternate}
+@keyframes pulso32{to{opacity:.5;scale:.78}}
+.rastro32{width:4px;height:4px;border-radius:50%;background:#fff4b8;box-shadow:0 0 7px #ffa824}
+.rastro32.azul{background:#bcfbff;box-shadow:0 0 6px #44deff}
+.rastro32.agua{width:14px;height:14px;margin:-7px;background:transparent;border:1px solid #a8f6ff;box-shadow:0 0 4px #5ec2fa66}
+.rastro32.hoja{width:8px;height:13px;background:linear-gradient(48deg,#679a43 45%,#f6f8af 49%,#aadb65 54%);border-radius:90% 0;box-shadow:0 1px 3px #18260c77}
+.toque32{width:31px;margin:-31px 0 0 -15px}
+body.still :is(#morpho32,.rastro32,.toque32){display:none!important}
+@media print,(prefers-reduced-motion:reduce),(forced-colors:active){#morpho32,.rastro32,.toque32{display:none!important}}

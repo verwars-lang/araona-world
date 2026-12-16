@@ -79,3 +79,18 @@ body #audioLab h2 > span.palabra30{font-style:inherit;color:inherit} .palabra30{
 .toque32{width:31px;margin:-31px 0 0 -15px}
 body.still :is(#morpho32,.rastro32,.toque32){display:none!important}
 @media print,(prefers-reduced-motion:reduce),(forced-colors:active){#morpho32,.rastro32,.toque32{display:none!important}}
+
+#cinema9 .firma33{margin-top:14px;font:500 15px/1.5 Interfaz,system-ui,sans-serif}
+#cinema9 .firma33 a,#autor a,#manualV6 .cita33{color:#ffe0a2;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#dfb46199;overflow-wrap:anywhere}
+#autor,#citar{scroll-margin-top:90px}
+body #autor{padding:clamp(38px,6vw,96px) 6%;background:radial-gradient(ellipse at 0 0,#193e37,transparent 58%),#081b1f;color:#e6f1e9;border-top:1px solid #c3aa75;text-align:left;font:400 16px/1.65 Interfaz,system-ui,sans-serif}
+#autor .bio33{display:grid;grid-template-columns:4fr 6fr;gap:clamp(30px,6vw,100px);max-width:1200px;margin:0 auto 36px}
+.bio33>div{min-width:0}
+#autor small{font:700 12px/1.6 Interfaz,sans-serif;color:#8ee0ca;letter-spacing:.15em;text-transform:uppercase}
+#autor h2,#autor h3{font:500 clamp(36px,4vw,62px)/1.08 Palabra,Georgia,serif;color:#ffe0a2;margin:14px 0 22px}
+#autor h3{font-size:clamp(30px,3vw,41px);margin-top:0}
+#autor p{margin:12px 0 18px;color:#e6f1e9}
+#autor summary{cursor:pointer;padding:12px 0;color:#a1efda}
+#citar{margin-top:18px;padding:20px;border-left:2px solid #e8c380;background:#ffffff08}
+#citar a{font-size:14px}
+@media(max-width:820px){#autor .bio33{grid-template-columns:minmax(0,1fr)}}

@@ -1,0 +1,13 @@
+.brote{display:flex;align-items:center;gap:10px}
+.brote svg{width:clamp(55px,6vw,92px);flex:none;filter:drop-shadow(0 0 5px #ffb34480)}
+.corola{display:flex;align-items:center;justify-content:center;gap:1vw;margin:35px auto 0;background:radial-gradient(ellipse closest-side,#61398748,transparent)}
+.corola:before,.corola:after{content:"";width:18%;height:1px;background:linear-gradient(90deg,transparent,#efcb8f)}
+.corola:after{transform:scaleX(-1)}
+.corola svg{width:min(74%,430px)}
+.corola g,.brote g{transform-origin:0 0}
+.chispa{position:fixed;z-index:9999;pointer-events:none;border-radius:100%;box-shadow:0 0 8px currentColor;background:currentColor}
+@media(prefers-reduced-motion:no-preference){
+body:not(.still) .wave12.running i.done{background:#ffe4ac;box-shadow:0 0 9px #ffb75199}
+body:not(.still) :is(.gcard,.v7card):is(:hover,:focus-within) h3{animation:brilloFlor .8s ease-out}
+@keyframes brilloFlor{45%{text-shadow:0 0 14px #ffdf92bd}}
+}

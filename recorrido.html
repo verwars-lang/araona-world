@@ -55,7 +55,7 @@ main.late p{max-width:41vw}
 <article><small id="label"></small><h1 id="title"></h1><p id="line"></p><button type="button" id="topics">Ver categorías</button><a id="jump" class="gold" href="profesional.html#glosario">Explorar el glosario ↗</a></article>
 <footer><div class="row"><button class="gold" id="play">▶ Iniciar recorrido</button><button id="prev" aria-label="Escena anterior">←</button><button id="next" aria-label="Escena siguiente">→</button></div>
 <input type="range" min="0" max="1000" value="0" id="meter" aria-label="Avance del recorrido"><output id="percent">0 %</output>
-<aside><span>Desliza para avanzar · 18 segundos</span><span>Edición académica · Recreación visual con IA</span></aside></footer></main><dialog id="chapters" aria-labelledby="chapTitle"><button id="closeTopics" aria-label="Cerrar">×</button><h2 id="chapTitle">Elige un tema</h2></dialog>
+<aside><span>Desliza para avanzar · 9 segundos</span><span>Edición académica · Recreación visual con IA</span></aside></footer></main><dialog id="chapters" aria-labelledby="chapTitle"><button id="closeTopics" aria-label="Cerrar">×</button><h2 id="chapTitle">Elige un tema</h2></dialog>
 <script>
 const el=id=>document.getElementById(id), scenes=[
 [0,'Amazonía boliviana','Araona','Un viaje por las palabras de un manual de neologismos.'],
@@ -165,8 +165,9 @@ function draw(p){
 }
 function move(p){scrollTo(0,max()*p);draw(p)}
 function stop(){if(playing)document.body.classList.add('paused');playing=false;draw(progress)}
-function tick(t){if(!playing)return;const p=(t-origin)/18000;if(p>=1)playing=false;move(Math.min(1,p));if(playing)requestAnimationFrame(tick)}
-el('play').onclick=()=>{if(playing)return stop();if(progress>=.999)move(0);origin=performance.now()-progress*18000;document.body.classList.remove("paused");playing=true;requestAnimationFrame(tick)};
+const duracionMs=9000;
+function tick(t){if(!playing)return;const p=(t-origin)/duracionMs;if(p>=1)playing=false;move(Math.min(1,p));if(playing)requestAnimationFrame(tick)}
+el('play').onclick=()=>{if(playing)return stop();if(progress>=.999)move(0);origin=performance.now()-progress*duracionMs;document.body.classList.remove("paused");playing=true;requestAnimationFrame(tick)};
 for(const e of ['wheel','touchmove','keydown'])addEventListener(e,()=>{if(playing)stop()},{passive:true});
 onscroll=()=>{if(!playing)draw(scrollY/max())};
 el('meter').oninput=e=>{const p=e.target.value/1000;stop();move(p)};
